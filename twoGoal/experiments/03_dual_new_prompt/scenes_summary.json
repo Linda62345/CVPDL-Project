@@ -1,0 +1,90 @@
+[
+ {
+  "scene": "pool1",
+  "kind": "carom",
+  "A_angle": 221.0,
+  "B_angle": 348.3,
+  "err": 37.3,
+  "cut": 0.6,
+  "A_in_frame": true,
+  "B_in_frame": false,
+  "caption": "A cue stick strikes the yellow ball once. The yellow ball hits the red ball first, and then the yellow ball keeps rolling and hits the white ball. The camera is static."
+ },
+ {
+  "scene": "pool2",
+  "kind": "carom",
+  "A_angle": 28.5,
+  "B_angle": 118.7,
+  "err": 0.2,
+  "cut": 16.2,
+  "A_in_frame": true,
+  "B_in_frame": false,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball to the upper right of it first, and then the cue ball glances off and hits the green ball. The camera is static."
+ },
+ {
+  "scene": "pool3",
+  "kind": "carom",
+  "A_angle": 24.0,
+  "B_angle": 216.5,
+  "err": 16.7,
+  "cut": 0.2,
+  "A_in_frame": false,
+  "B_in_frame": true,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the yellow ball first, then bounces off the cushion near the corner, and then hits the red ball. The camera is static."
+ },
+ {
+  "scene": "pool4",
+  "kind": "carom",
+  "A_angle": 352.0,
+  "B_angle": 81.9,
+  "err": 0.1,
+  "cut": 35.1,
+  "A_in_frame": true,
+  "B_in_frame": false,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the blue ball first, and then the cue ball glances off and hits the yellow ball. The camera is static."
+ },
+ {
+  "scene": "pool5",
+  "kind": "chain",
+  "A_angle": 31.0,
+  "B_angle": 28.3,
+  "err": 2.7,
+  "cut": 79.5,
+  "A_in_frame": true,
+  "B_in_frame": true,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and then the brown ball rolls on and hits the teal ball. The camera is static."
+ },
+ {
+  "scene": "pool6b",
+  "kind": "chain",
+  "A_angle": 177.5,
+  "B_angle": 177.4,
+  "err": 0.1,
+  "cut": 57.2,
+  "A_in_frame": true,
+  "B_in_frame": false,
+  "caption": "Another cue stick strikes the white cue ball once. The cue ball hits the green ball on the left first, and then the green ball rolls on and hits the black ball. The cue stick lying on the table stays still. The camera is static."
+ },
+ {
+  "scene": "pool7",
+  "kind": "chain",
+  "A_angle": 159.5,
+  "B_angle": 159.5,
+  "err": 0.0,
+  "cut": 30.3,
+  "A_in_frame": true,
+  "B_in_frame": false,
+  "caption": "A cue stick strikes the white cue ball next to the player's hand once. The cue ball hits the yellow ball first, and then the yellow ball rolls on and hits the red ball. The camera is static."
+ },
+ {
+  "scene": "pool8",
+  "kind": "chain",
+  "A_angle": 215.3,
+  "B_angle": 215.3,
+  "err": 54.7,
+  "cut": 79.9,
+  "A_in_frame": true,
+  "B_in_frame": false,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball first, and then the red ball rolls on and hits the yellow ball. The camera is static."
+ }
+]

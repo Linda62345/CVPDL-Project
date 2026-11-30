@@ -1,0 +1,146 @@
+[
+ {
+  "scene": "pool1",
+  "caption": "goal",
+  "diff_to_arrowA": 1.98,
+  "diff_to_arrowB": 3.93,
+  "diff_A_vs_B": 3.96,
+  "closest": "A"
+ },
+ {
+  "scene": "pool2",
+  "caption": "goal",
+  "diff_to_arrowA": 1.81,
+  "diff_to_arrowB": 2.77,
+  "diff_A_vs_B": 2.53,
+  "closest": "-"
+ },
+ {
+  "scene": "pool3",
+  "caption": "goal",
+  "diff_to_arrowA": 6.91,
+  "diff_to_arrowB": 6.51,
+  "diff_A_vs_B": 3.85,
+  "closest": "-"
+ },
+ {
+  "scene": "pool4",
+  "caption": "goal",
+  "diff_to_arrowA": 3.18,
+  "diff_to_arrowB": 5.26,
+  "diff_A_vs_B": 4.19,
+  "closest": "-"
+ },
+ {
+  "scene": "pool4chain",
+  "caption": "goal",
+  "diff_to_arrowA": 3.13,
+  "diff_to_arrowB": 3.12,
+  "diff_A_vs_B": 4.19,
+  "closest": "-"
+ },
+ {
+  "scene": "pool5",
+  "caption": "goal",
+  "diff_to_arrowA": 2.43,
+  "diff_to_arrowB": 2.73,
+  "diff_A_vs_B": 2.7,
+  "closest": "-"
+ },
+ {
+  "scene": "pool6b",
+  "caption": "goal",
+  "diff_to_arrowA": 1.25,
+  "diff_to_arrowB": 2.47,
+  "diff_A_vs_B": 2.5,
+  "closest": "A"
+ },
+ {
+  "scene": "pool7",
+  "caption": "goal",
+  "diff_to_arrowA": 3.12,
+  "diff_to_arrowB": 4.64,
+  "diff_A_vs_B": 4.72,
+  "closest": "-"
+ },
+ {
+  "scene": "pool8",
+  "caption": "goal",
+  "diff_to_arrowA": 6.35,
+  "diff_to_arrowB": 14.47,
+  "diff_A_vs_B": 16.2,
+  "closest": "A"
+ },
+ {
+  "scene": "pool1",
+  "caption": "order",
+  "diff_to_arrowA": 2.46,
+  "diff_to_arrowB": 2.48,
+  "diff_A_vs_B": 3.06,
+  "closest": "-"
+ },
+ {
+  "scene": "pool2",
+  "caption": "order",
+  "diff_to_arrowA": 1.52,
+  "diff_to_arrowB": 2.24,
+  "diff_A_vs_B": 2.37,
+  "closest": "-"
+ },
+ {
+  "scene": "pool3",
+  "caption": "order",
+  "diff_to_arrowA": 2.83,
+  "diff_to_arrowB": 5.8,
+  "diff_A_vs_B": 5.71,
+  "closest": "A"
+ },
+ {
+  "scene": "pool4",
+  "caption": "order",
+  "diff_to_arrowA": 1.78,
+  "diff_to_arrowB": 3.89,
+  "diff_A_vs_B": 4.04,
+  "closest": "A"
+ },
+ {
+  "scene": "pool4chain",
+  "caption": "order",
+  "diff_to_arrowA": 2.17,
+  "diff_to_arrowB": 3.99,
+  "diff_A_vs_B": 4.04,
+  "closest": "A"
+ },
+ {
+  "scene": "pool5",
+  "caption": "order",
+  "diff_to_arrowA": 3.31,
+  "diff_to_arrowB": 2.78,
+  "diff_A_vs_B": 3.26,
+  "closest": "-"
+ },
+ {
+  "scene": "pool6b",
+  "caption": "order",
+  "diff_to_arrowA": 1.61,
+  "diff_to_arrowB": 2.3,
+  "diff_A_vs_B": 2.27,
+  "closest": "-"
+ },
+ {
+  "scene": "pool7",
+  "caption": "order",
+  "diff_to_arrowA": 2.64,
+  "diff_to_arrowB": 5.1,
+  "diff_A_vs_B": 5.27,
+  "closest": "A"
+ },
+ {
+  "scene": "pool8",
+  "caption": "order",
+  "diff_to_arrowA": 10.87,
+  "diff_to_arrowB": 6.99,
+  "diff_A_vs_B": 12.04,
+  "closest": "-"
+ }
+]

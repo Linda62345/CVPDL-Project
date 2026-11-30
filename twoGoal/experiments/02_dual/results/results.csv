@@ -1,0 +1,19 @@
+scene,caption,cue_moves_first,A_hit_by_cue,A_dir_ok,B_hit,B_dir_ok,both_ok,cue_hits_B_directly,closest_baseline,artifact,note
+pool1,goal,1,0,0,0,0,0,0,A,vanish,黃球往右走、出框，紅白都沒碰到（和 baseline 很像）
+pool2,goal,1,1,1,0.5,0,0,0,A,,**最接近**：白撞紅，紅往右上（對）；白接著走到綠球旁，但綠球沒動，白球繼續往左上
+pool3,goal,1,1,1,0,0,0,0,-,giant_stick+vanish,球桿異常拉長；黃球往右上（對）；母球消失；紅球沒被撞
+pool4,goal,1,1,1,0,0,0,0,A,spontaneous,藍球往右（對）；白球往上跑；另一顆紅球沒被碰到卻自己往右滾出框；黃球沒被撞
+pool4chain,goal,1,0,-,0.5,0,0,1,tie,,母球往左上直接去黃球(B)，最後貼在黃球旁，黃球幾乎不動；藍球沒被撞
+pool5,goal,1,0,1,0.5,0,0,0,A,spontaneous,母球沒碰到咖啡球；咖啡球自己往右上去碰藍綠球，藍綠球幾乎不動
+pool6b,goal,1,1,1,0,0,0,0,A,stick,和 baseline arrowA 幾乎一樣：綠球被撞往左一點，白綠黏住；黑球沒動
+pool7,goal,0,0,1,0.5,0,0,0,A,,母球沒動；黃球自己往左上碰紅球後越過，紅球沒動
+pool8,goal,0,0,1,0,0,0,0,A,hallucinated_stick,和 baseline arrowA 一樣：憑空出現球桿打紅球，紅球往左下（對）；黃球沒動
+pool1,order,1,0,0,0,0,0,0,tie,vanish,同 goal：黃球往右出框，沒有碰撞
+pool2,order,1,1,0,0,0,0,0,A,stick,白紅黏在一起往右漂（和 baseline arrowA 一樣）；綠球沒被撞
+pool3,order,1,0,-,0.5,0,0,1,A,spontaneous,母球先往紅球(B)去，紅球不動；黃球沒被碰到卻往左移
+pool4,order,1,1,1,0,0,0,0,A,,和 baseline arrowA 幾乎一樣：藍球往右，白球去撞咖啡球（錯的球）；黃球沒被撞
+pool4chain,order,1,1,0,0,0,0,0,A,,和 pool4 order 幾乎一模一樣：藍球往右（箭頭要往上，錯）；黃球沒被撞
+pool5,order,1,1,0,0.5,0,0,0,B,texture,白撞咖啡（咖啡往左下，錯），再到藍綠旁，藍綠沒動；白球變成黑白花紋
+pool6b,order,1,1,1,0,0,0,0,A,,綠球往左上（對）；黑球沒被撞
+pool7,order,0,0,1,0.5,0,0,0,A,,母球沒動；黃球自己去碰紅球
+pool8,order,1,1,0,1,1,0,0,B,extra_stick,**使用者認為最成功**：白球 t≈24 撞上紅球後反彈（紅球幾乎沒動），t≈46 撞黃球，黃球往左下出框（B 對）。baseline 的 arrowA 只撞紅、arrowB 直接撞黃；這支是兩者的組合，是第二個箭頭確實有作用的例子

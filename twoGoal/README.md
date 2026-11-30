@@ -1,0 +1,52 @@
+# twoGoal：雙目標力
+
+使用者在一張撞球照片上畫兩支箭頭，分別指定 A 球和 B 球要被推的方向；系統只能推白球一次。
+問題：Goal Force 一次只能處理一個目標。我們的做法是**先用 world model 模擬、共同規劃推法，再用 Goal Force 生成影片**。
+
+完整計劃書：[`docs/research_plan_v3.md`](docs/research_plan_v3.md)；所有討論和決定：[`docs/discussion_log.md`](docs/discussion_log.md)。
+
+## 資料夾
+
+```
+twoGoal/
+├── docs/            計劃書（proposal.md、research_plan_v3.md，舊版在 archive/）、討論紀錄、相關研究、figs/
+├── data/photos/     8 張原始撞球照片（不要修改）
+└── experiments/
+    ├── 01_baseline/           原版 Goal Force、單一箭頭（A 或 B）× 2 種 caption，32 支
+    ├── 02_dual/               兩個目標力放進同一支影片（--merge_rows，零樣本），18 支
+    ├── 03_dual_new_prompt/    同上，caption 寫出完整路徑，8 支
+    ├── 04_planner_sim/        2D 撞球 world model + 三種規劃器（只用 CPU）
+    └── 05_plan_to_video/      規劃結果 → Goal Force：B1（精確目標力）、B2（直接力），各 8 支
+```
+
+每個實驗資料夾的內容大致相同：
+
+| 檔案 / 資料夾 | 內容 |
+|---|---|
+| `make_*_inputs.py` | 產生 Goal Force 的輸入 CSV 和裁切後的圖片 → `data/`，預覽圖 → `previews/` |
+| `run_*.sh` | 在 GPU 上跑生成（nohup、可中斷續跑），影片 → `outputs/` |
+| `make_sheets*.py` | 每支影片做 3×3 縮圖 → `results/sheets/` |
+| `results/` | 評分表和結果說明 |
+
+實驗之間有相依關係：`01_baseline/make_inputs.py` 定義了所有場景（球的位置、裁切），後面的實驗都會 import 它。
+
+## 結果總表
+
+| 實驗 | 設定 | 雙目標成功 | 說明 |
+|---|---|---|---|
+| 01_baseline | 單一箭頭 | 0/32 | 箭頭放 B 時，8/16 支母球直接撞 B（走捷徑） |
+| 02_dual | 兩個光點，零樣本 | 0/18 | 13/18 支比較像「只給 A 箭頭」；只有 pool8 order 第二支箭頭有明顯效果 |
+| 03_dual_new_prompt | 兩個光點 + 路徑 caption | 待評分 | |
+| 04_planner_sim | 模擬層，15 組配對 | 只看 A 0%、先 A 後 B 27%、共同規劃 100% | 100% 是建構保證；加雜訊後 13–20% |
+| 05 B1 | 規劃器算出 A 的精確目標力 | 待評分 | |
+| 05 B2 | 規劃器算出白球的直接力 | 待評分 | |
+
+## 重現
+
+```bash
+# 在 repo 根目錄（CVPDL-Project/），先照根目錄 README 安裝環境
+PY=goal-force/venv/bin/python
+$PY twoGoal/experiments/01_baseline/make_inputs.py              # 其他實驗依序同理
+$PY twoGoal/experiments/04_planner_sim/planner.py               # 模擬層，只用 CPU
+nohup bash twoGoal/experiments/05_plan_to_video/run_plan.sh &   # GPU，每支約 21 分鐘
+```

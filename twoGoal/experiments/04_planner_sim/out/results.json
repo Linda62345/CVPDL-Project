@@ -1,0 +1,1536 @@
+{
+ "pairs": [
+  {
+   "pos": [
+    [
+     1.990950729379265,
+     0.5578866102998475
+    ],
+    [
+     1.0424875702596466,
+     0.5840359713613518
+    ],
+    [
+     1.6199939598980855,
+     0.7943442745853222
+    ]
+   ],
+   "thA": 170.0,
+   "thB": [
+    190.0,
+    105.0
+   ],
+   "n_okA": 119,
+   "n_ok1": 17,
+   "n_ok2": 15
+  },
+  {
+   "pos": [
+    [
+     1.8729495420788091,
+     0.3864312207462136
+    ],
+    [
+     0.5881866911296094,
+     0.630620913146441
+    ],
+    [
+     0.39163612932045,
+     0.6043542117820796
+    ]
+   ],
+   "thA": 185.0,
+   "thB": [
+    190.0,
+    235.0
+   ],
+   "n_okA": 91,
+   "n_ok1": 34,
+   "n_ok2": 18
+  },
+  {
+   "pos": [
+    [
+     1.5404963202936328,
+     0.21044747475212078
+    ],
+    [
+     1.4033273457187285,
+     0.3520528946218
+    ],
+    [
+     1.3359970474938905,
+     0.6209899994403042
+    ]
+   ],
+   "thA": 105.0,
+   "thB": [
+    75.0,
+    120.0
+   ],
+   "n_okA": 150,
+   "n_ok1": 36,
+   "n_ok2": 30
+  },
+  {
+   "pos": [
+    [
+     1.7442764852966166,
+     0.36004301757087176
+    ],
+    [
+     1.284866399637816,
+     0.2095798458916232
+    ],
+    [
+     1.0745815381091948,
+     0.1646709651355197
+    ]
+   ],
+   "thA": 190.0,
+   "thB": [
+    195.0,
+    240.0
+   ],
+   "n_okA": 117,
+   "n_ok1": 44,
+   "n_ok2": 21
+  },
+  {
+   "pos": [
+    [
+     2.057669330713638,
+     0.8785617072674302
+    ],
+    [
+     1.7738712415368076,
+     0.6678230441545258
+    ],
+    [
+     1.659801558637741,
+     0.4422189280287886
+    ]
+   ],
+   "thA": 245.0,
+   "thB": [
+    270.0,
+    220.0
+   ],
+   "n_okA": 137,
+   "n_ok1": 44,
+   "n_ok2": 39
+  },
+  {
+   "pos": [
+    [
+     0.5345546198285959,
+     0.6474878555272514
+    ],
+    [
+     1.3843902879829522,
+     0.30710314082377776
+    ],
+    [
+     1.6803596019315858,
+     0.24646609171500328
+    ]
+   ],
+   "thA": 350.0,
+   "thB": [
+    355.0,
+    310.0
+   ],
+   "n_okA": 91,
+   "n_ok1": 23,
+   "n_ok2": 17
+  },
+  {
+   "pos": [
+    [
+     1.208752825297416,
+     0.46392716729624106
+    ],
+    [
+     1.3379429736635906,
+     0.6139346039173293
+    ],
+    [
+     1.3349489715083092,
+     0.9583311008610638
+    ]
+   ],
+   "thA": 90.0,
+   "thB": [
+    65.0,
+    110.0
+   ],
+   "n_okA": 102,
+   "n_ok1": 19,
+   "n_ok2": 17
+  },
+  {
+   "pos": [
+    [
+     0.17347674640405383,
+     0.9467376285139197
+    ],
+    [
+     1.0870363220615709,
+     0.8861127167963897
+    ],
+    [
+     0.5044617798648193,
+     0.9377452064628229
+    ]
+   ],
+   "thA": 335.0,
+   "thB": [
+    350.0,
+    35.0
+   ],
+   "n_okA": 119,
+   "n_ok1": 27,
+   "n_ok2": 18
+  },
+  {
+   "pos": [
+    [
+     0.4477018587474155,
+     0.8485230463566032
+    ],
+    [
+     0.5877753798202474,
+     0.6831618834449205
+    ],
+    [
+     1.0298363447006142,
+     0.37484970470172585
+    ]
+   ],
+   "thA": 320.0,
+   "thB": [
+    315.0,
+    0.0
+   ],
+   "n_okA": 184,
+   "n_ok1": 20,
+   "n_ok2": 19
+  },
+  {
+   "pos": [
+    [
+     0.3120625967198857,
+     0.4552376398399155
+    ],
+    [
+     1.426485844823809,
+     0.3233358274689077
+    ],
+    [
+     1.5402135461880242,
+     0.48558618997053404
+    ]
+   ],
+   "thA": 55.0,
+   "thB": [
+    65.0,
+    20.0
+   ],
+   "n_okA": 69,
+   "n_ok1": 31,
+   "n_ok2": 17
+  },
+  {
+   "pos": [
+    [
+     1.8526283183896342,
+     0.3603896161159508
+    ],
+    [
+     1.1281573991924347,
+     0.40161424681303837
+    ],
+    [
+     0.8855464966777451,
+     0.6098617837544081
+    ]
+   ],
+   "thA": 140.0,
+   "thB": [
+    115.0,
+    180.0
+   ],
+   "n_okA": 87,
+   "n_ok1": 20,
+   "n_ok2": 15
+  },
+  {
+   "pos": [
+    [
+     0.6120572709573189,
+     0.9618439645911883
+    ],
+    [
+     0.15855320066553957,
+     0.35101847650700074
+    ],
+    [
+     0.2138495083755127,
+     0.18347863314214766
+    ]
+   ],
+   "thA": 290.0,
+   "thB": [
+    305.0,
+    260.0
+   ],
+   "n_okA": 89,
+   "n_ok1": 43,
+   "n_ok2": 31
+  },
+  {
+   "pos": [
+    [
+     0.38072399762048825,
+     0.6848306611758893
+    ],
+    [
+     0.8811928128920513,
+     0.4257152436014491
+    ],
+    [
+     1.1358691308966407,
+     0.3539723493336795
+    ]
+   ],
+   "thA": 345.0,
+   "thB": [
+    0.0,
+    315.0
+   ],
+   "n_okA": 110,
+   "n_ok1": 32,
+   "n_ok2": 16
+  },
+  {
+   "pos": [
+    [
+     0.8334184600800122,
+     0.41938025584325944
+    ],
+    [
+     0.5075441396036353,
+     0.20151747501844677
+    ],
+    [
+     0.23772471660991004,
+     0.29424274222759433
+    ]
+   ],
+   "thA": 165.0,
+   "thB": [
+    175.0,
+    130.0
+   ],
+   "n_okA": 94,
+   "n_ok1": 24,
+   "n_ok2": 19
+  },
+  {
+   "pos": [
+    [
+     0.7368495803634927,
+     0.5373140905424951
+    ],
+    [
+     0.6694449429587316,
+     0.3667217074409569
+    ],
+    [
+     0.7469416016776469,
+     0.17537612162828736
+    ]
+   ],
+   "thA": 285.0,
+   "thB": [
+    310.0,
+    45.0
+   ],
+   "n_okA": 110,
+   "n_ok1": 45,
+   "n_ok2": 15
+  }
+ ],
+ "rows": [
+  {
+   "pair": 0,
+   "version": 0,
+   "planner": "first",
+   "angle": 260.0,
+   "speed": 1.6,
+   "errA": 0.0,
+   "errB": 107.0,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 0,
+   "version": 0,
+   "planner": "seq",
+   "angle": 179.0,
+   "speed": 2.0,
+   "errA": 0.7,
+   "errB": 1.0,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 0,
+   "version": 0,
+   "planner": "joint",
+   "angle": 179.0,
+   "speed": 2.0,
+   "errA": 0.7,
+   "errB": 1.0,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 0,
+   "version": 1,
+   "planner": "first",
+   "angle": 260.0,
+   "speed": 1.6,
+   "errA": 0.0,
+   "errB": 168.0,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 0,
+   "version": 1,
+   "planner": "seq",
+   "angle": 11.0,
+   "speed": 1.2,
+   "errA": 0.1,
+   "errB": 3.0,
+   "success": true,
+   "robust": 0.07,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 0,
+   "version": 1,
+   "planner": "joint",
+   "angle": 11.0,
+   "speed": 1.2,
+   "errA": 0.1,
+   "errB": 3.0,
+   "success": true,
+   "robust": 0.07,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 1,
+   "version": 0,
+   "planner": "first",
+   "angle": 29.0,
+   "speed": 1.6,
+   "errA": 0.2,
+   "errB": 3.8,
+   "success": true,
+   "robust": 0.1,
+   "sim_sec": 2.42,
+   "n_cand": 3600
+  },
+  {
+   "pair": 1,
+   "version": 0,
+   "planner": "seq",
+   "angle": 29.0,
+   "speed": 2.0,
+   "errA": 1.8,
+   "errB": 0.3,
+   "success": true,
+   "robust": 0.13,
+   "sim_sec": 2.42,
+   "n_cand": 3600
+  },
+  {
+   "pair": 1,
+   "version": 0,
+   "planner": "joint",
+   "angle": 29.0,
+   "speed": 1.2,
+   "errA": 1.1,
+   "errB": 1.3,
+   "success": true,
+   "robust": 0.1,
+   "sim_sec": 2.42,
+   "n_cand": 3600
+  },
+  {
+   "pair": 1,
+   "version": 1,
+   "planner": "first",
+   "angle": 29.0,
+   "speed": 1.6,
+   "errA": 0.2,
+   "errB": 41.2,
+   "success": false,
+   "robust": 0.03,
+   "sim_sec": 2.42,
+   "n_cand": 3600
+  },
+  {
+   "pair": 1,
+   "version": 1,
+   "planner": "seq",
+   "angle": 189.0,
+   "speed": 2.0,
+   "errA": 3.0,
+   "errB": 32.7,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.42,
+   "n_cand": 3600
+  },
+  {
+   "pair": 1,
+   "version": 1,
+   "planner": "joint",
+   "angle": 169.0,
+   "speed": 2.5,
+   "errA": 10.0,
+   "errB": 10.0,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.42,
+   "n_cand": 3600
+  },
+  {
+   "pair": 2,
+   "version": 0,
+   "planner": "first",
+   "angle": 214.0,
+   "speed": 2.0,
+   "errA": 0.3,
+   "errB": 24.4,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 2,
+   "version": 0,
+   "planner": "seq",
+   "angle": 144.0,
+   "speed": 0.8,
+   "errA": 1.9,
+   "errB": 17.8,
+   "success": false,
+   "robust": 0.47,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 2,
+   "version": 0,
+   "planner": "joint",
+   "angle": 143.0,
+   "speed": 0.8,
+   "errA": 5.0,
+   "errB": 4.4,
+   "success": true,
+   "robust": 0.67,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 2,
+   "version": 1,
+   "planner": "first",
+   "angle": 214.0,
+   "speed": 2.0,
+   "errA": 0.3,
+   "errB": 20.6,
+   "success": false,
+   "robust": 0.03,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 2,
+   "version": 1,
+   "planner": "seq",
+   "angle": 256.5,
+   "speed": 2.0,
+   "errA": 1.9,
+   "errB": 12.1,
+   "success": true,
+   "robust": 0.33,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 2,
+   "version": 1,
+   "planner": "joint",
+   "angle": 145.0,
+   "speed": 2.5,
+   "errA": 3.8,
+   "errB": 3.8,
+   "success": true,
+   "robust": 0.57,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 3,
+   "version": 0,
+   "planner": "first",
+   "angle": 207.5,
+   "speed": 2.0,
+   "errA": 0.1,
+   "errB": 3.1,
+   "success": true,
+   "robust": 0.07,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 3,
+   "version": 0,
+   "planner": "seq",
+   "angle": 49.5,
+   "speed": 1.2,
+   "errA": 0.9,
+   "errB": 0.2,
+   "success": true,
+   "robust": 0.13,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 3,
+   "version": 0,
+   "planner": "joint",
+   "angle": 49.5,
+   "speed": 1.2,
+   "errA": 0.9,
+   "errB": 0.2,
+   "success": true,
+   "robust": 0.13,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 3,
+   "version": 1,
+   "planner": "first",
+   "angle": 207.5,
+   "speed": 2.0,
+   "errA": 0.1,
+   "errB": 41.9,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 3,
+   "version": 1,
+   "planner": "seq",
+   "angle": 199.5,
+   "speed": 2.5,
+   "errA": 2.2,
+   "errB": 35.6,
+   "success": false,
+   "robust": 0.13,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 3,
+   "version": 1,
+   "planner": "joint",
+   "angle": 354.5,
+   "speed": 2.0,
+   "errA": 9.5,
+   "errB": 8.7,
+   "success": true,
+   "robust": 0.07,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 4,
+   "version": 0,
+   "planner": "first",
+   "angle": 211.5,
+   "speed": 1.2,
+   "errA": 0.0,
+   "errB": 33.2,
+   "success": false,
+   "robust": 0.13,
+   "sim_sec": 2.49,
+   "n_cand": 3600
+  },
+  {
+   "pair": 4,
+   "version": 0,
+   "planner": "seq",
+   "angle": 45.5,
+   "speed": 0.8,
+   "errA": 2.5,
+   "errB": 24.6,
+   "success": false,
+   "robust": 0.2,
+   "sim_sec": 2.49,
+   "n_cand": 3600
+  },
+  {
+   "pair": 4,
+   "version": 0,
+   "planner": "joint",
+   "angle": 5.5,
+   "speed": 2.0,
+   "errA": 7.5,
+   "errB": 6.4,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.49,
+   "n_cand": 3600
+  },
+  {
+   "pair": 4,
+   "version": 1,
+   "planner": "first",
+   "angle": 211.5,
+   "speed": 1.2,
+   "errA": 0.0,
+   "errB": 16.8,
+   "success": false,
+   "robust": 0.43,
+   "sim_sec": 2.49,
+   "n_cand": 3600
+  },
+  {
+   "pair": 4,
+   "version": 1,
+   "planner": "seq",
+   "angle": 111.0,
+   "speed": 2.0,
+   "errA": 1.4,
+   "errB": 11.4,
+   "success": true,
+   "robust": 0.37,
+   "sim_sec": 2.49,
+   "n_cand": 3600
+  },
+  {
+   "pair": 4,
+   "version": 1,
+   "planner": "joint",
+   "angle": 211.0,
+   "speed": 1.2,
+   "errA": 3.6,
+   "errB": 3.5,
+   "success": true,
+   "robust": 0.6,
+   "sim_sec": 2.49,
+   "n_cand": 3600
+  },
+  {
+   "pair": 5,
+   "version": 0,
+   "planner": "first",
+   "angle": 236.0,
+   "speed": 2.5,
+   "errA": 0.2,
+   "errB": 14.5,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 5,
+   "version": 0,
+   "planner": "seq",
+   "angle": 309.0,
+   "speed": 2.5,
+   "errA": 2.8,
+   "errB": 1.2,
+   "success": true,
+   "robust": 0.1,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 5,
+   "version": 0,
+   "planner": "joint",
+   "angle": 309.0,
+   "speed": 2.5,
+   "errA": 2.8,
+   "errB": 1.2,
+   "success": true,
+   "robust": 0.1,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 5,
+   "version": 1,
+   "planner": "first",
+   "angle": 236.0,
+   "speed": 2.5,
+   "errA": 0.2,
+   "errB": 30.5,
+   "success": false,
+   "robust": 0.03,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 5,
+   "version": 1,
+   "planner": "seq",
+   "angle": 236.0,
+   "speed": 2.0,
+   "errA": 1.8,
+   "errB": 23.5,
+   "success": false,
+   "robust": 0.07,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 5,
+   "version": 1,
+   "planner": "joint",
+   "angle": 337.0,
+   "speed": 2.0,
+   "errA": 6.3,
+   "errB": 1.6,
+   "success": true,
+   "robust": 0.1,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 6,
+   "version": 0,
+   "planner": "first",
+   "angle": 36.0,
+   "speed": 2.5,
+   "errA": 0.0,
+   "errB": 28.0,
+   "success": false,
+   "robust": 0.23,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 6,
+   "version": 0,
+   "planner": "seq",
+   "angle": 35.5,
+   "speed": 2.0,
+   "errA": 4.1,
+   "errB": 6.7,
+   "success": true,
+   "robust": 0.33,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 6,
+   "version": 0,
+   "planner": "joint",
+   "angle": 35.0,
+   "speed": 0.8,
+   "errA": 4.5,
+   "errB": 4.2,
+   "success": true,
+   "robust": 0.4,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 6,
+   "version": 1,
+   "planner": "first",
+   "angle": 36.0,
+   "speed": 2.5,
+   "errA": 0.0,
+   "errB": 17.0,
+   "success": false,
+   "robust": 0.4,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 6,
+   "version": 1,
+   "planner": "seq",
+   "angle": 36.5,
+   "speed": 0.8,
+   "errA": 3.0,
+   "errB": 1.3,
+   "success": true,
+   "robust": 0.6,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 6,
+   "version": 1,
+   "planner": "joint",
+   "angle": 36.5,
+   "speed": 1.2,
+   "errA": 2.9,
+   "errB": 1.5,
+   "success": true,
+   "robust": 0.63,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 7,
+   "version": 0,
+   "planner": "first",
+   "angle": 151.0,
+   "speed": 2.0,
+   "errA": 0.0,
+   "errB": 45.6,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 7,
+   "version": 0,
+   "planner": "seq",
+   "angle": 180.5,
+   "speed": 2.0,
+   "errA": 2.2,
+   "errB": 6.8,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 7,
+   "version": 0,
+   "planner": "joint",
+   "angle": 50.5,
+   "speed": 1.2,
+   "errA": 5.1,
+   "errB": 6.5,
+   "success": true,
+   "robust": 0.1,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 7,
+   "version": 1,
+   "planner": "first",
+   "angle": 151.0,
+   "speed": 2.0,
+   "errA": 0.0,
+   "errB": 0.6,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 7,
+   "version": 1,
+   "planner": "seq",
+   "angle": 23.5,
+   "speed": 2.0,
+   "errA": 1.6,
+   "errB": 0.5,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 7,
+   "version": 1,
+   "planner": "joint",
+   "angle": 151.0,
+   "speed": 2.0,
+   "errA": 0.0,
+   "errB": 0.6,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 8,
+   "version": 0,
+   "planner": "first",
+   "angle": 307.0,
+   "speed": 1.6,
+   "errA": 0.1,
+   "errB": 63.8,
+   "success": false,
+   "robust": 0.03,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 8,
+   "version": 0,
+   "planner": "seq",
+   "angle": 105.0,
+   "speed": 2.0,
+   "errA": 1.7,
+   "errB": 41.2,
+   "success": false,
+   "robust": 0.03,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 8,
+   "version": 0,
+   "planner": "joint",
+   "angle": 305.0,
+   "speed": 0.8,
+   "errA": 5.7,
+   "errB": 4.9,
+   "success": true,
+   "robust": 0.37,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 8,
+   "version": 1,
+   "planner": "first",
+   "angle": 307.0,
+   "speed": 1.6,
+   "errA": 0.1,
+   "errB": 18.8,
+   "success": false,
+   "robust": 0.37,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 8,
+   "version": 1,
+   "planner": "seq",
+   "angle": 105.0,
+   "speed": 1.6,
+   "errA": 1.3,
+   "errB": 0.1,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 8,
+   "version": 1,
+   "planner": "joint",
+   "angle": 105.0,
+   "speed": 1.6,
+   "errA": 1.3,
+   "errB": 0.1,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.45,
+   "n_cand": 3600
+  },
+  {
+   "pair": 9,
+   "version": 0,
+   "planner": "first",
+   "angle": 330.0,
+   "speed": 2.5,
+   "errA": 0.0,
+   "errB": 10.0,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.4,
+   "n_cand": 3600
+  },
+  {
+   "pair": 9,
+   "version": 0,
+   "planner": "seq",
+   "angle": 325.5,
+   "speed": 1.2,
+   "errA": 4.4,
+   "errB": 1.2,
+   "success": true,
+   "robust": 0.17,
+   "sim_sec": 2.4,
+   "n_cand": 3600
+  },
+  {
+   "pair": 9,
+   "version": 0,
+   "planner": "joint",
+   "angle": 325.5,
+   "speed": 2.0,
+   "errA": 3.3,
+   "errB": 1.4,
+   "success": true,
+   "robust": 0.2,
+   "sim_sec": 2.4,
+   "n_cand": 3600
+  },
+  {
+   "pair": 9,
+   "version": 1,
+   "planner": "first",
+   "angle": 330.0,
+   "speed": 2.5,
+   "errA": 0.0,
+   "errB": 35.0,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.4,
+   "n_cand": 3600
+  },
+  {
+   "pair": 9,
+   "version": 1,
+   "planner": "seq",
+   "angle": 277.0,
+   "speed": 2.5,
+   "errA": 4.8,
+   "errB": 22.8,
+   "success": false,
+   "robust": 0.03,
+   "sim_sec": 2.4,
+   "n_cand": 3600
+  },
+  {
+   "pair": 9,
+   "version": 1,
+   "planner": "joint",
+   "angle": 350.5,
+   "speed": 2.5,
+   "errA": 9.1,
+   "errB": 10.5,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.4,
+   "n_cand": 3600
+  },
+  {
+   "pair": 10,
+   "version": 0,
+   "planner": "first",
+   "angle": 179.5,
+   "speed": 2.0,
+   "errA": 0.4,
+   "errB": 23.2,
+   "success": false,
+   "robust": 0.13,
+   "sim_sec": 2.43,
+   "n_cand": 3600
+  },
+  {
+   "pair": 10,
+   "version": 0,
+   "planner": "seq",
+   "angle": 187.0,
+   "speed": 2.5,
+   "errA": 5.0,
+   "errB": 4.1,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.43,
+   "n_cand": 3600
+  },
+  {
+   "pair": 10,
+   "version": 0,
+   "planner": "joint",
+   "angle": 187.0,
+   "speed": 2.5,
+   "errA": 5.0,
+   "errB": 4.1,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.43,
+   "n_cand": 3600
+  },
+  {
+   "pair": 10,
+   "version": 1,
+   "planner": "first",
+   "angle": 179.5,
+   "speed": 2.0,
+   "errA": 0.4,
+   "errB": 41.8,
+   "success": false,
+   "robust": 0.13,
+   "sim_sec": 2.43,
+   "n_cand": 3600
+  },
+  {
+   "pair": 10,
+   "version": 1,
+   "planner": "seq",
+   "angle": 179.5,
+   "speed": 2.5,
+   "errA": 1.3,
+   "errB": 37.6,
+   "success": false,
+   "robust": 0.03,
+   "sim_sec": 2.43,
+   "n_cand": 3600
+  },
+  {
+   "pair": 10,
+   "version": 1,
+   "planner": "joint",
+   "angle": 180.0,
+   "speed": 1.2,
+   "errA": 7.3,
+   "errB": 6.7,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.43,
+   "n_cand": 3600
+  },
+  {
+   "pair": 11,
+   "version": 0,
+   "planner": "first",
+   "angle": 115.5,
+   "speed": 2.0,
+   "errA": 0.2,
+   "errB": 20.1,
+   "success": false,
+   "robust": 0.23,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 11,
+   "version": 0,
+   "planner": "seq",
+   "angle": 262.0,
+   "speed": 1.6,
+   "errA": 3.6,
+   "errB": 12.7,
+   "success": true,
+   "robust": 0.07,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 11,
+   "version": 0,
+   "planner": "joint",
+   "angle": 230.0,
+   "speed": 2.0,
+   "errA": 6.6,
+   "errB": 6.3,
+   "success": true,
+   "robust": 0.3,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 11,
+   "version": 1,
+   "planner": "first",
+   "angle": 115.5,
+   "speed": 2.0,
+   "errA": 0.2,
+   "errB": 24.9,
+   "success": false,
+   "robust": 0.07,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 11,
+   "version": 1,
+   "planner": "seq",
+   "angle": 126.0,
+   "speed": 1.2,
+   "errA": 2.3,
+   "errB": 19.7,
+   "success": false,
+   "robust": 0.3,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 11,
+   "version": 1,
+   "planner": "joint",
+   "angle": 229.5,
+   "speed": 2.0,
+   "errA": 7.0,
+   "errB": 5.1,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.48,
+   "n_cand": 3600
+  },
+  {
+   "pair": 12,
+   "version": 0,
+   "planner": "first",
+   "angle": 221.0,
+   "speed": 2.0,
+   "errA": 0.4,
+   "errB": 16.9,
+   "success": false,
+   "robust": 0.07,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 12,
+   "version": 0,
+   "planner": "seq",
+   "angle": 322.5,
+   "speed": 2.5,
+   "errA": 2.9,
+   "errB": 7.7,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 12,
+   "version": 0,
+   "planner": "joint",
+   "angle": 278.5,
+   "speed": 2.0,
+   "errA": 4.9,
+   "errB": 0.1,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 12,
+   "version": 1,
+   "planner": "first",
+   "angle": 221.0,
+   "speed": 2.0,
+   "errA": 0.4,
+   "errB": 28.1,
+   "success": false,
+   "robust": 0.07,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 12,
+   "version": 1,
+   "planner": "seq",
+   "angle": 331.0,
+   "speed": 1.6,
+   "errA": 2.9,
+   "errB": 15.5,
+   "success": false,
+   "robust": 0.2,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 12,
+   "version": 1,
+   "planner": "joint",
+   "angle": 200.5,
+   "speed": 2.5,
+   "errA": 5.5,
+   "errB": 5.0,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 13,
+   "version": 0,
+   "planner": "first",
+   "angle": 220.5,
+   "speed": 2.0,
+   "errA": 0.1,
+   "errB": 31.2,
+   "success": false,
+   "robust": 0.13,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 13,
+   "version": 0,
+   "planner": "seq",
+   "angle": 245.0,
+   "speed": 1.6,
+   "errA": 4.0,
+   "errB": 13.8,
+   "success": true,
+   "robust": 0.03,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 13,
+   "version": 0,
+   "planner": "joint",
+   "angle": 135.0,
+   "speed": 2.5,
+   "errA": 5.9,
+   "errB": 6.2,
+   "success": true,
+   "robust": 0.0,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 13,
+   "version": 1,
+   "planner": "first",
+   "angle": 220.5,
+   "speed": 2.0,
+   "errA": 0.1,
+   "errB": 13.8,
+   "success": true,
+   "robust": 0.3,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 13,
+   "version": 1,
+   "planner": "seq",
+   "angle": 245.5,
+   "speed": 2.5,
+   "errA": 3.2,
+   "errB": 1.6,
+   "success": true,
+   "robust": 0.23,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 13,
+   "version": 1,
+   "planner": "joint",
+   "angle": 245.5,
+   "speed": 1.2,
+   "errA": 2.7,
+   "errB": 2.0,
+   "success": true,
+   "robust": 0.1,
+   "sim_sec": 2.46,
+   "n_cand": 3600
+  },
+  {
+   "pair": 14,
+   "version": 0,
+   "planner": "first",
+   "angle": 235.0,
+   "speed": 1.6,
+   "errA": 0.6,
+   "errB": 0.0,
+   "success": true,
+   "robust": 0.73,
+   "sim_sec": 2.47,
+   "n_cand": 3600
+  },
+  {
+   "pair": 14,
+   "version": 0,
+   "planner": "seq",
+   "angle": 235.0,
+   "speed": 1.6,
+   "errA": 0.6,
+   "errB": 0.0,
+   "success": true,
+   "robust": 0.73,
+   "sim_sec": 2.47,
+   "n_cand": 3600
+  },
+  {
+   "pair": 14,
+   "version": 0,
+   "planner": "joint",
+   "angle": 235.0,
+   "speed": 1.6,
+   "errA": 0.6,
+   "errB": 0.0,
+   "success": true,
+   "robust": 0.73,
+   "sim_sec": 2.47,
+   "n_cand": 3600
+  },
+  {
+   "pair": 14,
+   "version": 1,
+   "planner": "first",
+   "angle": 235.0,
+   "speed": 1.6,
+   "errA": 0.6,
+   "errB": 95.0,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.47,
+   "n_cand": 3600
+  },
+  {
+   "pair": 14,
+   "version": 1,
+   "planner": "seq",
+   "angle": 235.5,
+   "speed": 2.5,
+   "errA": 3.0,
+   "errB": 83.1,
+   "success": false,
+   "robust": 0.0,
+   "sim_sec": 2.47,
+   "n_cand": 3600
+  },
+  {
+   "pair": 14,
+   "version": 1,
+   "planner": "joint",
+   "angle": 238.0,
+   "speed": 1.6,
+   "errA": 9.5,
+   "errB": 9.4,
+   "success": true,
+   "robust": 0.5,
+   "sim_sec": 2.47,
+   "n_cand": 3600
+  }
+ ]
+}

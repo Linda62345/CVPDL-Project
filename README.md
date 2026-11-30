@@ -6,7 +6,7 @@
 
 | 資料夾 | 子題 | 負責人 | 狀態 |
 |---|---|---|---|
-| `twoGoal/` | 雙目標力：一次推桿同時滿足兩個目標（world model 先模擬、再用 Goal Force 生成） | （填 GitHub 帳號） | 開發中，在 branch `twoGoal/init` |
+| [`twoGoal/`](twoGoal/) | 雙目標力：一次推桿同時滿足兩個目標（world model 先模擬、再用 Goal Force 生成） | （填 GitHub 帳號） | 進行中 |
 | *（新增你的子題）* | | | |
 
 ## 資料夾結構
