@@ -1,0 +1,24 @@
+# ---- 大型檔案：每個人自己下載，不進 git ----
+# 原版程式 + venv + 權重（140 GB），用 setup/install.sh 安裝
+/goal-force/
+*.safetensors
+*.ckpt
+*.pth
+models/
+checkpoints/
+
+# ---- 環境、快取 ----
+venv/
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.ipynb_checkpoints/
+
+# ---- 執行紀錄、暫存 ----
+logs/
+*.log
+*.bak
+nohup.out
+*nohup*.out
+.DS_Store

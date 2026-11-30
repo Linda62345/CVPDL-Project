@@ -1,0 +1,25 @@
+# 共用環境
+
+所有子題都用同一份 Goal Force 程式和權重，避免版本不同造成結果對不上。
+
+| 檔案 | 用途 |
+|---|---|
+| `install.sh` | clone 原版 goal-force（固定 commit `2d0209d`）、套用 patch、建 venv、下載權重 |
+| `goal-force.patch` | 我們對原版的所有修改（目前只改 `scripts/inference/inference_goal_force.py`） |
+
+## 目前的修改
+- `--merge_rows`（twoGoal 加的）：把 CSV 的每一列控制訊號加總成**一支**影片（兩個目標力同時放進去）。不加這個參數時，行為和原版完全一樣。
+
+## 要改 goal-force 時
+1. 規則：**只加新參數，不改預設行為**，以免影響別人的實驗。
+2. 在 `goal-force/` 裡改完後，重新產生 patch：
+   ```bash
+   cd goal-force && git diff > ../setup/goal-force.patch
+   ```
+3. 開 PR，請至少一位組員 review；在上面的「目前的修改」補一行說明。
+4. 其他人 pull 之後，在 `goal-force/` 裡執行 `git checkout . && git apply ../setup/goal-force.patch`。
+
+## 執行注意（RTX 5090，32 GB）
+- 要設 `VRAM_LIMIT_GB=16` 和 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`，否則會 OOM。
+- 載入模型約 5–6 分鐘，每支影片（81 幀）約 21 分鐘。
+- 一張 GPU 同時只跑一個工作。
