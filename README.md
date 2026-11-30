@@ -22,7 +22,7 @@ CVPDL-Project/
 ## 開始使用
 
 ```bash
-git clone <這個 repo 的網址> CVPDL-Project
+git clone https://github.com/Linda62345/CVPDL-Project.git CVPDL-Project
 cd CVPDL-Project
 bash setup/install.sh        # 安裝 goal-force、venv、權重（權重約 130 GB）
 ```
