@@ -5,6 +5,9 @@
 
 完整計劃書：[`docs/research_plan_v3.md`](docs/research_plan_v3.md)；所有討論和決定：[`docs/discussion_log.md`](docs/discussion_log.md)。
 
+- 各實驗的 prompt 和箭頭怎麼設計、差在哪裡：[`experiments/README_prompts.md`](experiments/README_prompts.md)
+- 影片、縮圖、預覽圖放在哪裡：[`experiments/README_videos.md`](experiments/README_videos.md)
+
 ## 資料夾
 
 ```

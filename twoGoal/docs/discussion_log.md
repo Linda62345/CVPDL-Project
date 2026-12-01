@@ -246,3 +246,12 @@
 - 本紀錄以上的舊段落保留原本的路徑寫法（歷史紀錄，不改）。
 - 新增：根目錄 README（協作規則）、`.gitignore`、`setup/install.sh`、`setup/goal-force.patch`（goal-force 固定在 commit 2d0209d，只改 inference_goal_force.py 加 --merge_rows）、`common/`、`twoGoal/README.md`。
 - `run_plan.sh`：改成 dual_new_prompt 的 log 不存在時不等待（別人 clone 下來沒有 logs）。
+
+---
+## 2026-12-02 權重搬到 /service/flux，改用 symbolic link
+
+- 使用者把權重從 `~/gf_weights` 移到 `/service/flux/linda623458/gf_weights/`（models/ 118 GB、checkpoints/goal_force/step-3000.safetensors），要求善用 symbolic link。
+- 改了 3 個連結（原本都指向已不存在的 ~/gf_weights）：`goal-force/models`、`goal-force/checkpoints/goal_force/step-3000.safetensors`、`goal-force/checkpoints/wan2.2_controlnet_canny_edge/models`。驗證：checkpoint 可以讀（292 keys），models/Wan-AI 可以列出。
+- `setup/install.sh` 新增 `GF_WEIGHTS=<資料夾>`：同一台機器的組員用連結共用權重，不重新下載；`setup/README.md` 補說明。
+- 同學提供的 dataset `twoGoal/datasets/billiards_goal_force/`（8 場景 × blured/not_blured × cue/scene caption，單一目標力、力道 350、補黑邊）已檢視，待決定：B 目標怎麼補、跑哪些版本、是否移到 common/datasets/。
+- 使用者同意後刪除 baeir0 上重複的權重：goal-force/models_nfs_backup/（118 GB，和 flux 的 models/ 檔名、大小 18/18 相同）、checkpoints/goal_force/step-3000.safetensors.nfs_backup（7.5 GB，cmp 逐位元組相同）。goal-force/（不含 venv）剩 7.2 GB。
