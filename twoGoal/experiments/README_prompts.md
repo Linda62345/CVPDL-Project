@@ -1,5 +1,11 @@
 # Prompt（caption）和箭頭的設計說明
 
+> **結論：用 [03_dual_new_prompt](03_dual_new_prompt/) 的 prompt（寫出碰撞路徑，方向交給 A、B 兩支箭頭）。**
+>
+> 因為 [baseline](01_baseline/) 和 [dual](02_dual/) 用的 goal、order 兩種 prompt，雙目標都是 0 成功（0/32、0/18）。
+>
+> prompt 的原文：[03_dual_new_prompt/data/](03_dual_new_prompt/data/)（每個場景一個 CSV，`caption` 欄）
+
 Goal Force 的每支影片有兩種條件：
 - **箭頭（控制訊號）**：在某顆球上畫一個目標力（goal force），指定它「被撞之後要往哪個方向動」；或在母球上畫一個直接力（direct force），指定「怎麼推母球」。
 - **caption（文字 prompt）**：描述影片內容的一段英文。
