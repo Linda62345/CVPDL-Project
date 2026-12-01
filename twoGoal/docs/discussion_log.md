@@ -255,3 +255,13 @@
 - `setup/install.sh` 新增 `GF_WEIGHTS=<資料夾>`：同一台機器的組員用連結共用權重，不重新下載；`setup/README.md` 補說明。
 - 同學提供的 dataset `twoGoal/datasets/billiards_goal_force/`（8 場景 × blured/not_blured × cue/scene caption，單一目標力、力道 350、補黑邊）已檢視，待決定：B 目標怎麼補、跑哪些版本、是否移到 common/datasets/。
 - 使用者同意後刪除 baeir0 上重複的權重：goal-force/models_nfs_backup/（118 GB，和 flux 的 models/ 檔名、大小 18/18 相同）、checkpoints/goal_force/step-3000.safetensors.nfs_backup（7.5 GB，cmp 逐位元組相同）。goal-force/（不含 venv）剩 7.2 GB。
+
+---
+## 2026-12-02 評分：dual_new_prompt、B1、B2
+
+- 雙目標成功：dual_new_prompt 0/8、**B1 1/8（pool8）**、**B2 1/8（pool7）**；之前 baseline 0/32、dual 0/18。
+- B2 第一段最準（8/8 照規劃出發、7/8 撞到 A）；B1 常常不是母球去撞 A（A 自己動或別的球當母球）。
+- 寫出路徑的 caption（dual_new_prompt）沒有比 dual 好。
+- 規劃靠畫面邊框反彈的場景（pool1、2、3、8）不可能照演；不碰邊的 pool4、pool7 中，B2 pool7 成功。
+- 限制：1 seed × 8 場景，人工評分；B1、B2 同時改了箭頭和 prompt。
+- 詳細：`experiments/03_dual_new_prompt/results/README.md`、`experiments/05_plan_to_video/results/README.md`。
