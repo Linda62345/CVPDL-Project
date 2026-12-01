@@ -19,6 +19,11 @@
 3. 開 PR，請至少一位組員 review；在上面的「目前的修改」補一行說明。
 4. 其他人 pull 之後，在 `goal-force/` 裡執行 `git checkout . && git apply ../setup/goal-force.patch`。
 
+## 權重放哪裡
+- 權重很大（Wan2.2 約 118 GB + Goal Force checkpoint 7.5 GB），用 symbolic link 指過去，不要複製。
+- 目前這台機器的權重在 `/service/flux/linda623458/gf_weights/`（`models/`、`checkpoints/goal_force/`）。
+- 同一台機器上的組員：`GF_WEIGHTS=/service/flux/linda623458/gf_weights bash setup/install.sh`，會自動建立連結，不用重新下載（需要該資料夾的讀取權限）。
+
 ## 執行注意（RTX 5090，32 GB）
 - 要設 `VRAM_LIMIT_GB=16` 和 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`，否則會 OOM。
 - 載入模型約 5–6 分鐘，每支影片（81 幀）約 21 分鐘。
