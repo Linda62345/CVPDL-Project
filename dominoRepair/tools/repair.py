@@ -96,6 +96,47 @@ def front_texture(frame, mask, out_w=40, out_h=80):
     dst = np.array([[0, 0], [out_w - 1, 0], [out_w - 1, out_h - 1], [0, out_h - 1]], np.float32)
     M = cv2.getPerspectiveTransform(box, dst)
     tex = cv2.warpPerspective(frame, M, (out_w, out_h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    return clean_texture(tex)
+
+
+def contamination(frame, mask):
+    """骨牌正面裁切裡「不是米白也不是黑點」的比例（被球等物體擋住的程度）。"""
+    box, _, _ = fit_quad(mask)
+    M = cv2.getPerspectiveTransform(box, np.float32([[0, 0], [39, 0], [39, 79], [0, 79]]))
+    raw = cv2.warpPerspective(frame, M, (40, 80))
+    hsv = cv2.cvtColor(raw, cv2.COLOR_RGB2HSV)
+    h, sat, v = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
+    # 飽和、色相不是米白的像素（紅球、桌布）；黑點（低亮度）不算
+    off = ((h < 8) | (h > 40)) & (sat > 60) & (v > 40)
+    return float(off.mean()) if mask.sum() >= 10 else 1.0
+
+
+def build_textures(frame, init, max_contam=0.08):
+    """每張骨牌的正面貼圖；被擋住太多（例如紅球貼著第一張骨牌）就借最近、乾淨的鄰居的貼圖。"""
+    N = init.shape[0]
+    contam = np.array([contamination(frame, init[i]) for i in range(N)])
+    base = np.median(contam[contam < 1])
+    texes = [front_texture(frame, init[i]) if init[i].sum() >= 10 else None for i in range(N)]
+    cent = [np.argwhere(init[i]).mean(0) if init[i].sum() >= 10 else np.array([1e9, 1e9]) for i in range(N)]
+    for i in range(N):
+        if texes[i] is None or contam[i] > base + max_contam:
+            cands = [j for j in range(N) if j != i and texes[j] is not None and contam[j] <= base + max_contam]
+            if cands:
+                j = min(cands, key=lambda j: np.linalg.norm(cent[j] - cent[i]))
+                texes[i] = texes[j].copy()
+    return texes
+
+
+def clean_texture(tex):
+    """貼圖裡不是骨牌的顏色（旁邊的紅球、桌布）用 inpaint 補掉：只留米白色與黑點。"""
+    hsv = cv2.cvtColor(tex, cv2.COLOR_RGB2HSV)
+    h, sat, v = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
+    cream = (h >= 8) & (h <= 40) & (sat <= 150) & (v >= 90)
+    dark = v < 90
+    bad = ~(cream | dark)
+    if 0 < bad.mean() < 0.5:
+        bad = cv2.dilate(bad.astype(np.uint8), np.ones((3, 3), np.uint8))
+        tex = cv2.inpaint(tex, bad, 3, cv2.INPAINT_TELEA)
     return tex
 
 
@@ -156,7 +197,8 @@ def build_repair_masks(masks, init, margin_frames=2, dilate=6, static_ids=(), sc
                         pose = neighbor_rest_pose(i, masks, init, st, is_bad)
                     if pose is None:
                         pose = last_good(masks, st, init, max(0, first_bad - 1), i)
-                    st["rest"][i] = (first_bad, pose)
+                    # 倒下姿態不能早於骨牌自己倒下的時間（否則會改到倒塌順序）；在那之前用它自己最後一個好的遮罩
+                    st["rest"][i] = (max(first_bad, int(ft[i]) + 2), pose)
         if scope == "fallen" or i in static_ids:
             # 所有倒下的骨牌都重畫（從倒下前 margin 幀開始）
             start = (ft[i] - margin_frames if ft[i] > 0 else 0) if ft[i] >= 0 else T
@@ -389,10 +431,12 @@ def main():
     if args.tex_video:
         tframes, _ = read_video(args.tex_video)
         _, tinit = load_tracks(args.tex_tracks)
-        texes = [front_texture(tframes[0], tinit[i]) if tinit[i].sum() >= 10 else front_texture(frames[0], init[i])
-                 for i in range(init.shape[0])]
+        texes = build_textures(tframes[0], tinit)
+        own = build_textures(frames[0], init)
+        texes = [t if t is not None else o for t, o in zip(texes, own)]
     else:
-        texes = [front_texture(frames[0], init[i]) for i in range(init.shape[0])]
+        texes = build_textures(frames[0], init)
+    texes = [t if t is not None else np.full((80, 40, 3), 200, np.uint8) for t in texes]
     pasted = paste_video(frames, masks, init, used, active, st, texes, rmask, clean_bg=not args.no_clean_bg)
     fixed = ref_sheet(texes)
     posed = ref_sheet(None, fallen_view_crops(frames, masks, init, used, active, st, texes, T))
