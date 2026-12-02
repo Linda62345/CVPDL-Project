@@ -45,6 +45,12 @@ D_MIN, D_MAX = W / 8, W / 2          # 光點能表示的移動距離（px）
 DATA = os.path.join(HERE, "data"); PREV = os.path.join(HERE, "previews")
 NAMES = v1.NAMES
 CALIB = os.path.join(EXP, "06_force_calibration", "results", "calib.json")
+# 2026-12-03 使用者：「不碰邊不一定要規定，可以看看模型能不能自己判斷是不是牆壁」、「每個場景都要跑」
+#   → 先找不碰邊的解，沒有才允許 B 被撞之前碰邊 1、2 次（畫面邊框當桌邊）；
+#     做不到的場景也輸出最佳努力的 CSV（plans.json 的 both_ok=False）。
+#   設 NO_CUSHION=1 可回到 v2 原本的規則（只允許 0 次、只輸出可行場景）。
+CUSH_LEVELS = (0,) if os.environ.get("NO_CUSHION") == "1" else (0, 1, 2)
+ALL_SCENES = os.environ.get("NO_CUSHION") != "1"
 
 
 def load_calib():
@@ -116,14 +122,14 @@ def plan_scene(name, summ, dn):
     both = (errA <= TAU) & (errB <= TAU)
     chosen = None
     for use_force in (True, False):           # 力道限制優先；真的沒有解才拿掉
-        for max_cush in (0,):
+        for max_cush in CUSH_LEVELS:
             valid = base_ok & (res["first_cush"][:, 2] <= max_cush) & (force_ok if use_force else True)
             if (both & valid).any():
                 chosen = (use_force, max_cush); break
         if chosen:
             break
     if chosen is None:
-        chosen = (False, 0); valid = base_ok & (res["first_cush"][:, 2] <= 0)
+        chosen = (False, CUSH_LEVELS[-1]); valid = base_ok & (res["first_cush"][:, 2] <= CUSH_LEVELS[-1])
     margin = np.where(valid, np.minimum(TAU - errA, TAU - errB), -999.0).reshape(len(ANGS), len(SPEEDS))
     robust = margin.copy()
     for d in range(1, NB + 1):
@@ -184,7 +190,7 @@ def main():
         b2 = dict(base, projectile_force_angle=plan["push_angle"], projectile_force_magnitude=plan["F_direct"],
                   target_indirect_force_angle=-1.0, target_indirect_force_magnitude=-1.0)
         b1d = dict(b1, target_start_frame=plan["target_start_frame"])
-        for tag, row, cc in ((("B1v2", b1, cols), ("B2v2", b2, cols), ("B1delay", b1d, cols + ["target_start_frame"])) if plan["both_ok"] else ()):
+        for tag, row, cc in ((("B1v2", b1, cols), ("B2v2", b2, cols), ("B1delay", b1d, cols + ["target_start_frame"])) if (plan["both_ok"] or ALL_SCENES) else ()):
             with open(os.path.join(DATA, f"{name}_{tag}.csv"), "w", newline="") as f:
                 wr = csv.DictWriter(f, fieldnames=cc); wr.writeheader(); wr.writerow(row)
         # 預覽

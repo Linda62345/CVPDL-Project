@@ -10,7 +10,7 @@ E1：驗收迴圈（simulate → generate N 支 → verify → 選一支）。
 輸出：results/loop.json、results/loop.md
 用法：goal-force/venv/bin/python twoGoal/experiments/08_verify_loop/run_loop.py
 """
-import csv, json, os, sys
+import csv, glob, json, os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,22 +31,22 @@ def main():
         for r in csv.DictReader(open(HUMAN)):
             human[(r["tag"], r["scene"], int(r["seed"]))] = int(r["both_ok"])
     rows = []
-    for tag in TAGS:
-        tl = os.path.join(V2, "outputs", tag, "timings.jsonl")
-        if not os.path.exists(tl):
-            continue
+    # 2026-12-03 起 07 的影片放在 outputs/<場景>/<條件>/（pool4、pool7 是指向原檔的 symbolic link）
+    for tag, tl in [(t, f) for t in TAGS for f in sorted(glob.glob(os.path.join(V2, "outputs", "pool*", t, "timings.jsonl")))]:
         for line in open(tl):
             e = json.loads(line)
             if e.get("event") != "video":
                 continue
             scene = os.path.basename(e["csv"]).split("_")[0]
             s = SUMM[f"{scene}_arrowA_goal"]; p = PLANS[scene]
-            v = os.path.join(V2, "outputs", tag, os.path.basename(e["video"]))
+            v = os.path.join(os.path.dirname(tl), os.path.basename(e["video"]))
+            if not os.path.exists(v):
+                continue
             res = judge(v, s["C"], s["A"], s["B"], p["goal_A"], p["goal_B"], p["r_px"])
             truth = human.get((tag, scene, int(e["seed"])), int(res["both_ok"]))
             rows.append(dict(tag=tag, scene=scene, seed=int(e["seed"]), score=res["score"], auto_both_ok=int(res["both_ok"]),
                              truth_both_ok=truth, truth_source="human" if (tag, scene, int(e["seed"])) in human else "auto",
-                             dirA=res["dirA"], dirB=res["dirB"], onsets=[res["onset_C"], res["onset_A"], res["onset_B"]],
+                             dirA=res["dirA"], dirB=res["dirB"], plan_feasible=bool(PLANS[scene]["both_ok"]), cushions=PLANS[scene]["max_cushions"], onsets=[res["onset_C"], res["onset_A"], res["onset_B"]],
                              video=os.path.basename(v)))
             print(rows[-1], flush=True)
     groups = {}
