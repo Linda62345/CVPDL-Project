@@ -7,6 +7,7 @@
 | 資料夾 | 子題 | 負責人 | 狀態 |
 |---|---|---|---|
 | `twoGoal/` | 雙目標力：一次推桿同時滿足兩個目標（world model 先模擬、再用 Goal Force 生成） | （填 GitHub 帳號） | 開發中，在 branch `twoGoal/init` |
+| `dominoRepair/` | 骨牌外觀修復（單回合）與兩回合物件記憶（SAM2 + VACE） | ddttyyss | 開發中，在 branch `dominoRepair/init` |
 | *（新增你的子題）* | | | |
 
 ## 資料夾結構
