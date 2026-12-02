@@ -265,3 +265,15 @@
 - 規劃靠畫面邊框反彈的場景（pool1、2、3、8）不可能照演；不碰邊的 pool4、pool7 中，B2 pool7 成功。
 - 限制：1 seed × 8 場景，人工評分；B1、B2 同時改了箭頭和 prompt。
 - 詳細：`experiments/03_dual_new_prompt/results/README.md`、`experiments/05_plan_to_video/results/README.md`。
+
+---
+## 2026-12-02 research_plan_v4：修正力道問題（使用者：「四步都做」，睡前同意）
+
+- 使用者同意這次 `pip install pooltool-billiards`（下次仍要先問）。裝進 goal-force 的 venv 會讓 numpy 2.5.4 降到 2.3.5，所以改裝在獨立的 `CVPDL-Project/.venv-pooltool/`（pip 快取在 `.cache/pip`），goal-force 環境沒動。
+- 使用者指出：05 的 pool2 規劃讓母球往後打、撞畫面下緣反彈，根本不可能 → v2 不允許靠邊框反彈，做不到就標 infeasible。
+- 使用者允許讀 CVPDL-Project 裡任何資料夾。
+- 第 2 步力道校準（16 支）：**力道幾乎控制不了距離**（力道 30 和 200 母球都走約 470–510 px），影片中減速度約 50.8 px/s²。
+- 第 1 步規劃器 v2（07_plan_v2）：用校準的減速度、不碰邊 → 只有 pool4、pool7 可行。
+- 第 3 步 pooltool：2D 規劃 → pooltool 驗收，共同規劃 30/30 → 7/30；直接用 pooltool 規劃 26/30、配對 13/15、雜訊下 38.7%。
+- 第 4 步：推論程式新增 `--delay_goal`（已更新 setup/goal-force.patch，在 main）。
+- GPU：B2v2、B1v2、B1delay × pool4、pool7 × seed 0/1/2（18 支）執行中。
