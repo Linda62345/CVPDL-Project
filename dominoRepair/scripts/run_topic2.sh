@@ -51,7 +51,7 @@ if [ -f M2.mp4 ]; then track M2; evalv M2; fi
 
 "$PY" - <<EOF
 import json, glob, os
-cols = [("A_stay_fallen", "A 維持倒下↑"), ("A_stood_up", "A 站回來↓"), ("A_lost", "A 消失↓"), ("A_moved", "A 自己移動↓"),
+cols = [("extra_cream_px", "憑空出現的骨牌色像素↓"), ("A_stay_fallen", "A 維持倒下↑"), ("A_stood_up", "A 站回來↓"), ("A_lost", "A 消失↓"), ("A_moved", "A 自己移動↓"),
         ("A_deform_rate", "A 變形率↓"), ("B_fell", "B 倒下比例↑"), ("B_lost", "B 消失↓"),
         ("pips_turn2_start", "起始點數"), ("pips_turn2_end", "終幀點數")]
 rows = ["| 方法 | " + " | ".join(c[1] for c in cols) + " |", "|---" * (len(cols) + 1) + "|"]

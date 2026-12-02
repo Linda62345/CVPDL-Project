@@ -19,7 +19,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import read_video, write_video, detect_pips, table_roi  # noqa: E402
+from common import read_video, write_video, detect_pips, table_roi, domino_region  # noqa: E402
 from common import load_tracks  # noqa: E402
 from evaluate import per_domino_states, fall_times, geom  # noqa: E402
 
@@ -109,9 +109,14 @@ def evaluate2(args):
             moved[i] = inter / max(1, union) < 0.5
     st2 = per_domino_states(m2, init2)
     bad2 = st2["lost"] | st2["deformed"]
+    # 憑空出現的物件：沒被任何追蹤遮罩蓋到的骨牌色像素（終幀減第 0 幀）
+    def untracked_cream(t):
+        cov = cv2.dilate(m2[t].any(0).astype(np.uint8), np.ones((11, 11), np.uint8)) > 0
+        return int(((domino_region(frames[t], roi) > 0) & ~cov).sum())
     roi = table_roi(frames[0].shape)
     res = dict(
         video=os.path.basename(args.video), nA=int(len(A)), nB=int(len(B)),
+        extra_cream_px=untracked_cream(T - 1) - untracked_cream(0),
         A_stay_fallen=float(final_fallen[A].mean()) if len(A) else float("nan"),
         A_stood_up=int(stood_up[A].sum()) if len(A) else 0,
         A_lost=int(lost_final[A].sum()) if len(A) else 0,
