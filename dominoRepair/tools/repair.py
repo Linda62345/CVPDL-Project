@@ -26,7 +26,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import GF, read_video, write_video  # noqa: E402
 from common import load_tracks  # noqa: E402
-from evaluate import per_domino_states, fall_times, geom  # noqa: E402
+from evaluate import per_domino_states, fall_times, geom, rest_bad  # noqa: E402
 
 VACE_DIR = os.path.join(GF, "models", "Wan-AI", "Wan2.1-VACE-1.3B")
 T2V_DIR = os.path.join(GF, "models", "Wan-AI", "Wan2.1-T2V-1.3B")
@@ -60,9 +60,39 @@ def ordered_box(mask):
     return box.astype(np.float32), w, h
 
 
+def fit_quad(mask):
+    """把遮罩擬合成四邊形（透視下骨牌的一個面是一般四邊形，不是旋轉矩形）。
+    角的順序同 ordered_box：[0]->[1] 短邊、[1]->[2] 長邊、第一條短邊在上方。擬合失敗就退回最小外接矩形。"""
+    m = mask.astype(np.uint8)
+    cnts, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not cnts:
+        return ordered_box(mask)
+    hull = cv2.convexHull(max(cnts, key=cv2.contourArea))
+    peri = cv2.arcLength(hull, True)
+    quad = None
+    for eps in np.linspace(0.01, 0.12, 23):
+        ap = cv2.approxPolyDP(hull, eps * peri, True)
+        if len(ap) == 4:
+            quad = ap[:, 0, :].astype(np.float32)
+            break
+    if quad is None or cv2.contourArea(quad) < 0.7 * m.sum():
+        return ordered_box(mask)
+    # 逆時針/順時針統一成順時針（影像座標）
+    if cv2.contourArea(quad, oriented=True) < 0:
+        quad = quad[::-1].copy()
+    L = [np.linalg.norm(quad[(k + 1) % 4] - quad[k]) for k in range(4)]
+    if L[0] + L[2] > L[1] + L[3]:          # 讓 0->1、2->3 是短邊
+        quad = np.roll(quad, -1, axis=0)
+    if (quad[0] + quad[1])[1] > (quad[2] + quad[3])[1]:
+        quad = np.roll(quad, 2, axis=0)
+    w = float(np.linalg.norm(quad[1] - quad[0]))
+    h = float(np.linalg.norm(quad[2] - quad[1]))
+    return quad.astype(np.float32), w, h
+
+
 def front_texture(frame, mask, out_w=40, out_h=80):
-    """從第 0 幀把一張骨牌的正面拉成直立長方形貼圖（含 alpha）。"""
-    box, w, h = ordered_box(mask)
+    """從第 0 幀把一張骨牌的正面拉成直立長方形貼圖（用四邊形擬合，避免裁到旁邊的球）。"""
+    box, w, h = fit_quad(mask)
     dst = np.array([[0, 0], [out_w - 1, 0], [out_w - 1, out_h - 1], [0, out_h - 1]], np.float32)
     M = cv2.getPerspectiveTransform(box, dst)
     tex = cv2.warpPerspective(frame, M, (out_w, out_h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -70,8 +100,8 @@ def front_texture(frame, mask, out_w=40, out_h=80):
 
 
 def render_at(tex, mask_t, shape):
-    """把正面貼圖變形到第 t 幀骨牌遮罩的最小外接矩形（已知幾何的簡化渲染）。回傳 (rgb, alpha)。"""
-    box, _, _ = ordered_box(mask_t)
+    """把正面貼圖用 homography 變形到第 t 幀骨牌遮罩擬合的四邊形（已知幾何的簡化渲染）。回傳 (rgb, alpha)。"""
+    box, _, _ = fit_quad(mask_t)
     th, tw = tex.shape[:2]
     src = np.array([[0, 0], [tw - 1, 0], [tw - 1, th - 1], [0, th - 1]], np.float32)
     M = cv2.getPerspectiveTransform(src, box)
@@ -84,7 +114,7 @@ def render_at(tex, mask_t, shape):
 
 # ---------------------------------------------------------------- 修復遮罩
 
-def build_repair_masks(masks, init, margin_frames=2, dilate=6):
+def build_repair_masks(masks, init, margin_frames=2, dilate=6, static_ids=(), scope="bad", min_bad=3):
     """每幀要修的區域：已開始倒下（或消失／變形）的骨牌的遮罩；消失的骨牌用最後一個好的遮罩。
 
     還沒動的骨牌不碰，這樣倒塌順序不會被修復過程改到。
@@ -94,13 +124,27 @@ def build_repair_masks(masks, init, margin_frames=2, dilate=6):
     st = per_domino_states(masks, init)
     ft = fall_times(st["fallen"])
     st["rest"] = rest_poses(masks, st, init)
+    for i in static_ids:          # 子題 2：第一回合已倒下的骨牌，第 0 幀就是靜止姿態
+        if init[i].sum() >= 10:
+            st["rest"][i] = (0, init[i])
+            ft[i] = 0
     bad = st["lost"] | st["deformed"]
     used = np.zeros_like(masks)
     active = np.zeros((T, N), bool)
+    is_bad = rest_bad(st, T, min_bad)
     for i in range(N):
-        start = ft[i] - margin_frames if ft[i] >= 0 else T
-        first_bad = np.argmax(bad[:, i]) if bad[:, i].any() else T
-        start = max(0, min(start, first_bad))
+        first_bad = T
+        if is_bad[i]:
+            s0 = max(0, int(st["settle"][i])) if st["settle"][i] >= 0 else 0
+            first_bad = s0 + int(np.argmax(bad[s0:, i])) if bad[s0:, i].any() else T
+        if scope == "fallen" or i in static_ids:
+            # 所有倒下的骨牌都重畫（從倒下前 margin 幀開始）
+            start = (ft[i] - margin_frames if ft[i] > 0 else 0) if ft[i] >= 0 else T
+            start = max(0, min(start, first_bad))
+        else:
+            # scope="bad"（預設，最小介入）：只修「真的壞掉」的骨牌（≥ min_bad 幀 lost/deformed），
+            # 從第一個壞掉的幀前 margin 幀修到最後；沒壞的骨牌和 Goal Force 原版逐像素相同
+            start = max(0, first_bad - margin_frames) if first_bad < T else T
         last_good = None
         for t in range(T):
             g = geom(masks[t, i])
@@ -155,15 +199,25 @@ def pose_for_render(masks, used, active, st, init, t, i):
     return m
 
 
-def paste_video(frames, masks, init, used, active, st, texes):
+def paste_video(frames, masks, init, used, active, st, texes, rmask=None, clean_bg=True):
+    """依姿態把正面貼圖畫回去。clean_bg：先把修復遮罩內的原像素（糊掉的殘影）用 inpaint 抹掉，
+    再由遠到近（質心 y 小到大）畫骨牌，得到「乾淨桌面 + 剛體骨牌」的提示畫面。"""
     T = len(frames)
     out = []
     for t in range(T):
-        f = frames[t].astype(np.float32)
+        f = frames[t]
+        if clean_bg and rmask is not None and (rmask[t] > 0.5).any():
+            f = cv2.inpaint(f, (rmask[t] > 0.5).astype(np.uint8), 5, cv2.INPAINT_TELEA)
+        f = f.astype(np.float32)
+        todo = []
         for i in range(masks.shape[1]):
             if not active[t, i]:
                 continue
             m = pose_for_render(masks, used, active, st, init, t, i)
+            if m.sum() < 5:
+                continue
+            todo.append((np.nonzero(m)[0].mean(), m, i))
+        for _, m, i in sorted(todo, key=lambda x: x[0]):
             rgb, a = render_at(texes[i], m, f.shape)
             a = cv2.GaussianBlur(a, (3, 3), 0)[..., None]
             f = f * (1 - a) + rgb.astype(np.float32) * a
@@ -272,6 +326,15 @@ def main():
     ap.add_argument("--vram_limit", type=float, default=10.0)
     ap.add_argument("--save_debug", action="store_true")
     ap.add_argument("--no_rest_pose", action="store_true", help="消融：不用靜止姿態先驗")
+    ap.add_argument("--no_clean_bg", action="store_true", help="消融：貼圖前不先抹掉遮罩內的殘影")
+    ap.add_argument("--tex_video", default=None,
+                    help="子題 2 M2：外觀參考（正面貼圖）改從這支影片的第 0 幀取（第一回合原始起始圖），"
+                         "而不是從要修的影片第 0 幀取（已經有第一回合的瑕疵）")
+    ap.add_argument("--tex_tracks", default=None, help="和 --tex_video 對應的 tracks（同一組骨牌 ID）")
+    ap.add_argument("--scope", default="bad", choices=["bad", "fallen"],
+                    help="bad：只修壞掉的骨牌（最小介入，預設）；fallen：所有倒下的骨牌都重畫")
+    ap.add_argument("--static_ids", type=int, nargs="*", default=[],
+                    help="子題 2：已經倒下、應保持靜止的骨牌 ID（第 0 幀起就修、姿態固定為第 0 幀）")
     args = ap.parse_args()
     global USE_REST_POSE
     USE_REST_POSE = not args.no_rest_pose
@@ -283,9 +346,15 @@ def main():
     T = ((T - 1) // 4) * 4 + 1  # Wan 需要 4k+1 幀
     frames, masks = frames[:T], masks[:T]
 
-    rmask, used, active, st = build_repair_masks(masks, init)
-    texes = [front_texture(frames[0], init[i]) for i in range(init.shape[0])]
-    pasted = paste_video(frames, masks, init, used, active, st, texes)
+    rmask, used, active, st = build_repair_masks(masks, init, static_ids=args.static_ids, scope=args.scope)
+    if args.tex_video:
+        tframes, _ = read_video(args.tex_video)
+        _, tinit = load_tracks(args.tex_tracks)
+        texes = [front_texture(tframes[0], tinit[i]) if tinit[i].sum() >= 10 else front_texture(frames[0], init[i])
+                 for i in range(init.shape[0])]
+    else:
+        texes = [front_texture(frames[0], init[i]) for i in range(init.shape[0])]
+    pasted = paste_video(frames, masks, init, used, active, st, texes, rmask, clean_bg=not args.no_clean_bg)
     fixed = ref_sheet(texes)
     posed = ref_sheet(None, fallen_view_crops(frames, masks, init, used, active, st, texes, T))
 
@@ -319,7 +388,7 @@ def main():
     write_video(args.out, out, fps)
     if args.save_debug and args.method != "paste":
         write_video(base + "_raw.mp4", gen, fps)
-    meta = dict(method=args.method, rest_pose=USE_REST_POSE, video=os.path.basename(args.video), seed=args.seed, steps=args.steps,
+    meta = dict(method=args.method, scope=args.scope, rest_pose=USE_REST_POSE, clean_bg=not args.no_clean_bg, tex_video=args.tex_video, video=os.path.basename(args.video), seed=args.seed, steps=args.steps,
                 denoise=args.denoise, prompt=args.prompt, sec=round(time.time() - t0, 1),
                 n_active=int(active[-1].sum()), mask_frac=float(rmask.mean()))
     with open(base + ".json", "w") as f:

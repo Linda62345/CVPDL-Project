@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import read_video  # noqa: E402
 
 COLS = [("n_init", "骨牌數"), ("n_final_ok", "終幀完整"), ("n_final_lost", "終幀消失"),
-        ("deform_rate", "倒後變形率↓"), ("fall_order_tau", "順序τ↑"), ("fall_time_mae", "倒下時間差↓"),
+        ("deform_rate", "倒後變形率↓"), ("rest_deform_rate", "靜止後變形率↓"), ("n_rest_bad", "靜止後壞掉數↓"), ("fall_order_tau", "順序τ↑"), ("fall_time_mae", "倒下時間差↓"),
         ("final_state_agree", "終態一致↑"), ("fallen_pips_final", "倒下區點數↑"),
         ("fallen_sharp_final", "倒下區清晰度↑"), ("fallen_cream_frac_final", "倒下區骨牌色比例↑")]
 ORDER = ["orig", "inpaint_only", "fixed_ref", "pose_ref", "pose_hint", "paste", "paste_vace"]

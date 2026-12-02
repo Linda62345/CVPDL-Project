@@ -10,7 +10,8 @@
 狀態：
   lost        area_ratio < 0.2（消失）
   fallen      h_ratio < 0.65 或長軸方向偏離第 0 幀 > 40°
-  deformed    非 lost 且 rect < 0.75 × 第 0 幀 rect，或 area_ratio > 2.5（膨脹、黏在一起）
+  deformed    非 lost 且 solidity < 0.8 × 第 0 幀（不規則、融化、裂開），或 area_ratio > 2.5（膨脹）；
+              停住之後面積超出停住時的 [0.6, 1.5] 倍或和停住遮罩 IoU < 0.5（縮小、長大變形、自己移動）
 
 指標：
   n_init / n_final_ok     第 0 幀骨牌數 / 終幀完整（非 lost、非 deformed）的骨牌數
@@ -42,8 +43,9 @@ def geom(mask):
     pts = np.stack([xs, ys], 1).astype(np.float32)
     (cx, cy), (rw, rh), ang = cv2.minAreaRect(pts)
     long_ang = ang if rw >= rh else ang + 90.0
+    hull = cv2.convexHull(pts)
     return dict(area=len(xs), h=float(ys.max() - ys.min() + 1), w=float(xs.max() - xs.min() + 1),
-                rect=float(len(xs) / max(1.0, rw * rh)), cx=float(cx), cy=float(cy), long_ang=float(long_ang))
+                rect=float(len(xs) / max(1.0, rw * rh)), solid=float(len(xs) / max(1.0, cv2.contourArea(hull) + 1)), cx=float(cx), cy=float(cy), long_ang=float(long_ang))
 
 
 def ang_diff(a, b):
@@ -65,7 +67,8 @@ def per_domino_states(masks, init_masks):
                 continue
             h_ratio = g["h"] / g0[i]["h"]
             st["fallen"][t, i] = h_ratio < 0.65 or ang_diff(g["long_ang"], g0[i]["long_ang"]) > 40
-            st["deformed"][t, i] = g["rect"] < 0.75 * g0[i]["rect"] or g["area"] > 2.5 * g0[i]["area"]
+            # 不用 rect：倒下的骨牌斜看是平行四邊形，rect 本來就會掉。用凸性（solidity）：剛體投影是凸的
+            st["deformed"][t, i] = g["solid"] < 0.8 * g0[i]["solid"] or g["area"] > 2.5 * g0[i]["area"]
     # lost 的骨牌視為「狀態未知」，倒下判斷沿用前一幀
     for i in range(N):
         for t in range(1, T):
@@ -102,19 +105,41 @@ def settle_times(masks, st, ft, ang_tol=4.0, move_tol=3.0, h_tol=0.15):
     return out
 
 
-def add_shrink_deform(masks, st, shrink=0.5):
-    """停住之後面積掉到停住時的 shrink 倍以下 → 算 deformed（骨牌倒下後慢慢縮小/融化）。"""
+def add_shrink_deform(masks, st, lo=0.6, hi=1.5, iou_min=0.5):
+    """停住之後骨牌不該再變：面積超出停住時的 [lo, hi] 倍（縮小/融化/長大變形），
+    或和停住時的遮罩 IoU < iou_min（自己移動、站回來）→ 算 deformed。"""
     ft = fall_times(st["fallen"])
     stt = settle_times(masks, st, ft)
     for i in range(masks.shape[1]):
         if stt[i] < 0:
             continue
-        a0 = masks[stt[i], i].sum()
+        m0 = masks[stt[i], i]
+        a0 = m0.sum()
         for t in range(stt[i], masks.shape[0]):
-            if not st["lost"][t, i] and masks[t, i].sum() < shrink * a0:
+            if st["lost"][t, i]:
+                continue
+            m = masks[t, i]
+            a = m.sum()
+            iou = (m & m0).sum() / max(1, (m | m0).sum())
+            if a < lo * a0 or a > hi * a0 or iou < iou_min:
                 st["deformed"][t, i] = True
     st["settle"] = stt
     return st
+
+
+def rest_bad(st, T, min_bad=3):
+    """每張骨牌是否「靜止後壞掉」：停住之後 ≥ min_bad 幀 lost/deformed，或終幀 lost。
+    （倒下途中被鄰居遮住造成的遮罩凹陷不算。）"""
+    bad = st["lost"] | st["deformed"]
+    N = bad.shape[1]
+    out = np.zeros(N, bool)
+    for i in range(N):
+        s = st["settle"][i]
+        if s >= 0 and bad[s:, i].sum() >= min_bad:
+            out[i] = True
+        if st["lost"][T - 1, i]:
+            out[i] = True
+    return out
 
 
 def fall_times(fallen, hold=3):
@@ -168,6 +193,9 @@ def evaluate(video, tracks, ref_tracks=None):
         n_final_ok=int((~bad[T - 1]).sum()),
         n_final_lost=int(st["lost"][T - 1].sum()),
         deform_rate=float(bad[after_fall].mean()) if after_fall.any() else 0.0,
+        rest_deform_rate=float(np.mean([bad[st["settle"][i]:, i].mean() for i in range(N) if st["settle"][i] >= 0]))
+        if (st["settle"] >= 0).any() else 0.0,
+        n_rest_bad=int(rest_bad(st, T).sum()),
         deform_rate_all=float(bad.mean()),
         pips0=pips0, pipsT=pipsT, pips_ratio_final=pipsT / max(1, pips0),
         sharp_ratio_final=shT / max(1e-6, sh0),
