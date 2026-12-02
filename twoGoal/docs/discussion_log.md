@@ -277,3 +277,11 @@
 - 第 3 步 pooltool：2D 規劃 → pooltool 驗收，共同規劃 30/30 → 7/30；直接用 pooltool 規劃 26/30、配對 13/15、雜訊下 38.7%。
 - 第 4 步：推論程式新增 `--delay_goal`（已更新 setup/goal-force.patch，在 main）。
 - GPU：B2v2、B1v2、B1delay × pool4、pool7 × seed 0/1/2（18 支）執行中。
+
+---
+## 2026-12-02 計劃書 v5：兩個 world model，一個動作
+
+- 使用者要求：查論文，讓研究更像 world model、不無聊、有創新 → 寫成 v5，影片跑完先做驗收迴圈。
+- 文獻：沒有找到 2026 年「一個動作、多個物理目標」的影片 world model 研究；PSIVG（CVPR 2026）是模擬器在迴圈內生成；Video-T1、SketchVerify、GEOPHYS 是驗證器 + 多次取樣；Vid2Sid、PhysiCalWorld 是用影片校準模擬器。
+- v5 三個貢獻：(1) 驗收迴圈 simulate→generate→verify→re-plan；(2) 讓模擬器的物理對上影片模型（系統識別）；(3) 判斷可不可行 + 提出替代目標。
+- E2 驗證器（08_verify_loop/verifier.py，三顆球追蹤）在 24 支人工評分過的影片上：雙目標成功判斷 24/24 一致（2 支成功都找到、0 誤判），子項目 88–96%。
