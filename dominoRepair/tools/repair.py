@@ -135,8 +135,14 @@ def build_repair_masks(masks, init, margin_frames=2, dilate=6, static_ids=(), sc
     for i in range(N):
         first_bad = T
         if is_bad[i]:
-            s0 = max(0, int(st["settle"][i])) if st["settle"][i] >= 0 else 0
-            first_bad = s0 + int(np.argmax(bad[s0:, i])) if bad[s0:, i].any() else T
+            # 持續壞掉的第一幀：從這幀起到最後，壞掉幀的比例 ≥ 50%（避開倒下途中被遮住的短暫凹陷）
+            for t0 in range(T):
+                if bad[t0, i] and bad[t0:, i].mean() >= 0.5:
+                    first_bad = t0
+                    break
+            # 持續性先驗：壞掉的骨牌從第一個壞掉的幀起，姿態固定為「壞掉前最後一個好的遮罩」
+            if USE_REST_POSE and first_bad < T and (i not in st["rest"] or st["rest"][i][0] > first_bad):
+                st["rest"][i] = (first_bad, last_good(masks, st, init, max(0, first_bad - 1), i))
         if scope == "fallen" or i in static_ids:
             # 所有倒下的骨牌都重畫（從倒下前 margin 幀開始）
             start = (ft[i] - margin_frames if ft[i] > 0 else 0) if ft[i] >= 0 else T
@@ -145,18 +151,18 @@ def build_repair_masks(masks, init, margin_frames=2, dilate=6, static_ids=(), sc
             # scope="bad"（預設，最小介入）：只修「真的壞掉」的骨牌（≥ min_bad 幀 lost/deformed），
             # 從第一個壞掉的幀前 margin 幀修到最後；沒壞的骨牌和 Goal Force 原版逐像素相同
             start = max(0, first_bad - margin_frames) if first_bad < T else T
-        last_good = None
+        lg = None
         for t in range(T):
             g = geom(masks[t, i])
             good = g is not None and not st["lost"][t, i] and not st["deformed"][t, i]
             if good:
-                last_good = masks[t, i]
+                lg = masks[t, i]
             if t < start:
                 continue
             active[t, i] = True
             m = masks[t, i]
             if st["lost"][t, i] or st["deformed"][t, i]:
-                m = m | (last_good if last_good is not None else init[i])
+                m = m | (lg if lg is not None else init[i])
             if USE_REST_POSE and i in st["rest"] and t >= st["rest"][i][0]:
                 m = m | st["rest"][i][1]
             used[t, i] = m
