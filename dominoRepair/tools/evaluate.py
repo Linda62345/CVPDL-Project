@@ -174,6 +174,24 @@ def evaluate(video, tracks, ref_tracks=None):
         pips_curve=pips_curve,
         fall_times=ft.tolist(),
     )
+    # 局部外觀：只看「倒下骨牌的靜止位置」附近（參考 tracks 的靜止遮罩，沒有參考就用自己的）
+    reg_masks, reg_st = masks, st
+    if ref_tracks:
+        _rm, _ri = load_tracks(ref_tracks)
+        if _ri.shape[0] == N:
+            reg_masks = _rm[:T]
+            reg_st = per_domino_states(reg_masks, _ri)
+    region = np.zeros(frames[0].shape[:2], np.uint8)
+    for i, t_rest in enumerate(reg_st["settle"]):
+        if t_rest >= 0:
+            region |= reg_masks[t_rest, i].astype(np.uint8)
+    region = cv2.dilate(region, np.ones((9, 9), np.uint8)) > 0
+    if region.any():
+        res["fallen_region_px"] = int(region.sum())
+        res["fallen_pips_final"] = len(detect_pips(frames[T - 1], region))
+        res["fallen_sharp_final"] = sharpness(frames[T - 1], region.astype(np.uint8))
+        cm = domino_region(frames[T - 1]) > 0
+        res["fallen_cream_frac_final"] = float((cm & region).sum() / region.sum())
     if ref_tracks:
         rmasks, rinit = load_tracks(ref_tracks)
         if rinit.shape[0] == N:

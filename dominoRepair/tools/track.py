@@ -48,22 +48,35 @@ def discover_dominoes(frame, device, min_area=60, max_area=5000):
         area = int(m.sum())
         if area < min_area or area > max_area:
             continue
-        if (m & cream).sum() < 0.6 * area:          # 大部分要是米白色
-            continue
         ys, xs = np.nonzero(m)
         h, w = np.ptp(ys) + 1, np.ptp(xs) + 1
+        ov = (m & cream).sum() / area
+        # 大部分是米白色；或是「直立的長條」且部分米白（近處骨牌正面在陰影裡，顏色偏暗）
+        if not (ov >= 0.6 or (ov >= 0.25 and h >= 1.5 * w)):
+            continue
+        if h < 8:                                     # 桌邊的小雜點
+            continue
+        if xs.min() <= 2 or ys.min() <= 2 or xs.max() >= m.shape[1] - 3 or ys.max() >= m.shape[0] - 3:
+            continue                                  # 碰到畫面邊緣（桌邊、桌布）
         if area < 0.45 * h * w:                       # 太不規則（例如一串骨牌的外框）
             continue
-        cands.append((area, m))
+        rect = area / max(1.0, float(np.prod(cv2.minAreaRect(np.stack([xs, ys], 1).astype(np.float32))[1])))
+        cands.append((area, m, h / w >= 1.6 and rect >= 0.75))
 
-    # 去重：由小到大，和已保留的遮罩重疊太多就丟掉；包含兩個以上已保留遮罩的大遮罩（整群）也丟掉
-    cands.sort(key=lambda t: t[0])
+    # 去重（兩階段）：
+    #   1) 由大到小，先收「完整直立骨牌」形狀的遮罩（SAM 常把骨牌從中線切成兩半，先收整張）
+    #   2) 再由小到大補其他候選；和已保留的遮罩重疊 > 30% 就丟掉（整群的大遮罩自然被排除）
     kept = []
-    for area, m in cands:
-        overlaps = [(m & k).sum() for k in kept]
-        if any(o > 0.3 * min(area, k.sum()) for o, k in zip(overlaps, kept)):
-            continue
-        kept.append(m)
+
+    def free(m, area):
+        return all((m & k).sum() <= 0.3 * min(area, k.sum()) for k in kept)
+
+    for area, m, upright in sorted(cands, key=lambda t: -t[0]):
+        if upright and free(m, area):
+            kept.append(m)
+    for area, m, upright in sorted(cands, key=lambda t: t[0]):
+        if not upright and free(m, area):
+            kept.append(m)
     print(f"[track] SAM2 found {len(anns)} masks, kept {len(kept)} domino candidates", flush=True)
     return np.stack(kept) if kept else np.zeros((0,) + frame.shape[:2], bool)
 
