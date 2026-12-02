@@ -9,6 +9,7 @@
 
 ## 目前的修改
 - `--merge_rows`（twoGoal 加的）：把 CSV 的每一列控制訊號加總成**一支**影片（兩個目標力同時放進去）。不加這個參數時，行為和原版完全一樣。
+- `--preview_steps k1 k2 …`（twoGoal 加的）：在這些去噪步把模型當下預測的完整影片解碼存成 `<名稱>-preview_step<k>.mp4`（改了 `src/goal_force/wan_video_new.py`，加 `preview_hook`）。最後的影片不受影響；不加這個參數時行為和原版一樣。
 - `--delay_goal`（twoGoal 加的）：讀 CSV 的 `target_start_frame` 欄，目標力的光點停在原地直到那一幀才開始移動（終點不變）。不加這個參數時，行為和原版完全一樣。
 
 ## 要改 goal-force 時
