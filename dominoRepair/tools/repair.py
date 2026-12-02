@@ -140,9 +140,23 @@ def build_repair_masks(masks, init, margin_frames=2, dilate=6, static_ids=(), sc
                 if bad[t0, i] and bad[t0:, i].mean() >= 0.5:
                     first_bad = t0
                     break
-            # 持續性先驗：壞掉的骨牌從第一個壞掉的幀起，姿態固定為「壞掉前最後一個好的遮罩」
+            # 持續性先驗（考慮狀態）：壞掉的骨牌從第一個壞掉的幀起姿態固定。
+            #   沒倒下的骨牌 → 壞掉前最後一個好的遮罩（站著）
+            #   倒下的骨牌   → 最後一個好的「倒下」遮罩；沒有的話借鏈上最近、沒壞的鄰居的停住姿態（平移過來）
             if USE_REST_POSE and first_bad < T and (i not in st["rest"] or st["rest"][i][0] > first_bad):
-                st["rest"][i] = (first_bad, last_good(masks, st, init, max(0, first_bad - 1), i))
+                if ft[i] < 0:
+                    st["rest"][i] = (first_bad, last_good(masks, st, init, max(0, first_bad - 1), i))
+                else:
+                    pose = None
+                    for tt in range(T - 1, -1, -1):
+                        if st["fallen"][tt, i] and not bad[tt, i] and masks[tt, i].sum() >= 10:
+                            pose = masks[tt, i]
+                            break
+                    if pose is None:
+                        pose = neighbor_rest_pose(i, masks, init, st, is_bad)
+                    if pose is None:
+                        pose = last_good(masks, st, init, max(0, first_bad - 1), i)
+                    st["rest"][i] = (first_bad, pose)
         if scope == "fallen" or i in static_ids:
             # 所有倒下的骨牌都重畫（從倒下前 margin 幀開始）
             start = (ft[i] - margin_frames if ft[i] > 0 else 0) if ft[i] >= 0 else T
@@ -175,6 +189,25 @@ def build_repair_masks(masks, init, margin_frames=2, dilate=6, static_ids=(), sc
             rmask[t] = cv2.GaussianBlur(u.astype(np.float32), (9, 9), 0).clip(0, 1)
             rmask[t][u > 0] = np.maximum(rmask[t][u > 0], 0.999)
     return rmask, used, active, st
+
+
+def neighbor_rest_pose(i, masks, init, st, is_bad):
+    """鏈上最近、沒壞、已停住的鄰居的停住遮罩，平移到骨牌 i 的位置（同一條鏈的骨牌倒法幾乎一樣）。"""
+    c = lambda m: np.argwhere(m).mean(0)
+    ci = c(init[i])
+    best, bd = None, 1e9
+    for j in range(masks.shape[1]):
+        if j == i or is_bad[j] or st["settle"][j] < 0 or init[j].sum() < 10:
+            continue
+        d = np.linalg.norm(c(init[j]) - ci)
+        if d < bd:
+            best, bd = j, d
+    if best is None:
+        return None
+    src = masks[st["settle"][best], best].astype(np.uint8)
+    dy, dx = ci - c(init[best])
+    M = np.float32([[1, 0, dx], [0, 1, dy]])
+    return cv2.warpAffine(src, M, (src.shape[1], src.shape[0]), flags=cv2.INTER_NEAREST) > 0
 
 
 def last_good(masks, st, init, t, i):

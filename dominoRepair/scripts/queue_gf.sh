@@ -9,7 +9,6 @@ W=goal-force/models/Wan-AI/Wan2.2-I2V-A14B
 until [ "$(ls $W/high_noise_model/*.safetensors $W/low_noise_model/*.safetensors 2>/dev/null | grep -c 'of-00006')" -eq 12 ] \
       && [ -f goal-force/checkpoints/goal_force/step-3000.safetensors ]; do sleep 30; done
 echo "[queue] weights ready $(date +%T)"
-until [ -f dominoRepair/experiments/01_official_repair/ball_push/summary.md ]; do sleep 30; done
 echo "[queue] GPU free $(date +%T)"
 
 T2=dominoRepair/experiments/02_two_turn

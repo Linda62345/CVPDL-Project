@@ -27,9 +27,10 @@ from evaluate import per_domino_states, fall_times, geom  # noqa: E402
 def make_input(args):
     frames, _ = read_video(args.video)
     last = frames[-1]
-    os.makedirs(args.out_dir, exist_ok=True)
+    # Goal Force 的 dataset 只讀 <csv 所在資料夾>/images/ 裡的圖
+    os.makedirs(os.path.join(args.out_dir, "images"), exist_ok=True)
     img_name = args.name + ".png"
-    cv2.imwrite(os.path.join(args.out_dir, img_name), cv2.cvtColor(last, cv2.COLOR_RGB2BGR))
+    cv2.imwrite(os.path.join(args.out_dir, "images", img_name), cv2.cvtColor(last, cv2.COLOR_RGB2BGR))
     H, W = last.shape[:2]
     row = dict(image=img_name, projectile_force_angle=-1.0, projectile_force_magnitude=-1.0,
                projectile_coordx=args.x, projectile_coordy=H - args.y, projectile_mass=-1,

@@ -128,16 +128,16 @@ def add_shrink_deform(masks, st, lo=0.6, hi=1.5, iou_min=0.5):
 
 
 def rest_bad(st, T, min_bad=3):
-    """每張骨牌是否「靜止後壞掉」：停住之後 ≥ min_bad 幀 lost/deformed，或終幀 lost。
-    （倒下途中被鄰居遮住造成的遮罩凹陷不算。）"""
+    """每張骨牌是否「靜止後持續壞掉」：停住之後壞掉（lost/deformed）的幀 ≥ 一半，或最後 3 幀都壞掉。
+    倒下途中被鄰居遮住、或 SAM2 在疊在一起的骨牌間短暫跳動造成的遮罩變化，都不算。"""
     bad = st["lost"] | st["deformed"]
     N = bad.shape[1]
     out = np.zeros(N, bool)
     for i in range(N):
         s = st["settle"][i]
-        if s >= 0 and bad[s:, i].sum() >= min_bad:
+        if s >= 0 and bad[s:, i].sum() >= min_bad and bad[s:, i].mean() >= 0.5:
             out[i] = True
-        if st["lost"][T - 1, i]:
+        if bad[T - 3:, i].all():
             out[i] = True
     return out
 
