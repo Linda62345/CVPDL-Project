@@ -1,2 +1,3 @@
 {"event": "model_load", "sec": 48.5, "time": "2026-12-03 04:20:10"}
 {"event": "model_load", "sec": 43.0, "time": "2026-12-03 06:37:15"}
+{"event": "video", "csv": "/home/yoyo/Desktop/Albert/cv_Final/CVPDL-Project/goal-force/datasets/examples/multi-object-collision/_ballthendominos_obj1_prompt1.csv", "seed": 0, "sec": 3115.5, "video": "/home/yoyo/Desktop/Albert/cv_Final/CVPDL-Project/dominoRepair/experiments/03_own_goalforce/gf_outputs/step-3000__ballthendominos__prj_coords_0.29_0.22__tgt_coords_0.43_0.23__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_350.0__tgt_indirect_angle_5.0__seed_0.mp4", "time": "2026-12-03 07:29:10"}
