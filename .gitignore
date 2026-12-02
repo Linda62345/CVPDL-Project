@@ -10,6 +10,7 @@ checkpoints/
 # ---- 環境、快取 ----
 venv/
 .venv/
+.venv-*/
 __pycache__/
 *.pyc
 .cache/
