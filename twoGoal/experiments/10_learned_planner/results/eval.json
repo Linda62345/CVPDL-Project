@@ -1,0 +1,159 @@
+{
+ "summary": {
+  "n_scenes": 300,
+  "n_queries": 1200,
+  "feasible_rate": 0.401,
+  "world_model": {
+   "valid_auc": 0.9967,
+   "valid_rate": 0.0078,
+   "dirA_err_median": 1.98,
+   "dirB_err_median": 6.89,
+   "dirA_within15": 0.981,
+   "dirB_within15": 0.748
+  },
+  "search": {
+   "success": 1.0,
+   "feas_acc": 1.0,
+   "sec": 1.816
+  },
+  "hybrid_k_sweep": {
+   "1": 0.331,
+   "5": 0.68,
+   "10": 0.807,
+   "20": 0.909,
+   "50": 0.981
+  },
+  "policy": {
+   "success": 0.333,
+   "feas_auc": 0.987,
+   "feas_acc": 0.944,
+   "sec": 0.0016
+  },
+  "world": {
+   "success": 0.503,
+   "feas_auc": 0.953,
+   "feas_acc": 0.913,
+   "sec": 0.0114
+  },
+  "hybrid": {
+   "success": 0.909,
+   "feas_auc": null,
+   "feas_acc": 0.963,
+   "sec": 0.1344
+  }
+ },
+ "real_scenes": [
+  {
+   "scene": "pool1",
+   "plan07_both_ok": false,
+   "search_feasible": false,
+   "policy_feas_prob": 0.001,
+   "policy_top1_ok": false,
+   "policy_top1_push": [
+    224.0,
+    1500.0
+   ],
+   "hybrid_ok": false,
+   "world_ok": false,
+   "world_score": 0.0
+  },
+  {
+   "scene": "pool2",
+   "plan07_both_ok": true,
+   "search_feasible": true,
+   "policy_feas_prob": 0.994,
+   "policy_top1_ok": false,
+   "policy_top1_push": [
+    287.0,
+    1500.0
+   ],
+   "hybrid_ok": true,
+   "world_ok": false,
+   "world_score": 0.0
+  },
+  {
+   "scene": "pool3",
+   "plan07_both_ok": true,
+   "search_feasible": false,
+   "policy_feas_prob": 0.957,
+   "policy_top1_ok": false,
+   "policy_top1_push": [
+    26.0,
+    1500.0
+   ],
+   "hybrid_ok": false,
+   "world_ok": false,
+   "world_score": 0.957
+  },
+  {
+   "scene": "pool4",
+   "plan07_both_ok": true,
+   "search_feasible": true,
+   "policy_feas_prob": 0.999,
+   "policy_top1_ok": true,
+   "policy_top1_push": [
+    28.0,
+    1500.0
+   ],
+   "hybrid_ok": true,
+   "world_ok": true,
+   "world_score": 1.0
+  },
+  {
+   "scene": "pool5",
+   "plan07_both_ok": true,
+   "search_feasible": true,
+   "policy_feas_prob": 0.997,
+   "policy_top1_ok": true,
+   "policy_top1_push": [
+    163.0,
+    1500.0
+   ],
+   "hybrid_ok": true,
+   "world_ok": false,
+   "world_score": 0.984
+  },
+  {
+   "scene": "pool6b",
+   "plan07_both_ok": true,
+   "search_feasible": true,
+   "policy_feas_prob": 0.992,
+   "policy_top1_ok": false,
+   "policy_top1_push": [
+    122.0,
+    1500.0
+   ],
+   "hybrid_ok": true,
+   "world_ok": true,
+   "world_score": 0.995
+  },
+  {
+   "scene": "pool7",
+   "plan07_both_ok": true,
+   "search_feasible": true,
+   "policy_feas_prob": 0.999,
+   "policy_top1_ok": true,
+   "policy_top1_push": [
+    130.0,
+    1083.0
+   ],
+   "hybrid_ok": true,
+   "world_ok": true,
+   "world_score": 1.0
+  },
+  {
+   "scene": "pool8",
+   "plan07_both_ok": true,
+   "search_feasible": true,
+   "policy_feas_prob": 0.996,
+   "policy_top1_ok": false,
+   "policy_top1_push": [
+    348.0,
+    1500.0
+   ],
+   "hybrid_ok": true,
+   "world_ok": false,
+   "world_score": 0.991
+  }
+ ]
+}

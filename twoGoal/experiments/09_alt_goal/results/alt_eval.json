@@ -1,0 +1,281 @@
+[
+ {
+  "tag": "B2alt",
+  "scene": "pool5",
+  "seed": 0,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 1,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 147.5,
+   "dirB": 67.6,
+   "score": 4.134,
+   "preview20_both_ok": 0
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 1,
+   "B_moved": 1,
+   "B_dir_ok": 1,
+   "order_ok": 1,
+   "both_ok": 1,
+   "dirA": 147.5,
+   "dirB": 67.6,
+   "score": 8.897,
+   "preview20_both_ok": 1
+  }
+ },
+ {
+  "tag": "B2alt",
+  "scene": "pool5",
+  "seed": 1,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 1,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 167.7,
+   "dirB": 355.2,
+   "score": 4.057,
+   "preview20_both_ok": 1
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 1,
+   "B_moved": 1,
+   "B_dir_ok": 0,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 167.7,
+   "dirB": 355.2,
+   "score": 4.383,
+   "preview20_both_ok": 0
+  }
+ },
+ {
+  "tag": "B2alt",
+  "scene": "pool5",
+  "seed": 2,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 1,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 187.4,
+   "dirB": 14.9,
+   "score": 4.057,
+   "preview20_both_ok": 0
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 0,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 187.4,
+   "dirB": 14.9,
+   "score": 3.383,
+   "preview20_both_ok": 0
+  }
+ },
+ {
+  "tag": "B2alt",
+  "scene": "pool6b",
+  "seed": 0,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 1,
+   "B_moved": 0,
+   "B_dir_ok": 0,
+   "order_ok": 0,
+   "both_ok": 0,
+   "dirA": 211.3,
+   "dirB": null,
+   "score": 1.812,
+   "preview20_both_ok": 0
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 0,
+   "B_dir_ok": 0,
+   "order_ok": 0,
+   "both_ok": 0,
+   "dirA": 211.3,
+   "dirB": null,
+   "score": 0.308,
+   "preview20_both_ok": 0
+  }
+ },
+ {
+  "tag": "B2alt",
+  "scene": "pool6b",
+  "seed": 1,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 0,
+   "B_dir_ok": 0,
+   "order_ok": 0,
+   "both_ok": 0,
+   "dirA": 128.9,
+   "dirB": null,
+   "score": 0.73,
+   "preview20_both_ok": 0
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 1,
+   "B_moved": 0,
+   "B_dir_ok": 0,
+   "order_ok": 0,
+   "both_ok": 0,
+   "dirA": 128.9,
+   "dirB": null,
+   "score": 1.766,
+   "preview20_both_ok": 0
+  }
+ },
+ {
+  "tag": "B2alt",
+  "scene": "pool6b",
+  "seed": 2,
+  "user": {
+   "cue_first": 0,
+   "A_hit_by_cue": 0,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 0,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 258.7,
+   "dirB": 242.6,
+   "score": 1.187,
+   "preview20_both_ok": 1
+  },
+  "alt": {
+   "cue_first": 0,
+   "A_hit_by_cue": 0,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 0,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 258.7,
+   "dirB": 242.6,
+   "score": 0.347,
+   "preview20_both_ok": 0
+  }
+ },
+ {
+  "tag": "B2orig",
+  "scene": "pool5",
+  "seed": 0,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 0,
+   "B_dir_ok": 0,
+   "order_ok": 0,
+   "both_ok": 0,
+   "dirA": 159.9,
+   "dirB": null,
+   "score": 0.284,
+   "preview20_both_ok": 0
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 1,
+   "B_moved": 0,
+   "B_dir_ok": 0,
+   "order_ok": 0,
+   "both_ok": 0,
+   "dirA": 159.9,
+   "dirB": null,
+   "score": 1.833,
+   "preview20_both_ok": 0
+  }
+ },
+ {
+  "tag": "B2orig",
+  "scene": "pool5",
+  "seed": 1,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 1,
+   "B_moved": 1,
+   "B_dir_ok": 1,
+   "order_ok": 1,
+   "both_ok": 1,
+   "dirA": 29.6,
+   "dirB": 5.6,
+   "score": 8.866,
+   "preview20_both_ok": 1
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 0,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 29.6,
+   "dirB": 5.6,
+   "score": 3.094,
+   "preview20_both_ok": 0
+  }
+ },
+ {
+  "tag": "B2orig",
+  "scene": "pool5",
+  "seed": 2,
+  "user": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 1,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 182.2,
+   "dirB": 10.2,
+   "score": 4.06,
+   "preview20_both_ok": 1
+  },
+  "alt": {
+   "cue_first": 1,
+   "A_hit_by_cue": 1,
+   "A_dir_ok": 0,
+   "B_moved": 1,
+   "B_dir_ok": 0,
+   "order_ok": 1,
+   "both_ok": 0,
+   "dirA": 182.2,
+   "dirB": 10.2,
+   "score": 3.386,
+   "preview20_both_ok": 0
+  }
+ }
+]
