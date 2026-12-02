@@ -1,0 +1,50 @@
+[
+ {
+  "scene": "pool1",
+  "planned": 189.5,
+  "naive": 221.7,
+  "diff": 32.2
+ },
+ {
+  "scene": "pool2",
+  "planned": 290.5,
+  "naive": 41.6,
+  "diff": 111.1
+ },
+ {
+  "scene": "pool3",
+  "planned": 22.5,
+  "naive": 24.1,
+  "diff": 1.6
+ },
+ {
+  "scene": "pool4",
+  "planned": 27.0,
+  "naive": 21.6,
+  "diff": 5.4
+ },
+ {
+  "scene": "pool5",
+  "planned": 163.0,
+  "naive": 101.2,
+  "diff": 61.8
+ },
+ {
+  "scene": "pool6b",
+  "planned": 120.0,
+  "naive": 130.3,
+  "diff": 10.3
+ },
+ {
+  "scene": "pool7",
+  "planned": 129.5,
+  "naive": 134.5,
+  "diff": 5.0
+ },
+ {
+  "scene": "pool8",
+  "planned": 16.0,
+  "naive": 328.9,
+  "diff": 47.1
+ }
+]
