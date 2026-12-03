@@ -3,13 +3,15 @@
 **成功的定義**（使用者訂的）：順序對（母球先碰 A，之後 B 被撞）、兩顆球都有撞到、看起來合理。**不要求方向。**
 共 **10 支**成功，另外有 1 支「差一點」。原始清單和驗證器的對照在 `08_verify_loop/human/`（`user_review.csv`、README、縮圖 `strips/`）。
 
+實驗 10（學習式規劃器）的 16 支影片在 12/04 06:10 全部跑完：自動判成功 5 支（pool2 × 2、pool7 × 2、pool8 × 1），其中 pool2 46° 是你確認過的 S10，**另外 4 支還沒給你看過**，列在 `08_verify_loop/human/README.md` 最下面的待確認表。
+
 - 路徑都相對於 `twoGoal/experiments/`。
 - 每支影片有兩個版本：`…seed_N.mp4` 是生成的影片；`…seed_N-with-prompt.mp4` 多畫了光點 / 力的箭頭和 caption，比較好看。
 - 角度：度，y 向上（0° 右、90° 上、180° 左、270° 下）。
 - 「畫面裡發生什麼」是我看縮圖（第 0、15、25、35、50、65、80 幀）寫的。
 - 「驗證器」是 `08_verify_loop/verifier.py` 的判斷：順序成功（`seq_ok`），以及 A、B 方向和目標差幾度。
 
-**剪輯影片**：一個場景一支 `compilation/success_progression_<場景>.mp4`（pool8、pool7、pool4、pool2，各 1–1.5 分鐘），全部接在一起的是 `compilation/success_progression.mp4`（約 5 分鐘，`compilation/make_compilation.py` 產生，不進 git）。pool8、pool7、pool4、pool2 四個場景，每個場景依實驗順序（01 → 10）放失敗和成功的嘗試，可以看到怎麼從失敗變成成功；片段清單在 `compilation/clips.json`。
+**剪輯影片**：一個場景一支 `compilation/success_progression_<場景>.mp4`（pool8、pool7、pool4、pool2，各 1.2–1.7 分鐘，已加入實驗 10 的新影片），全部接在一起的是 `compilation/success_progression.mp4`（約 5.5 分鐘，`compilation/make_compilation.py` 產生，不進 git）。pool8、pool7、pool4、pool2 四個場景，每個場景依實驗順序（01 → 10）放失敗和成功的嘗試，可以看到怎麼從失敗變成成功；片段清單在 `compilation/clips.json`。
 
 ## 我從這 10 支看到的（想法）
 
@@ -26,10 +28,17 @@
 - 需要轉角度的開侖只有 pool2（S9、S10）和 pool4（S5）成功。
 - pool3、pool6b 一支都沒有。
 
-**3. 規劃器目前看不出比「直接瞄準 A」好。**
+**3. 規劃器目前看不出比「直接瞄準 A」好（實驗 10 跑完後仍然如此）。**
 - 規劃的推法成功 2 支（S6、S7），直接瞄準也是 2 支（S8、S9）。
+- 學習式規劃器 16 支（8 場景 × 2 個推法）：自動判成功 5 支、3 個場景（pool2、pool7、pool8），**和 07 成功過的場景完全一樣**，沒有新增場景。07 直接瞄準是 4/8 個場景、07 規劃 v2 是 3/8。
+- 失敗的原因和以前一樣：
+  - pool4 的兩個推法在模擬裡都不碰邊、A/B 方向誤差 < 9°，影片裡白球撞到藍球，但**第二段碰撞沒發生**；
+  - pool5 白球直接消失、兩顆目標球自己動；pool8 324° 紅球被撞後消失；
+  - pool3、pool6b 白球撞 A 之後偏走，B 沒被撞。
+- 模擬裡要碰邊的推法，影片裡都**不會碰邊**：pool8 15°（模擬碰 2 次邊）是直接撞紅、紅撞黃才成功的，和 S7（16°）一模一樣。
 - 學習式規劃器的 S10 和直接瞄準的 S9 只差 4.4°，畫面幾乎一樣。
 - 在「順序對就算成功」的定義下，瞄準 A 本來就是最自然的做法。規劃的價值只可能出現在「方向也要對」的時候，而這部分目前樣本太少。
+- 有一個好消息：第 20 步的預覽和最後影片的判斷 **16/16 一致**，預覽判失敗就停的話，這批可以停掉 11 支、不會漏掉任何成功。
 
 **4. caption 的影響可能比推的方向大。**
 - S7、差一點的 pool1 都是照 caption 演，不是照推的方向；
@@ -59,7 +68,7 @@
 - **還可以補的實驗**（都很小）：
   1. caption 對照：同一個推法，只換 caption，pool1、7、8，約 6 支；
   2. 差一點的場景多跑 seed：pool1 L1、pool4 B2v2，各 2–3 個 seed；
-  3. 學習式規劃器剩下的影片跑完後，加進這份紀錄。
+  3. 確認實驗 10 自動判成功的 4 支（見 `08_verify_loop/human/README.md`）。
 
 ## 總表
 
@@ -190,9 +199,8 @@
   - 直接瞄準 A 反而成功。這是「模擬器和影片模型的物理不一致」最好的例子。
 
 ### S10　10 學習式規劃器 L0 pool2 seed 0
-- 檔案：`10_learned_planner/videos/outputs/_run_L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`
-  - 這批跑完後會搬到 `outputs/pool2/L/`。
-  - 你看的是第 20 步的預覽（同名 `-preview_step20.mp4`）；最後的影片現在也生成好了。
+- 檔案：`10_learned_planner/videos/outputs/pool2/L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`
+  - 你看的是第 20 步的預覽（同名 `-preview_step20.mp4`）。
 - 給模型的：直接力推白球，角度 46°，力道 400。這是學習式規劃器（規劃網路 + world model 提出、模擬器驗證）選的推法，模擬裡要碰 1 次邊。
 - caption：和 S9 相同（沿用 07）。
 - 畫面裡發生什麼：和 S9 很像。白球往右上撞紅球（約第 20 幀），再往上撞綠球（約第 50 幀）。
@@ -203,7 +211,7 @@
   - 推的方向 46° 和 S9 的 41.6° 只差 4.4°，所以兩支很像；模擬裡雖然要碰邊，影片裡並沒有碰邊。
 
 ### 差一點　10 學習式規劃器 L1 pool1 seed 0
-- 檔案：`10_learned_planner/videos/outputs/_run_L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`
+- 檔案：`10_learned_planner/videos/outputs/pool1/L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`
 - 給模型的：直接力推黃球（pool1 的母球），角度 220°（大致瞄準紅球中心），力道 400。pool1 沒有任何推法能達成目標，這是最佳努力。
 - caption：*A cue stick strikes the yellow ball once. The yellow ball hits the red ball first, and the red ball moves to the right and hits the white ball, which moves to the right. The camera is static.*
 - 畫面裡發生什麼：黃球往左下碰紅球（約第 18 幀），**紅球往右走向白球**，但在中間停下來，沒碰到白球。

@@ -23,8 +23,8 @@ ITEMS = [  # (編號, 實驗, 條件, 場景, seed, 相對路徑, 使用者的�
     (7, "07", "B2naive", "pool8", 0, "07_plan_v2/outputs/pool8/B2naive/" + P.format(s="pool8", rest="prj_force_400.0__prj_angle_328.9__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C8), "success", "（列了整個 pool8 資料夾；12/04 使用者確認兩支都算）"),
     (8, "07", "B2naive", "pool2", 0, "07_plan_v2/outputs/pool2/B2naive/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_41.6__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C2), "success", ""),
     (9, "08", "preview_B2v2", "pool7", 2, "08_verify_loop/outputs/preview_B2v2/" + P.format(s="pool7", rest="prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4", **C7), "success", ""),
-    (10, "10", "L", "pool2", 0, "10_learned_planner/videos/outputs/_run_L/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0-preview_step20.mp4", **C2), "success", "有點糊掉但是算成功（第 20 步預覽）"),
-    (11, "10", "L", "pool1", 0, "10_learned_planner/videos/outputs/_run_L/" + P.format(s="pool1", rest="prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C1), "near_miss", "感覺再推大力一點就成功，路線很好"),
+    (10, "10", "L", "pool2", 0, "10_learned_planner/videos/outputs/pool2/L/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0-preview_step20.mp4", **C2), "success", "有點糊掉但是算成功（第 20 步預覽）"),
+    (11, "10", "L", "pool1", 0, "10_learned_planner/videos/outputs/pool1/L/" + P.format(s="pool1", rest="prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C1), "near_miss", "感覺再推大力一點就成功，路線很好"),
 ]
 ad = lambda a, b: abs((a - b + 180) % 360 - 180)
 rows = []
