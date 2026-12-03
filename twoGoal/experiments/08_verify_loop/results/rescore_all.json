@@ -1987,5 +1987,39 @@
   "user": "",
   "final": 0,
   "file": "10_learned_planner/videos/outputs/_run_L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_223.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
+ },
+ {
+  "exp": "10",
+  "cond": "L",
+  "scene": "pool2",
+  "seed": 0,
+  "seq_ok": 1,
+  "A_contact": 1,
+  "B_hit": 1,
+  "B_moved": 1,
+  "errA": 11.1,
+  "errB": 12.0,
+  "dir45": 1,
+  "dir20": 1,
+  "user": "",
+  "final": 1,
+  "file": "10_learned_planner/videos/outputs/_run_L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_44.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
+ },
+ {
+  "exp": "10",
+  "cond": "L",
+  "scene": "pool2",
+  "seed": 0,
+  "seq_ok": 1,
+  "A_contact": 1,
+  "B_hit": 1,
+  "B_moved": 1,
+  "errA": 9.6,
+  "errB": 4.5,
+  "dir45": 1,
+  "dir20": 1,
+  "user": "success",
+  "final": 1,
+  "file": "10_learned_planner/videos/outputs/_run_L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  }
 ]

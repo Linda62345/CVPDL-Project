@@ -1,9 +1,9 @@
-# 每一支成功的影片（共 21 支，`success_table.py` 自動產生）
+# 每一支成功的影片（共 23 支，`success_table.py` 自動產生）
 
 成功 = 使用者的定義（順序對、兩顆球都有撞到、看起來合理）。★ = 使用者親自確認；「自動」= 驗證器 `seq_ok`，還沒有人看過。
 角度：度，y 向上（0° 右、90° 上）。影片路徑相對於 `twoGoal/experiments/`。
 
-依給模型的力分類：直接力 15/39 支、目標力 1 個 3/52 支、目標力 2 個 3/26 支
+依給模型的力分類：直接力 17/41 支、目標力 1 個 3/52 支、目標力 2 個 3/26 支
 
 | # | 實驗 | 條件 | 場景 | seed | 給模型的力 | 角度 / 力道 | caption | 判斷 | 方向也對 @45° | 影片 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -28,3 +28,5 @@
 | 19 | 09 | B2alt | pool5 | 1 | 直接力（推母球，替代目標的推法） | 推 96° / 力道 400 | 模擬結果（替代目標） | 自動（待確認） | ✗ | `09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4` |
 | 20 | 09 | B2orig | pool5 | 1 | 直接力（推母球，最佳努力推法） | 推 110° / 力道 400 | 模擬結果 | 自動（待確認） | ✓ | `09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4` |
 | 21 | 09 | B2orig | pool5 | 2 | 直接力（推母球，最佳努力推法） | 推 110° / 力道 400 | 模擬結果 | 自動（待確認） | ✗ | `09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4` |
+| 22 | 10 | L | pool2 | 0 | 直接力（推母球，學習式規劃器的推法） | 推 44° / 力道 400 | 沿用 07 B2v2 | 自動（待確認） | ✓ | `10_learned_planner/videos/outputs/_run_L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_44.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4` |
+| 23 | 10 | L | pool2 | 0 | 直接力（推母球，學習式規劃器的推法） | 推 46° / 力道 400 | 沿用 07 B2v2 | ★ 使用者 | ✓ | `10_learned_planner/videos/outputs/_run_L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4` |

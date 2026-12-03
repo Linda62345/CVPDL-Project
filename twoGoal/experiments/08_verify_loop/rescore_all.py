@@ -13,7 +13,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); EXP = os.path.dirname(HERE); 
 from verifier import judge  # noqa: E402
 SUMM = {s["name"]: s for s in json.load(open(os.path.join(EXP, "01_baseline", "scenes_summary.json")))}
 PLANS = {p["scene"]: p for p in json.load(open(os.path.join(EXP, "07_plan_v2", "plans.json")))}
-USER = {r["file"]: r for r in csv.DictReader(open(os.path.join(HERE, "human", "user_review.csv")))}
+USER = {}
+for _r in csv.DictReader(open(os.path.join(HERE, "human", "user_review.csv"))):
+    USER[_r["file"]] = _r
+    USER.setdefault(re.sub(r"-preview_step\d+", "", _r["file"]), _r)   # 使用者看的是預覽時，判斷也套用到同一支的最後影片
 MAIN = re.compile(r"step-3000_(pool\w+?)__.*__seed_(\d+)\.mp4$")
 ad = lambda a, b: abs((a - b + 180) % 360 - 180)
 
