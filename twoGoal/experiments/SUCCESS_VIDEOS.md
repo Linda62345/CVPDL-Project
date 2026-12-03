@@ -9,7 +9,7 @@
 - 「畫面裡發生什麼」是我看縮圖（第 0、15、25、35、50、65、80 幀）寫的。
 - 「驗證器」是 `08_verify_loop/verifier.py` 的判斷：順序成功（`seq_ok`），以及 A、B 方向和目標差幾度。
 
-**剪輯影片**：`compilation/success_progression.mp4`（約 5 分鐘，`compilation/make_compilation.py` 產生，不進 git）。pool8、pool7、pool4、pool2 四個場景，每個場景依實驗順序（01 → 10）放失敗和成功的嘗試，可以看到怎麼從失敗變成成功；片段清單在 `compilation/clips.json`。
+**剪輯影片**：一個場景一支 `compilation/success_progression_<場景>.mp4`（pool8、pool7、pool4、pool2，各 1–1.5 分鐘），全部接在一起的是 `compilation/success_progression.mp4`（約 5 分鐘，`compilation/make_compilation.py` 產生，不進 git）。pool8、pool7、pool4、pool2 四個場景，每個場景依實驗順序（01 → 10）放失敗和成功的嘗試，可以看到怎麼從失敗變成成功；片段清單在 `compilation/clips.json`。
 
 ## 我從這 10 支看到的（想法）
 

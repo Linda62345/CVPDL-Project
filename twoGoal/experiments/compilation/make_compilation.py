@@ -6,7 +6,7 @@
 - 成功 / 失敗：使用者看過的用使用者的判斷，其他用驗證器的順序成功（08_verify_loop/results/rescore_all.json）。
 - 每段上方有標籤（英文，因為專案裡沒有中文字型）：場景、實驗、條件、給模型的力、結果。
 - 用 -with-prompt 版本（前 16 幀畫了力的箭頭：紅 = 直接力、綠 = A 的目標力、橘 = B 的目標力）。
-輸出：success_progression.mp4、clips.json（片段清單）
+輸出：success_progression_<場景>.mp4（一個場景一支）、success_progression.mp4（全部接在一起）、clips.json（片段清單）
 用法：goal-force/venv/bin/python twoGoal/experiments/compilation/make_compilation.py
 """
 import json, os, re
@@ -75,12 +75,14 @@ def clip(r, note=""):
 
 
 frames, listing = [], []
-frames += card(["How each scene went from failure to success",
+intro = card(["How each scene went from failure to success",
                 "Green = success you confirmed, yellow = auto-judged success (not yet checked), red = fail",
                 "Success = cue hits A first, then B is hit (your definition; directions not required)",
                 "Arrows in the first frames: red = direct push on cue ball, green/orange = goal dots on A / B"],
                [F_BIG, F_SMALL, F_SMALL, F_SMALL], 45)
+frames += intro
 for sc, desc in SCENES:
+    start = len(frames)
     rs = [r for r in rows if r["scene"] == sc and r["exp"] in ORDER and "pool4chain" not in r["cond"]]
     rs.sort(key=lambda r: (ORDER.index(r["exp"]), CORDER.index(r["cond"]), r["seed"]))
     last = max(i for i, r in enumerate(rs) if r["final"])
@@ -99,7 +101,9 @@ for sc, desc in SCENES:
     for r, note in sel:
         frames += clip(r, note)
         listing.append(dict(scene=sc, exp=r["exp"], cond=r["cond"], seed=r["seed"], success=r["final"], judged_by="user" if r["user"] else "auto", file=r["file"]))
-    print(sc, len(sel), "clips", flush=True)
+    one = os.path.join(HERE, f"success_progression_{sc}.mp4")
+    imageio.mimwrite(one, intro + frames[start:], fps=FPS, quality=7, macro_block_size=2)
+    print(sc, len(sel), "clips", round((len(frames) - start) / FPS, 1), "sec ->", one, flush=True)
 out = os.path.join(HERE, "success_progression.mp4")
 imageio.mimwrite(out, frames, fps=FPS, quality=7, macro_block_size=2)
 json.dump(listing, open(os.path.join(HERE, "clips.json"), "w"), indent=1)
