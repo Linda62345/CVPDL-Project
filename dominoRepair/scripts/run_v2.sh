@@ -28,7 +28,7 @@ fix_eval() {  # $1 dir, $2 input video, $3 tracks, $4 name, $5 shape method
 
 echo "[v2] topic1 $(date +%T)"
 for s in domino_push ball_push; do
-  for sh in transplant transplant_vace fixed_ref; do
+  for sh in erase transplant transplant_vace fixed_ref; do
     fix_eval $V2/$s $OFF/$s/orig.mp4 $OFF/$s/orig_tracks.npz v2_$sh $sh
   done
 done

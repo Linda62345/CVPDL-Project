@@ -8,6 +8,9 @@
   shape（倒下過程中就變形，沒有好的靜止畫面可以沿用）
      fixed_ref   VACE，參考圖 = 第 0 幀正面裁切；只修這張骨牌從倒下前 2 幀起的區域
      inpaint     VACE 純 inpaint
+     transplant  把鏈上最近、追蹤可靠的骨牌整段倒下過程搬過來（_vace：再用 VACE 補邊緣與挖掉的區域）
+     erase       被標成這張骨牌的變形物其實是憑空長出來的（骨牌本身已倒下、追蹤跟丟）→ 只擦掉它，
+                 用背景板補；從沒露出來的像素由上往下延伸（後排直立骨牌）。不需要生成模型。
      none        不修
 
 沒有偵測到瑕疵 → 輸出和輸入逐像素相同（不會「修壞」）。
@@ -203,13 +206,91 @@ def transplant(frames, out, masks, init, recs, T, mv):
 
 
 
+def _partners(masks, recs, r, i, t0, T):
+    """倒下途中和 i 交換過遮罩的鄰居（追蹤不可靠、而且區域和 i 重疊）。"""
+    end_i = r["rest"] if r["rest"] >= 0 else T
+    out = []
+    for g in recs:
+        k = g["id"]
+        if k == i or (g["rest"] >= 0 and track_ok(masks, g)):
+            continue
+        if any((_region(masks[t, i], 4) & masks[t, k]).any() for t in range(t0, end_i)):
+            out.append(k)
+    return out
+
+
+def vertical_fill(plate, known, hole, skip=3):
+    """背景板裡從沒露出來的洞（通常是後排直立骨牌被擋住的下半身）：骨牌是直立的長方體，
+    每一欄沿用洞正上方的已知像素往下延伸（跳過邊緣線，取上方 skip 個像素平均），邊界再稍微模糊。
+    回傳 (plate, known)。"""
+    if not hole.any():
+        return plate, known
+    plate, known = plate.copy(), known.copy()
+    for x in np.unique(np.nonzero(hole)[1]):
+        col = np.nonzero(hole[:, x])[0]
+        top = col.min()
+        src = plate[max(0, top - skip):top, x].astype(np.float32)
+        if len(src) == 0 or not known[max(0, top - skip):top, x].all():
+            continue
+        plate[col, x] = src.mean(0)
+        known[col, x] = True
+    band = cv2.dilate(hole.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    plate = np.where(band[..., None], cv2.GaussianBlur(plate, (5, 5), 0), plate)
+    return plate, known
+
+
+def erase(frames, out, masks, init, recs, T, mv, occ_dil=5):
+    """shape 瑕疵（另一種修法）：被標成 i 的「變形物」其實是憑空長出來的東西（i 本身已經倒下、追蹤跟丟）
+    → 只把它擦掉，用背景板（其他幀露出來的真實背景）補；從沒露出來的像素用上方的像素往下延伸（vertical_fill）。
+    其他所有像素（包含倒下的骨牌）不動。不用生成模型。回傳 (frames, changed, hole)。"""
+    H, W = frames[0].shape[:2]
+    changed = np.zeros((T, H, W), np.float32)
+    hole = np.zeros((T, H, W), np.float32)
+    for r in [x for x in recs if x["type"] == "shape"]:
+        i = r["id"]
+        t_on = r["onset"] if r["onset"] >= 0 else r["fall"]
+        partners = _partners(masks, recs, r, i, max(0, t_on - 2), T)
+        r["swap_partners"] = partners
+        if len(partners) > MAX_PARTNERS:
+            r["skipped"] = f"unreliable tracking ({len(partners)} swap partners)"
+            continue
+        plate, known = clean_plate(frames, masks, i, mv, T)
+        allbad = np.zeros((H, W), bool)
+        for t in range(t_on, T):
+            allbad |= _region(masks[t, i], 4)
+        r["plate_seen_frac"] = round(float(known[allbad].mean()), 3)
+        plate, known = vertical_fill(plate, known, allbad & ~known)
+        r["plate_known_frac"] = round(float(known[allbad].mean()), 3)
+        for t in range(t_on, T):
+            if not masks[t, i].any():
+                continue
+            oth = np.zeros((H, W), bool)
+            for k in range(masks.shape[1]):
+                if k != i:
+                    oth |= masks[t, k]
+            d_o = cv2.distanceTransform((~oth).astype(np.uint8), cv2.DIST_L2, 3)
+            d_i = cv2.distanceTransform((~masks[t, i]).astype(np.uint8), cv2.DIST_L2, 3)
+            others = oth | (~masks[t, i] & (d_o <= occ_dil) & (d_o < d_i))
+            bad = _region(masks[t, i], 4) & ~others
+            img = out[t].copy()
+            img[bad & known] = plate[bad & known]
+            unk = bad & ~known
+            if unk.any():
+                img = cv2.inpaint(img, unk.astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA)
+                hole[t] = np.maximum(hole[t], unk)
+            region = feather(bad)
+            out[t] = (img.astype(np.float32) * region[..., None] + out[t].astype(np.float32) * (1 - region[..., None])).clip(0, 255).astype(np.uint8)
+            changed[t] = np.maximum(changed[t], region)
+    return out, changed, hole
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True)
     ap.add_argument("--tracks", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--post", default="anchor", choices=["anchor", "vace_ref", "vace_inpaint", "none"])
-    ap.add_argument("--shape", default="fixed_ref", choices=["fixed_ref", "inpaint", "transplant", "transplant_vace", "none"])
+    ap.add_argument("--shape", default="fixed_ref", choices=["fixed_ref", "inpaint", "transplant", "transplant_vace", "erase", "none"])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=40)
     ap.add_argument("--vram_limit", type=float, default=10.0)
@@ -235,6 +316,10 @@ def main():
     hole = None
     if args.shape in ("transplant", "transplant_vace"):
         out, ch, hole, copy, erased = transplant(frames, out, masks, init, flagged + [r for r in recs if not r["type"]], T, mv)
+        changed = np.maximum(changed, ch)
+
+    if args.shape == "erase":
+        out, ch, hole = erase(frames, out, masks, init, flagged + [r for r in recs if not r["type"]], T, mv)
         changed = np.maximum(changed, ch)
 
     jobs = []   # (VACE 遮罩, 方法)
@@ -283,7 +368,7 @@ def main():
     if args.save_debug:
         write_video(base + "_mask.mp4", [(np.repeat(c[..., None], 3, -1) * 255).astype(np.uint8) for c in changed], fps)
     meta = dict(video=os.path.basename(args.video), post=args.post, shape=args.shape, seed=args.seed, steps=args.steps,
-                flagged=[{k: r[k] for k in ("id", "type", "rest", "onset", "transplant_from", "swap_partners", "plate_known_frac", "skipped") if k in r} for r in flagged],
+                flagged=[{k: r[k] for k in ("id", "type", "rest", "onset", "transplant_from", "swap_partners", "plate_known_frac", "plate_seen_frac", "skipped") if k in r} for r in flagged],
                 changed_frac=float((changed > 0.5).mean()), sec=round(time.time() - t_start, 1))
     json.dump(dict(meta, detections=recs), open(base + ".json", "w"), indent=1)
     print("[fix]", json.dumps(meta))
