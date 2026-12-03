@@ -1,0 +1,1 @@
+{"kind": "vanish", "video": "vanish__vace_inpaint.mp4", "psnr_region": 17.10476622581482, "psnr_region_last": 15.624380111694336, "psnr_outside": 36.55076036453247, "sharp_ratio": 0.9509088046115709, "pips_ratio": 0.7224489795918367, "recall": 0.6666666666666666, "precision": 0.6666666666666666, "flagged": [0, 1, 3], "true": [1, 3, 32]}

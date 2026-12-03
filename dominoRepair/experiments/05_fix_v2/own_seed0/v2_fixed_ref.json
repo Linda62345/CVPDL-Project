@@ -1,0 +1,36 @@
+{
+ "video": "orig.mp4",
+ "post": "anchor",
+ "shape": "fixed_ref",
+ "seed": 0,
+ "steps": 40,
+ "flagged": [],
+ "changed_frac": 0.0,
+ "sec": 2.8,
+ "detections": [
+  {
+   "id": 2,
+   "fall": 39,
+   "rest": 55,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.023
+  },
+  {
+   "id": 3,
+   "fall": 38,
+   "rest": 49,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.046
+  },
+  {
+   "id": 4,
+   "fall": 27,
+   "rest": 44,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.068
+  }
+ ]
+}

@@ -1,4 +1,10 @@
-# 01 單回合外觀修復：原作者公開的 Goal Force 骨牌結果
+# 01 單回合外觀修復：原作者公開的 Goal Force 骨牌結果（v1，已被 05 取代）
+
+> **注意：這一頁是 v1 的結果，結論已被推翻。** 人工看過影片後發現 v1 的偵測把正常骨牌當成壞掉
+> （`ball_push` 的 5 張「異常」主要是 SAM2 遮罩交換），`pose_hint / paste / paste_vace` 把正常的骨牌修壞
+> （倒下被延後、骨牌像紙片疊成一團）；指標因為點數變多反而變好。另外 `domino_push` 的 `pose_hint` 列是用更早的先驗跑的，
+> 用最終程式重跑會得到 τ = 0.833。修正後的方法與結果見 [`05_fix_v2`](../05_fix_v2/README.md)，
+> 對照影片見 `dominoRepair/review/topic1_*`。以下保留作為失敗紀錄。
 
 ## 輸入
 原作者專案頁 gallery 的兩支 `ballthendominos2` 結果（見 `data/official_results/`），去掉前 16 幀的目標力箭頭後為 65 幀：

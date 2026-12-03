@@ -1,3 +1,5 @@
 # 修復的除錯輸出（VACE 未合成的原始輸出、遮罩影片），可重新產生，不進 git
 *_raw.mp4
 *_mask.mp4
+# 人工檢查用的對照影片（用 tools/make_review.py 重新產生）
+review/*.mp4

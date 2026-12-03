@@ -1,0 +1,28 @@
+{
+ "kind": "vanish",
+ "source": "orig.mp4",
+ "dominoes": [
+  {
+   "id": 3,
+   "rest": 21,
+   "onset": 25,
+   "kind": "vanish"
+  },
+  {
+   "id": 1,
+   "rest": 33,
+   "onset": 37,
+   "kind": "vanish"
+  },
+  {
+   "id": 32,
+   "rest": 41,
+   "onset": 45,
+   "kind": "vanish"
+  }
+ ],
+ "shape": [
+  480,
+  832
+ ]
+}

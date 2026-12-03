@@ -1,0 +1,1 @@
+{"kind": "melt", "video": "melt__vace_ref.mp4", "psnr_region": 15.434394907951354, "psnr_region_last": 13.66677474975586, "psnr_outside": 35.777292537689206, "sharp_ratio": 0.749987367553183, "pips_ratio": 0.7877551020408163, "recall": 1.0, "precision": 0.75, "flagged": [0, 1, 3, 32], "true": [1, 3, 32]}

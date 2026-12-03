@@ -1,0 +1,112 @@
+{
+ "video": "vanish.mp4",
+ "post": "vace_inpaint",
+ "shape": "none",
+ "seed": 0,
+ "steps": 40,
+ "flagged": [
+  {
+   "id": 0,
+   "type": "post_rest",
+   "rest": 26,
+   "onset": 43
+  },
+  {
+   "id": 1,
+   "type": "post_rest",
+   "rest": 33,
+   "onset": 38
+  },
+  {
+   "id": 3,
+   "type": "post_rest",
+   "rest": 21,
+   "onset": 26
+  }
+ ],
+ "changed_frac": 0.012485361193293885,
+ "sec": 401.6,
+ "detections": [
+  {
+   "id": 0,
+   "fall": 21,
+   "rest": 26,
+   "type": "post_rest",
+   "onset": 43,
+   "max_change_frac": 0.205,
+   "sharp_ratio_end": 0.772,
+   "pips_rest": 3,
+   "pips_end": 2
+  },
+  {
+   "id": 1,
+   "fall": 23,
+   "rest": 33,
+   "type": "post_rest",
+   "onset": 38,
+   "max_change_frac": 0.71,
+   "sharp_ratio_end": 0.018,
+   "pips_rest": 3,
+   "pips_end": 0
+  },
+  {
+   "id": 2,
+   "fall": 17,
+   "rest": 29,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.0
+  },
+  {
+   "id": 3,
+   "fall": 14,
+   "rest": 21,
+   "type": "post_rest",
+   "onset": 26,
+   "max_change_frac": 0.695,
+   "sharp_ratio_end": 0.025,
+   "pips_rest": 3,
+   "pips_end": 0
+  },
+  {
+   "id": 4,
+   "fall": 30,
+   "rest": 41,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.001
+  },
+  {
+   "id": 5,
+   "fall": 13,
+   "rest": 33,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.058
+  },
+  {
+   "id": 31,
+   "fall": 32,
+   "rest": 41,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.005
+  },
+  {
+   "id": 32,
+   "fall": 33,
+   "rest": 41,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.004
+  },
+  {
+   "id": 33,
+   "fall": 35,
+   "rest": 37,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.005
+  }
+ ]
+}

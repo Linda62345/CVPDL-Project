@@ -1,0 +1,1 @@
+{"kind": "smear", "video": "smear__anchor.mp4", "psnr_region": 30.85614676475525, "psnr_region_last": 25.878421783447266, "psnr_outside": 39.677289962768555, "sharp_ratio": 0.8950039537490596, "pips_ratio": 1.0163265306122449, "recall": 0.6666666666666666, "precision": 1.0, "flagged": [1, 3], "true": [1, 3, 32]}

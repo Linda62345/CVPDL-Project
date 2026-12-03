@@ -26,9 +26,9 @@ def read_video(path):
     return frames, fps
 
 
-def write_video(path, frames, fps=16):
+def write_video(path, frames, fps=16, quality=8):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    w = imageio.get_writer(path, fps=fps, codec="libx264", quality=8, macro_block_size=1)
+    w = imageio.get_writer(path, fps=fps, codec="libx264", quality=quality, macro_block_size=1)
     for f in frames:
         w.append_data(np.asarray(f, dtype=np.uint8))
     w.close()
