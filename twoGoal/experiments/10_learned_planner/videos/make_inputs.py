@@ -28,7 +28,10 @@ wm = WorldModel(); wm.load_state_dict(torch.load(os.path.join(LP, "ckpt", "world
 summ = {s["name"]: s for s in json.load(open(os.path.join(EXP, "01_baseline", "scenes_summary.json")))}
 plans = {p["scene"]: p for p in json.load(open(os.path.join(EXP, "07_plan_v2", "plans.json")))}
 naive = {n["scene"]: n["naive"] for n in json.load(open(os.path.join(EXP, "07_plan_v2", "naive_angles.json")))}
-os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
+os.makedirs(os.path.join(HERE, "data", "images"), exist_ok=True)
+import shutil  # noqa: E402  推論程式從 <CSV 所在資料夾>/images/ 讀圖片，找不到會直接略過（不報錯），所以把 07 的輸入圖片複製過來
+for f in os.listdir(os.path.join(EXP, "07_plan_v2", "data", "images")):
+    shutil.copy2(os.path.join(EXP, "07_plan_v2", "data", "images", f), os.path.join(HERE, "data", "images", f))
 out = []
 for sc in SCENES:
     p = plans[sc]; s = summ[f"{sc}_arrowA_goal"]; up = lambda q: [q[0], G.H - q[1]]
