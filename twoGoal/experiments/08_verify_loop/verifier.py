@@ -111,6 +111,18 @@ def judge(video, C, A, B, thA, thB, r):
         order_ok=bool(oa >= 0 and ob >= 0 and oa <= ob),
     )
     res["both_ok"] = bool(res["A_hit_by_cue"] and res["A_dir_ok"] and res["B_moved"] and res["B_dir_ok"] and res["order_ok"])
+    # 使用者的成功定義（2026-12-04）：「順序對、兩顆球都有撞到、看起來合理」，不要求方向。
+    #   A_contact：B 開始動之前，母球曾經碰到 A（球心距離 < 2.6r；A 不一定有動，例如 02/03 pool8 紅球幾乎沒動）
+    #   B_hit    ：B 開始動的那幾幀，母球或 A 在 B 旁邊（B 是被撞的，不是自己動）
+    #   seq_ok   = 母球最先動 & A_contact & B 有動 & B_hit & A 的接觸發生在 B 開始動之前
+    end = ob if ob >= 0 else len(pc)
+    dCA = np.linalg.norm(pc[:end + 1] - pa[:end + 1], axis=1)
+    i_contact = int(np.argmin(dCA)) if len(dCA) else -1
+    res["A_contact"] = bool(len(dCA) and dCA.min() < 2.6 * r)
+    res["A_contact_frame"] = i_contact if res["A_contact"] else -1
+    hitB = lambda q: any(np.linalg.norm(q[k] - pb[k]) < 3.5 * r for k in range(max(ob - 2, 0), min(ob + 3, len(pb))))
+    res["B_hit"] = bool(ob >= 0 and (hitB(pc) or hitB(pa)))
+    res["seq_ok"] = bool(res["cue_first"] and res["A_contact"] and res["B_moved"] and res["B_hit"] and res["A_contact_frame"] <= ob)
     errA = adiff(dA, thA) if dA is not None else 180
     errB = adiff(dB, thB) if dB is not None else 180
     res["score"] = round(sum(res[k] for k in ("cue_first", "A_hit_by_cue", "A_dir_ok", "B_moved", "B_dir_ok", "order_ok"))
