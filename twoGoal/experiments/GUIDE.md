@@ -3,7 +3,7 @@
 這份文件回答：**每個實驗在問什麼、怎麼設計、用了哪些場景（為什麼）、餵給模型的角度、力道、caption 是怎麼算出來的、結果是什麼、檔案在哪**。
 
 - 每支影片實際的輸入值（角度、力道、光點位置、caption 全文）在 `INPUTS_TABLE.md`，由 `dump_inputs.py` 直接從 CSV 產生，數字以那份為準。
-- 結論的強弱、還站不住的地方：`REVIEW.md`。
+- 成功影片的紀錄和分析：`SUCCESS_VIDEOS.md`（REVIEW.md 已於 12/04 刪除）。
 - 各實驗自己的 README、`results/README.md` 有更細的逐支說明。
 
 目錄

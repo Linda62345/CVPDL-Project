@@ -7,7 +7,7 @@
 
 - 各實驗的 prompt 和箭頭怎麼設計、差在哪裡：[`experiments/README_prompts.md`](experiments/README_prompts.md)
 - 影片、縮圖、預覽圖放在哪裡：[`experiments/README_videos.md`](experiments/README_videos.md)
-- 實驗審視（站得住的結論、還缺什麼）：[`experiments/REVIEW.md`](experiments/REVIEW.md)
+- 成功影片紀錄與分析：[`experiments/SUCCESS_VIDEOS.md`](experiments/SUCCESS_VIDEOS.md)；實驗說明：[`experiments/GUIDE.md`](experiments/GUIDE.md)
 
 ## 資料夾
 
