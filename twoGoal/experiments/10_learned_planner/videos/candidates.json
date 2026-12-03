@@ -1,0 +1,325 @@
+[
+ {
+  "scene": "pool1",
+  "goal_A": 221.0,
+  "goal_B": 348.3,
+  "feas_prob": 0.001,
+  "n_proposals": 203,
+  "n_proposals_valid": 0,
+  "done_angles": [
+   189.5,
+   221.7
+  ],
+  "picks": [
+   {
+    "push_angle": 223.0,
+    "push_dist": 1083.0,
+    "cushions": 0,
+    "policy_rank": 10,
+    "sim_dirA": 217.4,
+    "sim_dirB": null,
+    "sim_valid": false,
+    "errA": 3.6,
+    "errB": null,
+    "source": "policy",
+    "new_angle": true
+   },
+   {
+    "push_angle": 220.0,
+    "push_dist": 782.0,
+    "cushions": 0,
+    "policy_rank": 151,
+    "sim_dirA": 226.9,
+    "sim_dirB": null,
+    "sim_valid": false,
+    "errA": 5.9,
+    "errB": null,
+    "source": "policy",
+    "new_angle": true
+   }
+  ]
+ },
+ {
+  "scene": "pool2",
+  "goal_A": 28.5,
+  "goal_B": 118.7,
+  "feas_prob": 0.994,
+  "n_proposals": 228,
+  "n_proposals_valid": 19,
+  "done_angles": [
+   290.5,
+   41.6
+  ],
+  "picks": [
+   {
+    "push_angle": 46.0,
+    "push_dist": 1500.0,
+    "cushions": 1,
+    "policy_rank": 5,
+    "sim_dirA": 22.0,
+    "sim_dirB": 158.8,
+    "sim_valid": true,
+    "errA": 6.5,
+    "errB": 40.1,
+    "source": "policy+world",
+    "new_angle": true
+   },
+   {
+    "push_angle": 44.0,
+    "push_dist": 1500.0,
+    "cushions": 2,
+    "policy_rank": 9,
+    "sim_dirA": 31.2,
+    "sim_dirB": 172.7,
+    "sim_valid": true,
+    "errA": 2.7,
+    "errB": 54.0,
+    "source": "policy+world",
+    "new_angle": true
+   }
+  ]
+ },
+ {
+  "scene": "pool3",
+  "goal_A": 24.0,
+  "goal_B": 216.5,
+  "feas_prob": 0.957,
+  "n_proposals": 226,
+  "n_proposals_valid": 2,
+  "done_angles": [
+   22.5,
+   24.1
+  ],
+  "picks": [
+   {
+    "push_angle": 16.0,
+    "push_dist": 1500.0,
+    "cushions": 1,
+    "policy_rank": 266,
+    "sim_dirA": 89.8,
+    "sim_dirB": 192.5,
+    "sim_valid": true,
+    "errA": 65.8,
+    "errB": 24.0,
+    "source": "world",
+    "new_angle": true
+   },
+   {
+    "push_angle": 26.0,
+    "push_dist": 1083.0,
+    "cushions": 0,
+    "policy_rank": 16,
+    "sim_dirA": 12.6,
+    "sim_dirB": null,
+    "sim_valid": false,
+    "errA": 11.4,
+    "errB": null,
+    "source": "policy",
+    "new_angle": true
+   }
+  ]
+ },
+ {
+  "scene": "pool4",
+  "goal_A": 352.0,
+  "goal_B": 81.9,
+  "feas_prob": 0.999,
+  "n_proposals": 272,
+  "n_proposals_valid": 46,
+  "done_angles": [
+   27.0,
+   21.6
+  ],
+  "picks": [
+   {
+    "push_angle": 26.0,
+    "push_dist": 1500.0,
+    "cushions": 0,
+    "policy_rank": 4,
+    "sim_dirA": 357.6,
+    "sim_dirB": 78.2,
+    "sim_valid": true,
+    "errA": 5.6,
+    "errB": 3.7,
+    "source": "policy+world",
+    "new_angle": true
+   },
+   {
+    "push_angle": 28.0,
+    "push_dist": 782.0,
+    "cushions": 0,
+    "policy_rank": 80,
+    "sim_dirA": 344.9,
+    "sim_dirB": 90.8,
+    "sim_valid": true,
+    "errA": 7.1,
+    "errB": 8.9,
+    "source": "policy+world",
+    "new_angle": true
+   }
+  ]
+ },
+ {
+  "scene": "pool5",
+  "goal_A": 31.0,
+  "goal_B": 28.3,
+  "feas_prob": 0.997,
+  "n_proposals": 277,
+  "n_proposals_valid": 55,
+  "done_angles": [
+   163.0,
+   101.2,
+   96.0,
+   110.0
+  ],
+  "picks": [
+   {
+    "push_angle": 211.0,
+    "push_dist": 1500.0,
+    "cushions": 2,
+    "policy_rank": 15,
+    "sim_dirA": 25.1,
+    "sim_dirB": 32.1,
+    "sim_valid": true,
+    "errA": 5.9,
+    "errB": 3.8,
+    "source": "policy+world",
+    "new_angle": true
+   },
+   {
+    "push_angle": 162.0,
+    "push_dist": 1083.0,
+    "cushions": 1,
+    "policy_rank": 35,
+    "sim_dirA": 13.1,
+    "sim_dirB": 50.3,
+    "sim_valid": true,
+    "errA": 17.9,
+    "errB": 22.0,
+    "source": "policy+world",
+    "new_angle": true
+   }
+  ]
+ },
+ {
+  "scene": "pool6b",
+  "goal_A": 177.5,
+  "goal_B": 177.4,
+  "feas_prob": 0.992,
+  "n_proposals": 243,
+  "n_proposals_valid": 37,
+  "done_angles": [
+   120.0,
+   130.3,
+   140.0
+  ],
+  "picks": [
+   {
+    "push_angle": 121.0,
+    "push_dist": 1500.0,
+    "cushions": 1,
+    "policy_rank": 2,
+    "sim_dirA": 171.3,
+    "sim_dirB": 203.3,
+    "sim_valid": true,
+    "errA": 6.2,
+    "errB": 25.9,
+    "source": "policy+world",
+    "new_angle": true
+   },
+   {
+    "push_angle": 132.0,
+    "push_dist": 1500.0,
+    "cushions": 1,
+    "policy_rank": 207,
+    "sim_dirA": 124.0,
+    "sim_dirB": 201.8,
+    "sim_valid": true,
+    "errA": 53.5,
+    "errB": 24.4,
+    "source": "world",
+    "new_angle": true
+   }
+  ]
+ },
+ {
+  "scene": "pool7",
+  "goal_A": 159.5,
+  "goal_B": 159.5,
+  "feas_prob": 0.999,
+  "n_proposals": 321,
+  "n_proposals_valid": 75,
+  "done_angles": [
+   129.5,
+   134.5
+  ],
+  "picks": [
+   {
+    "push_angle": 131.0,
+    "push_dist": 1083.0,
+    "cushions": 0,
+    "policy_rank": 3,
+    "sim_dirA": 151.5,
+    "sim_dirB": 179.0,
+    "sim_valid": true,
+    "errA": 8.0,
+    "errB": 19.5,
+    "source": "policy+world",
+    "new_angle": true
+   },
+   {
+    "push_angle": 128.0,
+    "push_dist": 564.6,
+    "cushions": 0,
+    "policy_rank": 688,
+    "sim_dirA": 167.5,
+    "sim_dirB": 138.0,
+    "sim_valid": true,
+    "errA": 8.0,
+    "errB": 21.5,
+    "source": "world",
+    "new_angle": true
+   }
+  ]
+ },
+ {
+  "scene": "pool8",
+  "goal_A": 215.3,
+  "goal_B": 215.3,
+  "feas_prob": 0.996,
+  "n_proposals": 245,
+  "n_proposals_valid": 11,
+  "done_angles": [
+   16.0,
+   328.9
+  ],
+  "picks": [
+   {
+    "push_angle": 15.0,
+    "push_dist": 1500.0,
+    "cushions": 2,
+    "policy_rank": 7,
+    "sim_dirA": 219.8,
+    "sim_dirB": 201.0,
+    "sim_valid": true,
+    "errA": 4.5,
+    "errB": 14.3,
+    "source": "policy+world",
+    "new_angle": true
+   },
+   {
+    "push_angle": 324.0,
+    "push_dist": 1500.0,
+    "cushions": 1,
+    "policy_rank": 156,
+    "sim_dirA": 337.7,
+    "sim_dirB": 178.7,
+    "sim_valid": true,
+    "errA": 122.4,
+    "errB": 36.6,
+    "source": "policy+world",
+    "new_angle": true
+   }
+  ]
+ }
+]
