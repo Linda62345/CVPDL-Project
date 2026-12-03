@@ -21,7 +21,7 @@ from verifier import judge  # noqa: E402
 V2 = os.path.join(EXP, "07_plan_v2")
 SUMM = {s["name"]: s for s in json.load(open(os.path.join(EXP, "01_baseline", "scenes_summary.json")))}
 PLANS = {p["scene"]: p for p in json.load(open(os.path.join(V2, "plans.json")))}
-TAGS = ["B2v2", "B1v2", "B1delay"]
+TAGS = ["B2v2", "B1v2", "B1delay", "B2naive"]  # B2naive：母球直接瞄準 A 的中心（對照組）
 HUMAN = os.path.join(HERE, "results", "human_labels.csv")
 
 
@@ -43,11 +43,13 @@ def main():
             if not os.path.exists(v):
                 continue
             res = judge(v, s["C"], s["A"], s["B"], p["goal_A"], p["goal_B"], p["r_px"])
+            pv = v[:-4] + "-preview_step20.mp4"
+            p20 = int(judge(pv, s["C"], s["A"], s["B"], p["goal_A"], p["goal_B"], p["r_px"])["both_ok"]) if os.path.exists(pv) else None
             truth = human.get((tag, scene, int(e["seed"])), int(res["both_ok"]))
             rows.append(dict(tag=tag, scene=scene, seed=int(e["seed"]), score=res["score"], auto_both_ok=int(res["both_ok"]),
                              truth_both_ok=truth, truth_source="human" if (tag, scene, int(e["seed"])) in human else "auto",
                              dirA=res["dirA"], dirB=res["dirB"], plan_feasible=bool(PLANS[scene]["both_ok"]), cushions=PLANS[scene]["max_cushions"], onsets=[res["onset_C"], res["onset_A"], res["onset_B"]],
-                             video=os.path.basename(v)))
+                             preview20_both_ok=p20, video=os.path.basename(v)))
             print(rows[-1], flush=True)
     groups = {}
     for r in rows:
