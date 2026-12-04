@@ -1,5 +1,5 @@
 """
-2026-12-04 使用者親自看影片，挑出「成功或還不錯」的 11 項（第 7 項是整個資料夾 = 2 支）。
+2026-12-04 使用者親自看影片，挑出「成功或還不錯」的 11 項（第 7 項是整個資料夾 = 2 支）；實驗 10 跑完後又加了 3 支（#12–14）。
 這裡把使用者的判斷記成 user_review.csv，並用驗證器（45° / 30° / 20°）重判同一支影片來對照。
 注意：使用者只列了「成功或不錯」的影片；沒列到的影片不代表使用者判為失敗（可能沒看）。
 用法：goal-force/venv/bin/python twoGoal/experiments/08_verify_loop/human/compare_user_review.py
@@ -25,6 +25,10 @@ ITEMS = [  # (編號, 實驗, 條件, 場景, seed, 相對路徑, 使用者的�
     (9, "08", "preview_B2v2", "pool7", 2, "08_verify_loop/outputs/preview_B2v2/" + P.format(s="pool7", rest="prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4", **C7), "success", ""),
     (10, "10", "L", "pool2", 0, "10_learned_planner/videos/outputs/pool2/L/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0-preview_step20.mp4", **C2), "success", "有點糊掉但是算成功（第 20 步預覽）"),
     (11, "10", "L", "pool1", 0, "10_learned_planner/videos/outputs/pool1/L/" + P.format(s="pool1", rest="prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C1), "near_miss", "感覺再推大力一點就成功，路線很好"),
+    # 12/04 第二輪：實驗 10 跑完後，使用者看完列出的成功影片
+    (12, "10", "L", "pool7", 0, "10_learned_planner/videos/outputs/pool7/L/" + P.format(s="pool7", rest="prj_force_391.4__prj_angle_131.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C7), "success", "（12/04 第二輪）"),
+    (13, "10", "L", "pool8", 0, "10_learned_planner/videos/outputs/pool8/L/" + P.format(s="pool8", rest="prj_force_400.0__prj_angle_15.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C8), "success", "（12/04 第二輪；預覽和最後影片都列了）"),
+    (14, "10", "L", "pool2", 0, "10_learned_planner/videos/outputs/pool2/L/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_44.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C2), "success", "（12/04 第二輪）"),
 ]
 ad = lambda a, b: abs((a - b + 180) % 360 - 180)
 rows = []
