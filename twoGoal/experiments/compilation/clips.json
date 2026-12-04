@@ -94,7 +94,7 @@
   "exp": "07",
   "cond": "B2naive",
   "seed": 0,
-  "success": 1,
+  "success": 0,
   "judged_by": "user",
   "file": "07_plan_v2/outputs/pool8/B2naive/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_328.9__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },

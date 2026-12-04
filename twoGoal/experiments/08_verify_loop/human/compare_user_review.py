@@ -20,7 +20,7 @@ ITEMS = [  # (編號, 實驗, 條件, 場景, seed, 相對路徑, 使用者的�
     (5, "05", "B2", "pool7", 0, "05_plan_to_video/outputs/B2/" + P.format(s="pool7", rest="prj_force_70.6__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C7), "success", ""),
     (6, "07", "B2v2", "pool7", 2, "07_plan_v2/outputs/B2v2/" + P.format(s="pool7", rest="prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4", **C7), "success", "不完全對 但是滿有趣的；12/04 使用者：先算對"),
     (7, "07", "B2v2", "pool8", 0, "07_plan_v2/outputs/pool8/B2v2/" + P.format(s="pool8", rest="prj_force_400.0__prj_angle_16.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C8), "success", "（列了整個 pool8 資料夾；12/04 使用者確認兩支都算）"),
-    (7, "07", "B2naive", "pool8", 0, "07_plan_v2/outputs/pool8/B2naive/" + P.format(s="pool8", rest="prj_force_400.0__prj_angle_328.9__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C8), "success", "（列了整個 pool8 資料夾；12/04 使用者確認兩支都算）"),
+    (7, "07", "B2naive", "pool8", 0, "07_plan_v2/outputs/pool8/B2naive/" + P.format(s="pool8", rest="prj_force_400.0__prj_angle_328.9__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C8), "fail", "12/04 第一輪算成功（整個 pool8 資料夾）；12/04 第三輪重看：沒有成功"),
     (8, "07", "B2naive", "pool2", 0, "07_plan_v2/outputs/pool2/B2naive/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_41.6__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C2), "success", ""),
     (9, "08", "preview_B2v2", "pool7", 2, "08_verify_loop/outputs/preview_B2v2/" + P.format(s="pool7", rest="prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4", **C7), "success", ""),
     (10, "10", "L", "pool2", 0, "10_learned_planner/videos/outputs/pool2/L/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0-preview_step20.mp4", **C2), "success", "有點糊掉但是算成功（第 20 步預覽）"),
@@ -29,6 +29,8 @@ ITEMS = [  # (編號, 實驗, 條件, 場景, seed, 相對路徑, 使用者的�
     (12, "10", "L", "pool7", 0, "10_learned_planner/videos/outputs/pool7/L/" + P.format(s="pool7", rest="prj_force_391.4__prj_angle_131.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C7), "success", "（12/04 第二輪）"),
     (13, "10", "L", "pool8", 0, "10_learned_planner/videos/outputs/pool8/L/" + P.format(s="pool8", rest="prj_force_400.0__prj_angle_15.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C8), "success", "（12/04 第二輪；預覽和最後影片都列了）"),
     (14, "10", "L", "pool2", 0, "10_learned_planner/videos/outputs/pool2/L/" + P.format(s="pool2", rest="prj_force_400.0__prj_angle_44.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C2), "success", "（12/04 第二輪）"),
+    # 12/04 第三輪：使用者重看 07 的資料夾
+    (15, "07", "B2v2", "pool1", 0, "07_plan_v2/outputs/pool1/B2v2/" + P.format(s="pool1", rest="prj_force_400.0__prj_angle_189.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4", **C1), "fail", "我剛剛去看 沒有成功（驗證器自動判成功）"),
 ]
 ad = lambda a, b: abs((a - b + 180) % 360 - 180)
 rows = []
