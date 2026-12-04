@@ -1,0 +1,442 @@
+[
+ {
+  "scene": "pool1",
+  "goal_A": 221.0,
+  "goal_B": 348.3,
+  "main": {
+   "phi": 219.0,
+   "kind": "carom",
+   "p_full": 0.012,
+   "p_seq": 0.0135,
+   "p_hitA": 0.9965,
+   "mean_dirA": 226.65863011805428,
+   "mean_dirB": 350.86961830271855,
+   "caption": "A cue stick strikes the yellow ball once. The yellow ball hits the red ball first, and the red ball moves to the lower left. Then the yellow ball glances off and hits the white ball, which moves to the right. The camera is static.",
+   "force": "400.0"
+  },
+  "pair": {
+   "phi": 219.0,
+   "kind": "carom",
+   "p_full": 0.0095,
+   "p_seq": 0.0135,
+   "p_hitA": 0.9965,
+   "mean_dirA": 226.65863011805428,
+   "mean_dirB": 288.7557349940594,
+   "thB": 270.0,
+   "caption": "A cue stick strikes the yellow ball once. The yellow ball hits the red ball first, and the red ball moves to the lower left. Then the yellow ball glances off and hits the white ball, which moves toward the bottom of the frame. The camera is static.",
+   "force": "400.0",
+   "push_diff": 0.0
+  },
+  "baselines": {
+   "07 B2v2 189.5\u00b0": {
+    "phi": 189.5,
+    "p_full": 0.0,
+    "p_seq": 0.0505,
+    "final": 0
+   },
+   "07 B2naive 221.7\u00b0": {
+    "phi": 221.7,
+    "p_full": 0.0005,
+    "p_seq": 0.105,
+    "final": 0
+   },
+   "10 L 220\u00b0": {
+    "phi": 220.0,
+    "p_full": 0.0,
+    "p_seq": 0.1045,
+    "final": 0
+   },
+   "10 L 223\u00b0": {
+    "phi": 223.0,
+    "p_full": 0.001,
+    "p_seq": 0.107,
+    "final": 0
+   }
+  }
+ },
+ {
+  "scene": "pool2",
+  "goal_A": 28.5,
+  "goal_B": 118.7,
+  "main": {
+   "phi": 47.0,
+   "kind": "carom",
+   "p_full": 0.2505,
+   "p_seq": 0.3245,
+   "p_hitA": 0.9215,
+   "mean_dirA": 38.95781907806211,
+   "mean_dirB": 131.1486594940985,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball to the upper right of the cue ball first, and the red ball moves to the upper right. Then the cue ball glances off and hits the green ball, which moves to the upper left. The camera is static.",
+   "force": "400.0"
+  },
+  "pair": {
+   "phi": 47.0,
+   "kind": "carom",
+   "p_full": 0.214,
+   "p_seq": 0.3245,
+   "p_hitA": 0.9215,
+   "mean_dirA": 38.95781907806211,
+   "mean_dirB": 60.669956598035874,
+   "thB": 45.0,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball to the upper right of the cue ball first, and the red ball moves to the upper right. Then the cue ball glances off and hits the green ball, which moves to the upper right. The camera is static.",
+   "force": "400.0",
+   "push_diff": 0.0
+  },
+  "baselines": {
+   "07 B2v2 290.5\u00b0": {
+    "phi": 290.5,
+    "p_full": 0.102,
+    "p_seq": 0.1245,
+    "final": 0
+   },
+   "07 B2naive 41.6\u00b0": {
+    "phi": 41.6,
+    "p_full": 0.1985,
+    "p_seq": 0.2565,
+    "final": 1
+   },
+   "10 L 44\u00b0": {
+    "phi": 44.0,
+    "p_full": 0.2415,
+    "p_seq": 0.307,
+    "final": 1
+   },
+   "10 L 46\u00b0": {
+    "phi": 46.0,
+    "p_full": 0.2565,
+    "p_seq": 0.3265,
+    "final": 1
+   }
+  }
+ },
+ {
+  "scene": "pool3",
+  "goal_A": 24.0,
+  "goal_B": 216.5,
+  "main": {
+   "phi": 73.0,
+   "kind": "carom",
+   "p_full": 0.0025,
+   "p_seq": 0.0035,
+   "p_hitA": 0.4975,
+   "mean_dirA": 39.63503071261416,
+   "mean_dirB": 197.7397843413346,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the yellow ball first, and the yellow ball moves to the upper right. Then the cue ball glances off and hits the red ball, which moves to the lower left. The camera is static.",
+   "force": "235.1"
+  },
+  "pair": {
+   "phi": 73.0,
+   "kind": "carom",
+   "p_full": 0.0025,
+   "p_seq": 0.0035,
+   "p_hitA": 0.4975,
+   "mean_dirA": 39.63503071261416,
+   "mean_dirB": 152.90550675805355,
+   "thB": 135.0,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the yellow ball first, and the yellow ball moves to the upper right. Then the cue ball glances off and hits the red ball, which moves to the upper left. The camera is static.",
+   "force": "235.1",
+   "push_diff": 0.0
+  },
+  "baselines": {
+   "07 B2v2 22.5\u00b0": {
+    "phi": 22.5,
+    "p_full": 0.0,
+    "p_seq": 0.0005,
+    "final": 0
+   },
+   "07 B2naive 24.1\u00b0": {
+    "phi": 24.1,
+    "p_full": 0.0,
+    "p_seq": 0.0,
+    "final": 0
+   },
+   "10 L 16\u00b0": {
+    "phi": 16.0,
+    "p_full": 0.0,
+    "p_seq": 0.0,
+    "final": 0
+   },
+   "10 L 26\u00b0": {
+    "phi": 26.0,
+    "p_full": 0.0,
+    "p_seq": 0.0,
+    "final": 0
+   }
+  }
+ },
+ {
+  "scene": "pool4",
+  "goal_A": 352.0,
+  "goal_B": 81.9,
+  "main": {
+   "phi": 26.0,
+   "kind": "carom",
+   "p_full": 0.4155,
+   "p_seq": 0.488,
+   "p_hitA": 0.8985,
+   "mean_dirA": 0.5877876029680278,
+   "mean_dirB": 88.20694845455574,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the blue ball first, and the blue ball moves to the right. Then the cue ball glances off and hits the yellow ball, which moves toward the top of the frame. The camera is static.",
+   "force": "400.0"
+  },
+  "pair": {
+   "phi": 26.0,
+   "kind": "carom",
+   "p_full": 0.3115,
+   "p_seq": 0.488,
+   "p_hitA": 0.8985,
+   "mean_dirA": 0.5877876029680278,
+   "mean_dirB": 21.27571611355272,
+   "thB": 0.0,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the blue ball first, and the blue ball moves to the right. Then the cue ball glances off and hits the yellow ball, which moves to the right. The camera is static.",
+   "force": "400.0",
+   "push_diff": 0.0
+  },
+  "baselines": {
+   "07 B2v2 27\u00b0": {
+    "phi": 27.0,
+    "p_full": 0.416,
+    "p_seq": 0.4835,
+    "final": 0
+   },
+   "07 B2naive 21.6\u00b0": {
+    "phi": 21.6,
+    "p_full": 0.32,
+    "p_seq": 0.389,
+    "final": 0
+   },
+   "10 L 26\u00b0": {
+    "phi": 26.0,
+    "p_full": 0.4155,
+    "p_seq": 0.488,
+    "final": 0
+   },
+   "10 L 28\u00b0": {
+    "phi": 28.0,
+    "p_full": 0.3845,
+    "p_seq": 0.4615,
+    "final": 0
+   }
+  }
+ },
+ {
+  "scene": "pool5",
+  "goal_A": 31.0,
+  "goal_B": 28.3,
+  "main": {
+   "phi": 101.0,
+   "kind": "chain",
+   "p_full": 0.4325,
+   "p_seq": 0.569,
+   "p_hitA": 0.9785,
+   "mean_dirA": 58.926167897076944,
+   "mean_dirB": 38.00974692957448,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and the brown ball moves to the upper right and hits the teal ball, which moves to the upper right. The camera is static.",
+   "force": "400.0"
+  },
+  "pair": {
+   "phi": 103.0,
+   "kind": "carom",
+   "p_full": 0.3895,
+   "p_seq": 0.6215,
+   "p_hitA": 0.9635,
+   "mean_dirA": 56.993290458108916,
+   "mean_dirB": 333.72246573363395,
+   "thB": 315.0,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and the brown ball moves to the upper right. Then the cue ball glances off and hits the teal ball, which moves to the lower right. The camera is static.",
+   "force": "400.0",
+   "push_diff": 2.0
+  },
+  "baselines": {
+   "07 B2v2 163\u00b0": {
+    "phi": 163.0,
+    "p_full": 0.23,
+    "p_seq": 0.297,
+    "final": 0
+   },
+   "07 B2naive 101.2\u00b0": {
+    "phi": 101.2,
+    "p_full": 0.4285,
+    "p_seq": 0.5615,
+    "final": 1
+   },
+   "10 L 162\u00b0": {
+    "phi": 162.0,
+    "p_full": 0.23,
+    "p_seq": 0.297,
+    "final": 0
+   },
+   "10 L 211\u00b0": {
+    "phi": 211.0,
+    "p_full": 0.23,
+    "p_seq": 0.297,
+    "final": 0
+   }
+  }
+ },
+ {
+  "scene": "pool6b",
+  "goal_A": 177.5,
+  "goal_B": 177.4,
+  "main": {
+   "phi": 132.0,
+   "kind": "chain",
+   "p_full": 0.2635,
+   "p_seq": 0.3105,
+   "p_hitA": 0.9935,
+   "mean_dirA": 166.8993327961747,
+   "mean_dirB": 179.35784878674576,
+   "caption": "Another cue stick strikes the white cue ball once. The cue ball hits the green ball on the left first, and the green ball moves to the left and hits the black ball, which moves to the left. The cue stick lying on the table stays still. The camera is static.",
+   "force": "400.0"
+  },
+  "pair": {
+   "phi": 132.0,
+   "kind": "carom",
+   "p_full": 0.243,
+   "p_seq": 0.3755,
+   "p_hitA": 0.9935,
+   "mean_dirA": 166.8993327961747,
+   "mean_dirB": 109.42393378348943,
+   "thB": 90.0,
+   "caption": "Another cue stick strikes the white cue ball once. The cue ball hits the green ball on the left first, and the green ball moves to the left. Then the cue ball glances off and hits the black ball, which moves toward the top of the frame. The cue stick lying on the table stays still. The camera is static.",
+   "force": "400.0",
+   "push_diff": 0.0
+  },
+  "baselines": {
+   "07 B2v2 120\u00b0": {
+    "phi": 120.0,
+    "p_full": 0.196,
+    "p_seq": 0.2235,
+    "final": 0
+   },
+   "07 B2naive 130.3\u00b0": {
+    "phi": 130.3,
+    "p_full": 0.258,
+    "p_seq": 0.3015,
+    "final": 0
+   },
+   "10 L 121\u00b0": {
+    "phi": 121.0,
+    "p_full": 0.2135,
+    "p_seq": 0.2445,
+    "final": 0
+   },
+   "10 L 132\u00b0": {
+    "phi": 132.0,
+    "p_full": 0.2635,
+    "p_seq": 0.3105,
+    "final": 0
+   }
+  }
+ },
+ {
+  "scene": "pool7",
+  "goal_A": 159.5,
+  "goal_B": 159.5,
+  "main": {
+   "phi": 138.0,
+   "kind": "chain",
+   "p_full": 0.2895,
+   "p_seq": 0.375,
+   "p_hitA": 0.956,
+   "mean_dirA": 166.18444244018448,
+   "mean_dirB": 171.090821322691,
+   "caption": "A cue stick strikes the white cue ball next to the player's hand once. The cue ball hits the yellow ball first, and the yellow ball moves to the left and hits the red ball, which moves to the left. The camera is static.",
+   "force": "391.4"
+  },
+  "pair": {
+   "phi": 138.0,
+   "kind": "carom",
+   "p_full": 0.3465,
+   "p_seq": 0.505,
+   "p_hitA": 0.956,
+   "mean_dirA": 166.18444244018448,
+   "mean_dirB": 105.24809513279892,
+   "thB": 90.0,
+   "caption": "A cue stick strikes the white cue ball next to the player's hand once. The cue ball hits the yellow ball first, and the yellow ball moves to the left. Then the cue ball glances off and hits the red ball, which moves toward the top of the frame. The camera is static.",
+   "force": "391.4",
+   "push_diff": 0.0
+  },
+  "baselines": {
+   "07 B2v2 129.5\u00b0": {
+    "phi": 129.5,
+    "p_full": 0.2945,
+    "p_seq": 0.355,
+    "final": 1
+   },
+   "07 B2naive 134.5\u00b0": {
+    "phi": 134.5,
+    "p_full": 0.3005,
+    "p_seq": 0.3765,
+    "final": 1
+   },
+   "10 L 128\u00b0": {
+    "phi": 128.0,
+    "p_full": 0.272,
+    "p_seq": 0.327,
+    "final": 1
+   },
+   "10 L 131\u00b0": {
+    "phi": 131.0,
+    "p_full": 0.3065,
+    "p_seq": 0.375,
+    "final": 1
+   }
+  }
+ },
+ {
+  "scene": "pool8",
+  "goal_A": 215.3,
+  "goal_B": 215.3,
+  "main": {
+   "phi": 317.0,
+   "kind": "chain",
+   "p_full": 0.1935,
+   "p_seq": 0.232,
+   "p_hitA": 0.994,
+   "mean_dirA": 244.198322386572,
+   "mean_dirB": 223.23715201383413,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball first, and the red ball moves to the lower left and hits the yellow ball, which moves to the lower left. The camera is static.",
+   "force": "400.0"
+  },
+  "pair": {
+   "phi": 321.0,
+   "kind": "carom",
+   "p_full": 0.16,
+   "p_seq": 0.2745,
+   "p_hitA": 1.0,
+   "mean_dirA": 245.90209198819554,
+   "mean_dirB": 287.62192002020527,
+   "thB": 315.0,
+   "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball first, and the red ball moves to the lower left. Then the cue ball glances off and hits the yellow ball, which moves to the lower right. The camera is static.",
+   "force": "400.0",
+   "push_diff": 4.0
+  },
+  "baselines": {
+   "07 B2v2 16\u00b0": {
+    "phi": 16.0,
+    "p_full": 0.09,
+    "p_seq": 0.1065,
+    "final": 1
+   },
+   "07 B2naive 328.9\u00b0": {
+    "phi": 328.9,
+    "p_full": 0.1765,
+    "p_seq": 0.2025,
+    "final": 0
+   },
+   "10 L 15\u00b0": {
+    "phi": 15.0,
+    "p_full": 0.09,
+    "p_seq": 0.1065,
+    "final": 1
+   },
+   "10 L 324\u00b0": {
+    "phi": 324.0,
+    "p_full": 0.1915,
+    "p_seq": 0.2275,
+    "final": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,532 @@
+[
+ {
+  "scene": "pool1",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 219.5,
+  "y": 0,
+  "p_seq": 0.0,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool2",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 290.5,
+  "y": 0,
+  "p_seq": 0.1,
+  "p_full": 0.07,
+  "old": 1
+ },
+ {
+  "scene": "pool3",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 22.5,
+  "y": 0,
+  "p_seq": 0.0,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool4",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 26.5,
+  "y": 0,
+  "p_seq": 0.5075,
+  "p_full": 0.455,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 110.5,
+  "y": 0,
+  "p_seq": 0.3175,
+  "p_full": 0.2775,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 120.0,
+  "y": 0,
+  "p_seq": 0.245,
+  "p_full": 0.205,
+  "old": 1
+ },
+ {
+  "scene": "pool7",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 129.5,
+  "y": 1,
+  "p_seq": 0.4225,
+  "p_full": 0.3325,
+  "old": 1
+ },
+ {
+  "scene": "pool8",
+  "exp": "05",
+  "cond": "B2",
+  "phi": 16.0,
+  "y": 1,
+  "p_seq": 0.095,
+  "p_full": 0.0875,
+  "old": 1
+ },
+ {
+  "scene": "pool1",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 221.7,
+  "y": 0,
+  "p_seq": 0.1325,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool1",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 189.5,
+  "y": 0,
+  "p_seq": 0.05,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool2",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 41.6,
+  "y": 1,
+  "p_seq": 0.25,
+  "p_full": 0.1975,
+  "old": 0
+ },
+ {
+  "scene": "pool2",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 290.5,
+  "y": 0,
+  "p_seq": 0.1,
+  "p_full": 0.07,
+  "old": 1
+ },
+ {
+  "scene": "pool3",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 24.1,
+  "y": 0,
+  "p_seq": 0.0,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool3",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 22.5,
+  "y": 0,
+  "p_seq": 0.0,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool4",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 21.6,
+  "y": 0,
+  "p_seq": 0.36,
+  "p_full": 0.295,
+  "old": 1
+ },
+ {
+  "scene": "pool4",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 27.0,
+  "y": 0,
+  "p_seq": 0.5075,
+  "p_full": 0.4475,
+  "old": 1
+ },
+ {
+  "scene": "pool4",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 27.0,
+  "y": 0,
+  "p_seq": 0.5075,
+  "p_full": 0.4475,
+  "old": 1
+ },
+ {
+  "scene": "pool4",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 27.0,
+  "y": 0,
+  "p_seq": 0.5075,
+  "p_full": 0.4475,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 101.2,
+  "y": 1,
+  "p_seq": 0.63,
+  "p_full": 0.4975,
+  "old": 0
+ },
+ {
+  "scene": "pool5",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 163.0,
+  "y": 0,
+  "p_seq": 0.2825,
+  "p_full": 0.2125,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 130.3,
+  "y": 0,
+  "p_seq": 0.3325,
+  "p_full": 0.2775,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 120.0,
+  "y": 0,
+  "p_seq": 0.245,
+  "p_full": 0.205,
+  "old": 1
+ },
+ {
+  "scene": "pool7",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 134.5,
+  "y": 1,
+  "p_seq": 0.45,
+  "p_full": 0.3525,
+  "old": 1
+ },
+ {
+  "scene": "pool7",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 129.5,
+  "y": 1,
+  "p_seq": 0.4225,
+  "p_full": 0.3325,
+  "old": 1
+ },
+ {
+  "scene": "pool7",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 129.5,
+  "y": 1,
+  "p_seq": 0.4225,
+  "p_full": 0.3325,
+  "old": 1
+ },
+ {
+  "scene": "pool7",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 129.5,
+  "y": 1,
+  "p_seq": 0.4225,
+  "p_full": 0.3325,
+  "old": 1
+ },
+ {
+  "scene": "pool8",
+  "exp": "07",
+  "cond": "B2naive",
+  "phi": 328.9,
+  "y": 0,
+  "p_seq": 0.23,
+  "p_full": 0.2075,
+  "old": 0
+ },
+ {
+  "scene": "pool8",
+  "exp": "07",
+  "cond": "B2v2",
+  "phi": 16.0,
+  "y": 1,
+  "p_seq": 0.095,
+  "p_full": 0.0875,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "09",
+  "cond": "B2alt",
+  "phi": 96.0,
+  "y": 1,
+  "p_seq": 0.515,
+  "p_full": 0.0,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "09",
+  "cond": "B2alt",
+  "phi": 96.0,
+  "y": 1,
+  "p_seq": 0.515,
+  "p_full": 0.0,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "09",
+  "cond": "B2alt",
+  "phi": 96.0,
+  "y": 0,
+  "p_seq": 0.515,
+  "p_full": 0.0,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "09",
+  "cond": "B2alt",
+  "phi": 140.0,
+  "y": 0,
+  "p_seq": 0.1475,
+  "p_full": 0.0,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "09",
+  "cond": "B2alt",
+  "phi": 140.0,
+  "y": 0,
+  "p_seq": 0.1475,
+  "p_full": 0.0,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "09",
+  "cond": "B2alt",
+  "phi": 140.0,
+  "y": 0,
+  "p_seq": 0.1475,
+  "p_full": 0.0,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "09",
+  "cond": "B2orig",
+  "phi": 110.0,
+  "y": 0,
+  "p_seq": 0.3425,
+  "p_full": 0.26,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "09",
+  "cond": "B2orig",
+  "phi": 110.0,
+  "y": 1,
+  "p_seq": 0.3425,
+  "p_full": 0.26,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "09",
+  "cond": "B2orig",
+  "phi": 110.0,
+  "y": 1,
+  "p_seq": 0.3425,
+  "p_full": 0.26,
+  "old": 1
+ },
+ {
+  "scene": "pool1",
+  "exp": "10",
+  "cond": "L",
+  "phi": 220.0,
+  "y": 0,
+  "p_seq": 0.1275,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool1",
+  "exp": "10",
+  "cond": "L",
+  "phi": 223.0,
+  "y": 0,
+  "p_seq": 0.135,
+  "p_full": 0.0025,
+  "old": 0
+ },
+ {
+  "scene": "pool2",
+  "exp": "10",
+  "cond": "L",
+  "phi": 44.0,
+  "y": 1,
+  "p_seq": 0.2875,
+  "p_full": 0.245,
+  "old": 1
+ },
+ {
+  "scene": "pool2",
+  "exp": "10",
+  "cond": "L",
+  "phi": 46.0,
+  "y": 1,
+  "p_seq": 0.34,
+  "p_full": 0.2675,
+  "old": 1
+ },
+ {
+  "scene": "pool3",
+  "exp": "10",
+  "cond": "L",
+  "phi": 16.0,
+  "y": 0,
+  "p_seq": 0.0,
+  "p_full": 0.0,
+  "old": 1
+ },
+ {
+  "scene": "pool3",
+  "exp": "10",
+  "cond": "L",
+  "phi": 26.0,
+  "y": 0,
+  "p_seq": 0.0,
+  "p_full": 0.0,
+  "old": 0
+ },
+ {
+  "scene": "pool4",
+  "exp": "10",
+  "cond": "L",
+  "phi": 26.0,
+  "y": 0,
+  "p_seq": 0.5025,
+  "p_full": 0.44,
+  "old": 1
+ },
+ {
+  "scene": "pool4",
+  "exp": "10",
+  "cond": "L",
+  "phi": 28.0,
+  "y": 0,
+  "p_seq": 0.505,
+  "p_full": 0.4425,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "10",
+  "cond": "L",
+  "phi": 162.0,
+  "y": 0,
+  "p_seq": 0.2825,
+  "p_full": 0.2125,
+  "old": 1
+ },
+ {
+  "scene": "pool5",
+  "exp": "10",
+  "cond": "L",
+  "phi": 211.0,
+  "y": 0,
+  "p_seq": 0.2825,
+  "p_full": 0.2125,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "10",
+  "cond": "L",
+  "phi": 121.0,
+  "y": 0,
+  "p_seq": 0.275,
+  "p_full": 0.2325,
+  "old": 1
+ },
+ {
+  "scene": "pool6b",
+  "exp": "10",
+  "cond": "L",
+  "phi": 132.0,
+  "y": 0,
+  "p_seq": 0.3525,
+  "p_full": 0.2875,
+  "old": 1
+ },
+ {
+  "scene": "pool7",
+  "exp": "10",
+  "cond": "L",
+  "phi": 128.0,
+  "y": 1,
+  "p_seq": 0.38,
+  "p_full": 0.3,
+  "old": 1
+ },
+ {
+  "scene": "pool7",
+  "exp": "10",
+  "cond": "L",
+  "phi": 131.0,
+  "y": 1,
+  "p_seq": 0.4225,
+  "p_full": 0.335,
+  "old": 1
+ },
+ {
+  "scene": "pool8",
+  "exp": "10",
+  "cond": "L",
+  "phi": 15.0,
+  "y": 1,
+  "p_seq": 0.095,
+  "p_full": 0.0875,
+  "old": 1
+ },
+ {
+  "scene": "pool8",
+  "exp": "10",
+  "cond": "L",
+  "phi": 324.0,
+  "y": 0,
+  "p_seq": 0.245,
+  "p_full": 0.22,
+  "old": 1
+ }
+]
