@@ -8,7 +8,7 @@
 
 目錄
 - 零、共同設定：任務、照片怎麼變成模型輸入、Goal Force 怎麼吃力、目標角度怎麼算、caption 的五種寫法、怎麼評分
-- 一、各實驗（01–10）：每個實驗用同一個格式（問題 → 流程 → 模型收到的 → 怎麼算 → 跑了哪些 → 結果 → 限制 → 檔案）
+- 一、各實驗（01–11）：每個實驗用同一個格式（問題 → 流程 → 模型收到的 → 怎麼算 → 跑了哪些 → 結果 → 限制 → 檔案）
 - 二、caption 和角度的不一致（要在報告裡交代）
 - 三、時間線和影片數
 
@@ -138,9 +138,9 @@ pool6a（白 → 右綠 → 紫）在 11/29 刪掉了：桌上的球桿擋在中
 | 寫法 | 用在 | 中間那段的模板 | 方向詞從哪來 |
 |---|---|---|---|
 | **goal**（只寫目標） | 01、02 | As a result, the {A} ball moves {A 方向}, and the {B} ball moves {B 方向}. | 你的目標角度 |
-| **order**（只寫順序） | 01、02 | The cue ball hits the {A} ball first, and then the {B} ball is hit. | 不寫方向 |
+| **order**（只寫順序） | 01、02、11 caption 對照（少了 first，其他一樣） | The cue ball hits the {A} ball first, and then the {B} ball is hit. | 不寫方向 |
 | **路徑**（手寫） | 03 | 開侖：…hits A first, and then the cue ball glances off and hits B. 接力：…hits A first, and then A rolls on and hits B. pool3：…then bounces off the cushion near the corner, and then hits the red ball. | 不寫方向（方向交給兩個光點） |
-| **模擬結果**（`caption_from_sim`） | 05、07、09、10 | 接力：The cue ball hits A first, and A moves {dirA} and hits B, which moves {dirB}. 開侖：…and A moves {dirA}. Then the cue ball glances off and hits B, which moves {dirB}. | **規劃器模擬出來**的 A、B 方向和打法，不是你的目標 |
+| **模擬結果**（`caption_from_sim`） | 05、07、09、10；11 main/pair 用同一個模板但方向詞寫你的目標 | 接力：The cue ball hits A first, and A moves {dirA} and hits B, which moves {dirB}. 開侖：…and A moves {dirA}. Then the cue ball glances off and hits B, which moves {dirB}. | **規劃器模擬出來**的 A、B 方向和打法，不是你的目標 |
 | **中性** | 06 | The balls roll across the table. | 不寫，避免文字影響距離 |
 
 - goal 和 order 的模板在 `01_baseline/make_inputs.py`（`caption()`、`order_caption()`）。
@@ -206,6 +206,7 @@ pool6a（白 → 右綠 → 紫）在 11/29 刪掉了：桌上的球桿擋在中
 | 08 驗收迴圈 | 沒有新規劃 | 和 07 相同的輸入重新生成 | 6 | 和 07 是同一批影片，不重複計算 |
 | 09 替代目標 | 有（先改目標再規劃） | 直接力推母球 | 9 | 4 支：都是 pool5 |
 | 10 學習式規劃器 | 有（學出來的規劃器） | 直接力推母球 | 16 | 5 支：pool2 × 2★、pool7 × 2（1★）、pool8★ |
+| 11 GF-WM 規劃 | 有（學 Goal Force 物理的 world model，不用 Goal Force） | 直接力推母球 + caption 寫你的目標方向；另有 caption 對照 | 15 | main 1 支：pool7（自動）；caption 對照 0/3 |
 
 ★ = 你親自看過、判為成功。
 
@@ -771,6 +772,87 @@ pool6b 的最佳努力推法剛好就是替代目標的推法，所以沒有另�
 
 ---
 
+### 11 Goal Force 校正版 world model 規劃（12/04，影片 15 支）
+
+**問題**：回到原始計劃書。
+- 先用 world model 規劃、再用 Goal Force 生成，**規劃完全不用 Goal Force**。
+- 換 B 的箭頭（配對），規劃和影片會不會跟著變？
+- caption 到底有沒有用？
+
+**為什麼要新的 world model**：04–10 的模擬器模擬真實撞球，但影片模型不照真實物理演（不碰邊、第二段碰撞傳不出去、方向常照 caption）。所以這次的 world model 學的是「Goal Force 的物理」。
+
+**流程**
+```
+現有 53 支直接力影片（05、07、09、10）→ 追蹤三顆球（wm/track_videos.py）
+  → 量出 Goal Force 的規則（wm/analyze.py）
+  → GF-WM（wm/gfwm.py）：輸入「推的方向 + caption 寫的方向」，Monte Carlo 預測成功機率
+  → 用 GF-WM 替 8 個場景挑推法（plan.py）：你原本的箭頭（main）＋只換 B 的箭頭（pair）
+  → 推法寫成直接力、caption 寫你的目標方向 → Goal Force
+另外：caption 對照（caption_ablation/）
+```
+
+**量到的 Goal Force 規則**（53 支直接力影片）
+
+| 規則 | 量到的 | 真實物理 |
+|---|---|---|
+| 母球照推的方向走 | 誤差中位數 3° | 一樣 |
+| 吸附：照幾何會錯過 A 時，母球還是轉彎去撞 A | 10 支裡 5 支 | 不會 |
+| A 拿到的速度 / 母球碰前速度 | 中位數 0.43，和切球角無關 | 正面約 0.97 |
+| A 的方向跟著 caption 的方向詞 | 45° 內 74%（物理方向只有 53%） | — |
+| B 的方向跟著 caption | 45° 內 68% | — |
+
+**GF-WM 怎麼算**（`wm/gfwm.py`）：每個動作（推的方向、caption 寫的 A、B 方向、打法）取樣 300–2000 次。
+- 母球方向加雜訊；
+- 照幾何判斷撞不撞得到 A，撞不到時有 0.5 的機率吸附過去；
+- A 的方向 74% 照 caption、其他照物理；
+- 再判斷 A（接力）或母球（開侖）能不能碰到 B，B 的方向 68% 照 caption。
+- 輸出 p_seq（順序對）和 p_full（順序對且 A、B 方向都在 45° 內）。
+- 在那 53 支舊影片上，預測成敗的 AUC 0.70（07 的模擬器 0.59）。但這是用同一批影片量參數、又拿來評的數字。
+
+**影片模型實際收到的**
+- **main**：直接力推母球，角度 = GF-WM 挑的方向（每 1° 搜一次，p_full 最大），力道沿用 07（大多 400）。caption 用 `caption_from_sim` 的模板，但**方向詞寫你的目標方向**（05–10 寫的是模擬器算出來的），打法照你的設計（pool1–4 開侖、pool5–8 接力）。
+- **pair**：A 的箭頭不變；B 換成和原本至少差 90°、GF-WM 預測最做得到的方向詞。caption 跟著換 B 的方向；推法由 GF-WM 重新挑。
+- **caption 對照**：10 的 3 支成功影片（S10、S11、S12）的推法、力道、seed 都不變，caption 換成「…hits the {A} ball, and then the {B} ball is hit.」（不寫方向）。
+- 全部 seed 0，存第 20 步預覽。
+
+**跑了哪些**
+- caption 對照：pool2 46°、pool7 131°、pool8 15°。
+- main：8 個場景都跑（你要求每個場景都要做）。
+- pair：pool7、pool5、pool4、pool2（GF-WM 預測比較有機會的 4 個；22:00 要還電腦，只排得下 4 支）。
+
+**結果**（自動判斷＋我看影格，你都還沒看過）
+
+caption 對照：**3/3 → 0/3**。母球三支都碰到 A，但 B 一次都沒被撞到。pool8 的 A 照推的方向走、離 B 越來越遠。
+
+main：**1/8**（pool7）。
+
+| 場景 | 推 | GF-WM 預測順序對 | 影片 |
+|---|---|---|---|
+| pool7 | 138° | 0.38 | **成功**：母球碰 A 後轉去撞 B（caption 寫接力，影片演成開侖） |
+| pool5 | 101° | 0.57 | 失敗：B 有動但不是被撞的 |
+| pool4 | 26° | 0.49 | 失敗：B 沒動，藍球中途消失 |
+| pool2 | 47° | 0.32 | 失敗：B 沒被撞到 |
+| pool6b | 132° | 0.31 | 失敗：母球中途消失 |
+| pool8 | 317° | 0.23 | 失敗：紅球被撞後消失 |
+| pool1 | 219° | 0.01 | 失敗：B 沒動 |
+| pool3 | 73° | 0.00 | 失敗：母球沒碰到 A |
+
+pair：PAIR_RESULT
+
+**結論**
+- **caption 寫方向是「B 會被撞」的必要條件**（在直接力推母球的設定下）。這是目前最乾淨的一個對照結果。
+- **GF-WM 對新的推法預測不準**：main 預期約 2.3 支順序對、實際 1 支，預測最高的 pool5、pool4 都失敗，只有「pool1、pool3 做不到」說對了。
+- main 比 10（5/16）差，也沒有新的場景成功。main 同時換了推法和 caption 的寫法，還不知道是哪一個造成的。
+
+**限制**
+- 每個條件只有 1 個 seed。
+- GF-WM 的規則是 53 支影片的中位數，沒有分場景；樣本小，吸附只有 10 支可以量。
+- main 沒有把「推法」和「caption 寫法」分開對照。
+
+**檔案**：`11_wm_plan/`：`wm/`（`track_videos.py`、`analyze.py`、`gfwm.py`、`validate.py`、`data/physics.json`、`results/`）、`plan.py`、`plans.md`、`plans.json`、`data/`、`caption_ablation/`、`run_wm.sh`、`queue.log`、`results/`（影格）、`README.md`；影片在 `outputs/main/`、`outputs/pair/`、`caption_ablation/outputs/`。
+
+---
+
 ## 二、caption 和角度的不一致（要在報告裡交代）
 
 1. **pool1 的 caption 和你的目標相反（07、10）。**
@@ -801,5 +883,6 @@ pool6b 的最佳努力推法剛好就是替代目標的推法，所以沒有另�
 | 12/03 | 07 補跑（B2v2 × 6、B2naive × 8） | 14 | 0 | 8 |
 | 12/03 | 10 學習式規劃器（CPU） | — | — | 3.6 萬個隨機場景 |
 | 12/04 | 10 學習式規劃器的影片 | 16 | 0 | 8 |
+| 12/04 | 11 GF-WM 規劃（caption 對照 3、main 8、pair 4） | 15 | 0 | 8 |
 
-到目前為止共 153 支影片，每支約 22 分鐘。
+到目前為止共 168 支影片，每支約 22 分鐘。
