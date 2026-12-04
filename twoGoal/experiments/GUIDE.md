@@ -540,7 +540,7 @@ B1v2 / B1delay 的 A 角度與力道：pool4 351.6° / 310.7（延後到第 16 �
 **你的評語（12/04 第三輪重看）**
 - 「`outputs/pool1/B2v2` 沒有成功」→ 改判失敗（驗證器原本判成功）。
 - 「`outputs/pool8/B2naive` 沒有成功」→ 改判失敗（第一輪原本算成功，S8 撤回）。
-- 「`outputs/pool7/B2v2`、`outputs/pool4` 的影片打不開」→ 這兩個資料夾裡第一批的影片是**捷徑（symlink）**，指向 `outputs/B2v2/`、`outputs/B1v2/`、`outputs/B1delay/` 的原始檔（伺服器上是好的，但有些檔案瀏覽器、同步工具不支援捷徑）。請直接開這三個原始資料夾，檔名裡有 pool4、pool7。補跑的影片（pool4、pool7 的 B2naive 和其他場景）是真的檔案，可以直接開。
+- 「`outputs/pool7/B2v2`、`outputs/pool4` 的影片打不開」→ 這兩個資料夾裡第一批的影片原本是**捷徑（symlink）**，指向 `outputs/B2v2/`、`outputs/B1v2/`、`outputs/B1delay/` 的原始檔。12/04 已經換成真的檔案（複製一份，逐位元組相同），現在可以直接開；原始資料夾也保留著。
 
 **檔案**：`07_plan_v2/`：`make_plan_v2_inputs.py`、`make_naive_inputs.py`、`plans.json`、`data/`、`outputs/`、`results/`、`README.md`。
 

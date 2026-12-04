@@ -68,6 +68,8 @@ for exp, cond, sc, seed, v in videos():
     eB = ad(r["dirB"], p["goal_B"]) if r["dirB"] is not None else None
     strict = lambda t: int(bool(r["A_hit_by_cue"] and r["B_moved"] and r["order_ok"] and eA is not None and eB is not None and eA <= t and eB <= t))
     u = USER.get(os.path.relpath(v, EXP)) or USER.get(rel)
+    if u is None and exp == "07":   # 07 第一批：pool4/、pool7/ 底下是從 outputs/<條件>/ 複製來的（12/04 把捷徑換成真的檔案）
+        u = USER.get(re.sub(r"outputs/pool\w+/", "outputs/", os.path.relpath(v, EXP)))
     rows.append(dict(exp=exp, cond=cond, scene=sc, seed=seed, seq_ok=int(r["seq_ok"]), A_contact=int(r["A_contact"]), B_hit=int(r["B_hit"]),
                      B_moved=int(r["B_moved"]), errA=None if eA is None else round(eA, 1), errB=None if eB is None else round(eB, 1),
                      dir45=strict(45), dir20=strict(20), user=u["user_verdict"] if u else "",

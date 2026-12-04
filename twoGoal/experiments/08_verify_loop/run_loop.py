@@ -31,7 +31,7 @@ def main():
         for r in csv.DictReader(open(HUMAN)):
             human[(r["tag"], r["scene"], int(r["seed"]))] = int(r["both_ok"])
     rows = []
-    # 2026-12-03 起 07 的影片放在 outputs/<場景>/<條件>/（pool4、pool7 是指向原檔的 symbolic link）
+    # 2026-12-03 起 07 的影片放在 outputs/<場景>/<條件>/（pool4、pool7 原本是指向原檔的 symbolic link，12/04 換成真的檔案複本）
     for tag, tl in [(t, f) for t in TAGS for f in sorted(glob.glob(os.path.join(V2, "outputs", "pool*", t, "timings.jsonl")))]:
         for line in open(tl):
             e = json.loads(line)

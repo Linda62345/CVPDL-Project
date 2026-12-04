@@ -44,7 +44,7 @@
 | 15 | 07 B2v2 pool1 | 「我剛剛去看 沒有成功」 | **失敗**（驗證器原本判成功） |
 
 - 「08 不怎麼成功」「10 看起來好像是目前最好的」記在 `../../GUIDE.md` 的 08、10 和 `../../SUCCESS_VIDEOS.md`。
-- `07_plan_v2/outputs/pool4/`、`pool7/` 第一批的影片是捷徑（symlink），請開 `07_plan_v2/outputs/B2v2/`、`B1v2/`、`B1delay/` 的原始檔。
+- `07_plan_v2/outputs/pool4/`、`pool7/` 第一批的影片原本是捷徑（symlink），12/04 已換成真的檔案。
 
 所有影片重新評分：`../results/rescore_all.md`（`rescore_all.py`）。「最終」欄位的規則是：你看過的用你的判斷，其他用自動判斷。
 
