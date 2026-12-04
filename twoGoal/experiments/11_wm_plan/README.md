@@ -68,7 +68,27 @@
 | main | 8 個場景，你原本的箭頭，GF-WM 的推法 + 寫你目標方向的 caption | 8 | `outputs/main/` |
 | pair | pool7、pool5、pool4、pool2，只換 B 的箭頭 | 4 | `outputs/pair/` |
 
-結果：跑完後補上。
+### 結果：caption 對照（17:20 跑完，自動判斷，待你確認）
+
+推法、力道、seed 都和 10 的原影片一樣，只差 caption。
+
+| 場景（推法） | 10 原影片（caption 寫方向） | 通用 caption | 和原影片的像素差 |
+|---|---|---|---|
+| pool2（46°） | 成功（S12）：A 19°，B 動 35 px | **B 沒動**：紅球被撞後往右滾走 | 2.3 |
+| pool7（131°） | 成功（S10）：A 162°，B 動 33 px | **B 沒動**：A 只動 38 px，母球在畫面裡消失 | 2.8 |
+| pool8（15°） | 成功（S11）：A 228°，B 動 199 px | **B 沒動**：A 照推的方向走（12°），之後紅球消失 | 10.0 |
+
+影格：`results/caption_ablation_strip.jpg`（每列一個場景，5 張等間隔的影格）。
+
+**結論**：3/3 → 0/3。母球三支都有碰到 A，但 caption 沒寫方向時，B 一次都沒被撞到。
+- 「B 會被撞」這件事幾乎全靠 caption，推法只負責讓母球碰到 A。
+- pool8 最明顯：原本 caption 寫「紅球往左下」，A 就往 228° 走，去撞 B；通用 caption 下 A 照推的方向（12°）走，離 B 越來越遠。
+- 這和 GF-WM 量到的規則一致（A、B 的方向跟著 caption），也說明 07、10 的成功不只是推法的功勞。
+- 前提：每個場景只有 1 個 seed。像素差 2.3–2.8 和換 seed 的差不多（3.8），所以影片整體很像，只是「第二顆球被撞」這段沒出現。
+
+### 結果：main、pair
+
+跑完後補上。
 
 ## 檔案
 - `wm/track_videos.py`、`wm/analyze.py`、`wm/gfwm.py`、`wm/validate.py`、`wm/results/`

@@ -3,7 +3,7 @@
   主要：seq_ok = 母球最先動、母球碰到 A、之後 B 被撞（被母球或 A 撞）、B 有動；不要求方向（verifier.py）。
   次要：方向也對（A、B 都在 45° / 20° 內）。
   真人：08_verify_loop/human/user_review.csv 有判斷的影片，另外列出使用者的判斷。
-範圍：01、02、03、05、07（含補跑）、09、10（已生成的）。06 是力道校準、08 的 preview_B2v2 和 07 逐像素相同，不重複算。
+範圍：01、02、03、05、07（含補跑）、09、10、11（已生成的；11 pair 的 B 方向對照換過的 B'）。06 是力道校準、08 的 preview_B2v2 和 07 逐像素相同，不重複算。
 注意：01、02 的 pool1 用舊設計（353.4°），方向指標用的是新目標，所以 01、02 pool1 的方向指標不準；seq_ok 不受影響。
 輸出：results/rescore_all.json、results/rescore_all.md
 用法：goal-force/venv/bin/python twoGoal/experiments/08_verify_loop/rescore_all.py
@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); EXP = os.path.dirname(HERE); 
 from verifier import judge  # noqa: E402
 SUMM = {s["name"]: s for s in json.load(open(os.path.join(EXP, "01_baseline", "scenes_summary.json")))}
 PLANS = {p["scene"]: p for p in json.load(open(os.path.join(EXP, "07_plan_v2", "plans.json")))}
+PAIR_B = {p["scene"]: p["pair"]["thB"] for p in json.load(open(os.path.join(EXP, "11_wm_plan", "plans.json")))}   # 11 配對：B 的目標換成 B'
 USER = {}
 for _r in csv.DictReader(open(os.path.join(HERE, "human", "user_review.csv"))):
     USER[_r["file"]] = _r
@@ -56,6 +57,15 @@ def videos():
         m = MAIN.search(v)
         if m:
             yield "10", "L", m.group(1), int(m.group(2)), v
+    for v in sorted(glob.glob(os.path.join(EXP, "11_wm_plan", "caption_ablation", "outputs", "*.mp4"))):
+        m = MAIN.search(v)
+        if m:
+            yield "11", "capgeneric", m.group(1), int(m.group(2)), v
+    for tag in ("main", "pair"):
+        for v in sorted(glob.glob(os.path.join(EXP, "11_wm_plan", "outputs", tag, "*.mp4"))):
+            m = MAIN.search(v)
+            if m:
+                yield "11", tag, m.group(1), int(m.group(2)), v
 
 
 rows = []
@@ -65,7 +75,8 @@ for exp, cond, sc, seed, v in videos():
     r = judge(v, s["C"], s["A"], s["B"], p["goal_A"], p["goal_B"], p["r_px"])
     rel = os.path.relpath(os.path.realpath(v), EXP)
     eA = ad(r["dirA"], p["goal_A"]) if r["dirA"] is not None else None
-    eB = ad(r["dirB"], p["goal_B"]) if r["dirB"] is not None else None
+    gB = PAIR_B[sc] if (exp, cond) == ("11", "pair") else p["goal_B"]
+    eB = ad(r["dirB"], gB) if r["dirB"] is not None else None
     strict = lambda t: int(bool(r["A_hit_by_cue"] and r["B_moved"] and r["order_ok"] and eA is not None and eB is not None and eA <= t and eB <= t))
     u = USER.get(os.path.relpath(v, EXP)) or USER.get(rel)
     if u is None and exp == "07":   # 07 第一批：pool4/、pool7/ 底下是從 outputs/<條件>/ 複製來的（12/04 把捷徑換成真的檔案）
