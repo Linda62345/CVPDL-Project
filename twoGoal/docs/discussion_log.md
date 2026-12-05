@@ -344,3 +344,14 @@
 - 配對的結論改成：換 B 的箭頭後順序保得住（2/4），但 B 的方向沒有跟著改（0/4）。
 - 更正：11 main 和 10 的 caption 在 6/8 個場景一字不差，main 比 10 差主要是推的角度（pool8 選了另一側），不是 caption 寫法。
 - 使用者要求：現在不要用 GPU。
+
+## 2026-12-06：第五輪人工確認（07）＋規劃器白話說明
+
+- 使用者：「`07_plan_v2/outputs/pool7/B2naive` 沒有成功」「`outputs/pool5` 沒有成功」「`outputs/pool8/B2naive` 沒有成功」，問為何 SUCCESS_VIDEOS、GUIDE 說有成功。
+  - 原因：統計表把「驗證器自動判成功、使用者沒看過」的影片也算成功，只用 ★ 區分。pool8 B2naive 早已改判（S8 撤回），pool7、pool5 的 B2naive 是驗證器判成功。
+  - 處理：`user_review.csv` 加 #18–20（B2naive pool7、B2naive pool5、B2v2 pool5 都是失敗），重跑 `rescore_all.py`。
+    - 07 B2naive 3/8 → 1/8（只剩 pool2★）。
+    - 驗證器和人工一致率 15/17 → 15/19，不一致的 4 支裡 3 支是驗證器多判成功，所以它偏樂觀。
+  - 文件改成「你確認 / 自動 / 你判失敗」分開列。結論改成：07 seed 0 時規劃 2/8 vs 直接瞄準 1/8，差距小，不能下結論。
+  - 待確認清單整理成 11 支（`08_verify_loop/human/README.md`）。progression 合輯已重剪，07 B2naive pool7 改成紅色失敗。
+- 使用者要求把 04、07、10 的規劃器「當成小白」寫清楚 → GUIDE 新增「零之二、規劃器白話說明」。

@@ -238,8 +238,8 @@
   "exp": "07",
   "cond": "B2naive",
   "seed": 0,
-  "success": 1,
-  "judged_by": "auto",
+  "success": 0,
+  "judged_by": "user",
   "file": "07_plan_v2/outputs/pool7/B2naive/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_134.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },
  {

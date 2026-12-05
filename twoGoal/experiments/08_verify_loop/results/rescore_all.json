@@ -1542,8 +1542,8 @@
   "errB": 39.9,
   "dir45": 1,
   "dir20": 0,
-  "user": "",
-  "final": 1,
+  "user": "fail",
+  "final": 0,
   "file": "07_plan_v2/outputs/pool5/B2naive/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_101.2__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },
  {
@@ -1559,7 +1559,7 @@
   "errB": 26.0,
   "dir45": 0,
   "dir20": 0,
-  "user": "",
+  "user": "fail",
   "final": 0,
   "file": "07_plan_v2/outputs/pool5/B2v2/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_163.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },
@@ -1712,8 +1712,8 @@
   "errB": 20.5,
   "dir45": 0,
   "dir20": 0,
-  "user": "",
-  "final": 1,
+  "user": "fail",
+  "final": 0,
   "file": "07_plan_v2/outputs/pool7/B2naive/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_134.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },
  {
