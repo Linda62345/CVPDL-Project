@@ -1,7 +1,8 @@
 """
 把「成功的影片」和同一個場景之前失敗的嘗試剪成一支影片，看每個場景怎麼從失敗變成成功。
 - 場景：使用者確認過有成功的 pool8、pool7、pool4、pool2（SUCCESS_VIDEOS.md）。
-- 每個場景依實驗順序（01 → 02 → 03 → 05 → 07 → 09 → 10）放影片，放到「最後一支成功」為止。
+- 每個場景依實驗順序（01 → 02 → 03 → 05 → 07 → 09 → 10 → 11）放影片，放到「最後一支成功」為止。
+- 12/05 更新：加入 11（caption 對照、GF-WM main、配對）和第四輪的使用者判斷（S14、S15）。
 - 同一個條件有多個 seed 時：整組都失敗只放 seed 0（標註其他 seed 也失敗）；有成功就全部放。
 - 成功 / 失敗：使用者看過的用使用者的判斷，其他用驗證器的順序成功（08_verify_loop/results/rescore_all.json）。
 - 每段上方有標籤（英文，因為專案裡沒有中文字型）：場景、實驗、條件、給模型的力、結果。
@@ -17,21 +18,23 @@ rows = json.load(open(os.path.join(EXP, "08_verify_loop", "results", "rescore_al
 W, H, BAR, FPS = 832, 480, 78, 15
 F_BIG, F_MID, F_SMALL = (ImageFont.load_default(size=s) for s in (30, 20, 17))
 EXP_NAME = {"01": "Exp 01 baseline (one goal dot)", "02": "Exp 02 two goal dots", "03": "Exp 03 two goal dots + path caption",
-            "05": "Exp 05 plan -> video (v1)", "07": "Exp 07 planner v2", "09": "Exp 09 alternative goal", "10": "Exp 10 learned planner"}
+            "05": "Exp 05 plan -> video (v1)", "07": "Exp 07 planner v2", "09": "Exp 09 alternative goal", "10": "Exp 10 learned planner", "11": "Exp 11 GF world model planner"}
 COND = {"arrowA_goal": "goal dot on A, caption: directions", "arrowA_order": "goal dot on A, caption: order",
         "arrowB_goal": "goal dot on B, caption: directions", "arrowB_order": "goal dot on B, caption: order",
         "dual_goal": "goal dots on A and B, caption: directions", "dual_order": "goal dots on A and B, caption: order",
         "dualnew": "goal dots on A and B, caption: full path", "B1": "B1: goal dot on A (planned direction)",
         "B2": "B2: DIRECT push on cue ball (planned)", "B1v2": "B1v2: goal dot on A (planned)", "B1delay": "B1delay: goal dot on A, starts late",
         "B2v2": "B2v2: DIRECT push on cue ball (planned)", "B2naive": "B2naive: DIRECT push, aim at A's center",
-        "B2alt": "B2alt: DIRECT push for alternative goal", "B2orig": "B2orig: DIRECT push (best effort)", "L": "L: DIRECT push from learned planner"}
+        "B2alt": "B2alt: DIRECT push for alternative goal", "B2orig": "B2orig: DIRECT push (best effort)", "L": "L: DIRECT push from learned planner",
+        "capgeneric": "same push as Exp 10 success, caption WITHOUT directions", "main": "main: DIRECT push from GF world model, your arrows",
+        "pair": "PAIR: same as main but B arrow changed (only caption changes)"}
 SCENES = [("pool8", "C white -> A red -> B yellow (chain), goal: A 215 deg, B 215 deg"),
           ("pool7", "C white -> A yellow -> B red (chain), goal: A 160 deg, B 160 deg"),
           ("pool4", "C white -> A blue, then C -> B yellow (carom), goal: A 352 deg, B 82 deg"),
           ("pool2", "C white -> A red, then C -> B green (carom), goal: A 29 deg, B 119 deg")]
-ORDER = ["01", "02", "03", "05", "07", "09", "10"]
+ORDER = ["01", "02", "03", "05", "07", "09", "10", "11"]
 CORDER = ["arrowA_goal", "arrowA_order", "arrowB_goal", "arrowB_order", "dual_goal", "dual_order", "dualnew", "B1", "B2",
-          "B1v2", "B1delay", "B2v2", "B2naive", "B2alt", "B2orig", "L"]
+          "B1v2", "B1delay", "B2v2", "B2naive", "B2alt", "B2orig", "L", "capgeneric", "main", "pair"]
 
 
 def force_text(f):
