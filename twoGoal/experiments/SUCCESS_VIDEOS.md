@@ -16,10 +16,15 @@
 - 「驗證器」是 `08_verify_loop/verifier.py` 的判斷：順序成功（`seq_ok`），以及 A、B 方向和目標差幾度。
 
 **剪輯影片**：
-- 一個場景一支：`compilation/success_progression_<場景>.mp4`，有 pool8、pool7、pool4、pool2，每支 1.2–1.7 分鐘。
-- 全部接在一起：`compilation/success_progression.mp4`，約 5.5 分鐘。
-- 每個場景依實驗順序（01 → 10）放失敗和成功的嘗試，可以看到怎麼從失敗變成成功。
-- 由 `compilation/make_compilation.py` 產生（影片不進 git），片段清單在 `compilation/clips.json`。
+- **只有成功影片的合輯**（12/05）：`compilation/success_reel.mp4`，約 1.6 分鐘。
+  - S1–S15 共 14 支（不含撤回的 S8），照 S 編號排；每段上方標 S 編號、場景、實驗、給模型的力、方向誤差。
+  - 一個場景一支：`compilation/success_reel_<場景>.mp4`（pool8 5 支、pool7 4 支、pool2 4 支、pool4 1 支）。
+  - 由 `compilation/make_success_reel.py` 產生（只用 CPU），影片清單從這份文件的「檔案」欄讀，清單存在 `compilation/success_reel.json`。
+- **從失敗到成功的過程**（12/04，還沒有 S14、S15）：
+  - 一個場景一支：`compilation/success_progression_<場景>.mp4`，有 pool8、pool7、pool4、pool2，每支 1.2–1.7 分鐘。
+  - 全部接在一起：`compilation/success_progression.mp4`，約 5.5 分鐘。
+  - 每個場景依實驗順序（01 → 10）放失敗和成功的嘗試，可以看到怎麼從失敗變成成功。
+  - 由 `compilation/make_compilation.py` 產生（影片不進 git），片段清單在 `compilation/clips.json`。
 
 ## 你的評語（12/05 第四輪，實驗 11）
 
