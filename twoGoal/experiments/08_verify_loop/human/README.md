@@ -35,10 +35,11 @@
 - B 開始動之前，母球曾碰到 A（球心距離 < 2.6r；A 不一定要動）；
 - B 有動，而且 B 開始動時，母球或 A 在 B 旁邊（B 是被撞的）。
 
-在你看過、判過成敗的 19 支上，和你的判斷 15/19 一致。不一致的有 4 支，其中 3 支是驗證器多判成功：
-- 07 B2v2 pool1：紅球約第 56 幀輕碰到白球（白球只動 42 px），之後紅球消失，驗證器判成功，你判失敗。
-- 07 B2naive pool5、07 B2naive pool7（12/06 第五輪）：驗證器判成功，你判失敗。
-- 11 pair pool7（12/05 第四輪）：驗證器判 B 不是被撞的，你判成功。
+在你看過、判過成敗的 29 支上，和你的判斷 21/29 一致。不一致的 8 支裡 **7 支是驗證器多判成功**：
+- 07 B2v2 pool1：紅球約第 56 幀輕碰到白球（白球只動 42 px），之後紅球消失。
+- 07 B2naive pool5、B2naive pool7（第五輪）。
+- 02 dual_order pool5、07 B2v2 pool7 seed 0 和 1、09 B2alt pool5 seed 1（第六輪）。
+- 相反的 1 支：11 pair pool7（12/05 第四輪），驗證器判 B 不是被撞的，你判成功。
 
 ## 第三輪（12/04，你重看 07 的資料夾）
 | # | 影片 | 你說的 | 記錄 |
@@ -68,24 +69,23 @@
 
 所有影片重新評分：`../results/rescore_all.md`（`rescore_all.py`）。「最終」欄位的規則是：你看過的用你的判斷，其他用自動判斷。
 
-## 自動判成功、你還沒看過的影片（12/06 整理，11 支，請確認）
+## 第六輪（12/07，自動判成功的影片）
+| # | 影片 | 你說的 | 記錄 |
+|---|---|---|---|
+| 21 | 01 arrowA_order pool5（光點 31°） | 失敗 | 驗證器也判失敗。自動判成功的是 arrowB_order（28.3°），還沒看 |
+| 22 | 02 dual_order pool5 | 失敗 | 驗證器判成功 |
+| 23 | 09 B2alt pool5 s0（預覽） | 算有成功 | **S19** |
+| 24 | 09 B2alt pool5 s1 | 失敗 | 驗證器判成功 |
+| 25、26 | 09 B2orig pool5 s1、s2 | 成功（s2 有點糊） | **S17、S18** |
+| 27 | 05 B2 pool8 | 成功 | **S16** |
+| 28、29 | 07 B2v2 pool7 s0、s1 | 不算 | 驗證器判成功 |
+| 30 | 11 main pool7（預覽） | 算有 | **S20** |
 
-**注意**：驗證器偏樂觀。你看過的 19 支裡，它有 3 支判成功、你判失敗（07 B2v2 pool1、B2naive pool5、B2naive pool7）。所以這 11 支在你確認前，文件裡都標成「自動」，不算進確認過的成功。
+## 自動判成功、你還沒看過的影片（12/07，剩 2 支）
 
-縮圖：`strips/auto_new_1.jpg`～`auto_new_3.jpg`。路徑相對於 `twoGoal/experiments/`。
-
-| 影片 | 檔案 | 縮圖看起來 |
+| 影片 | 檔案（相對於 `twoGoal/experiments/`） | 縮圖看起來 |
 |---|---|---|
-| 01 arrowB_order pool5 s0 | `01_baseline/outputs/order/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.53_0.81__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_100.0__tgt_indirect_angle_28.3__seed_0.mp4` | 白往上經過棕旁邊，再到藍綠旁邊；棕幾乎沒動，不確定有沒有真的碰到 |
-| 02 dual_order pool5 s0 | `02_dual/outputs/order/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_100.0__tgt_indirect_angle_31.0__goal2_0.53_0.81_100.0_28.3__seed_0.mp4` | 同上 |
-| 05 B2 pool8 s0 | `05_plan_to_video/outputs/B2/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_278.6__prj_angle_16.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4` | 白撞紅，紅往左下撞黃（接力），很清楚 |
-| 07 B2v2 pool7 s0 | `07_plan_v2/outputs/pool7/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4` | 球很小、靠近上緣，縮圖看不清楚；和你確認過的 s2 同一個推法 |
-| 07 B2v2 pool7 s1 | `07_plan_v2/outputs/pool7/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4` | 球很小、靠近上緣，縮圖看不清楚；和你確認過的 s2 同一個推法 |
-| 09 B2alt pool5 s0 | `09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4` | 白撞棕，白再往右上撞藍綠（開侖），合理 |
-| 09 B2alt pool5 s1 | `09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4` | 白撞棕後往右，藍綠往上出框；不確定 |
-| 09 B2orig pool5 s1 | `09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4` | 白撞棕，棕往右撞藍綠（接力），合理 |
-| 09 B2orig pool5 s2 | `09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4` | 白撞棕，棕往右撞藍綠（接力），合理 |
-| 10 L pool7 s0 | `10_learned_planner/videos/outputs/pool7/L/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_128.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4` | 白撞黃，之後白球變成一顆橘球往左上滾到紅球旁邊（變色幻覺），和 S11 幾乎一樣 |
-| 11 main pool7 s0 | `11_wm_plan/outputs/main/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_138.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4` | 白撞黃（幾乎沒動）後轉去撞紅，紅往左；caption 寫接力，影片演開侖 |
+| 01 arrowB_order pool5 s0 | `01_baseline/outputs/order/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.53_0.81__…__tgt_indirect_angle_28.3__seed_0.mp4`（光點在 B，28.3°） | 白往上經過棕旁邊，再到藍綠旁邊；棕幾乎沒動 |
+| 10 L pool7 s0（128°） | `10_learned_planner/videos/outputs/pool7/L/…prj_angle_128.0…seed_0.mp4` | 和 S11（131°）幾乎一樣，白球變成橘球的幻覺 |
 
 實驗 10 的影片都在 `10_learned_planner/videos/outputs/<場景>/L/`（看 `…-with-prompt.mp4` 比較清楚）。

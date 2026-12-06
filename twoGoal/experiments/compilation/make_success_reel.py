@@ -1,5 +1,5 @@
 """
-成功影片合輯（2026-12-05）：只放使用者親自確認成功的影片（SUCCESS_VIDEOS.md 的 S1–S15，不含撤回的 S8）。
+成功影片合輯（2026-12-05）：只放使用者親自確認成功的影片（SUCCESS_VIDEOS.md 的 S1–S20，不含撤回的 S8）。
 - 順序照 S 編號（= 實驗的時間順序），方便和 SUCCESS_VIDEOS.md 對照。
 - 每段上方有標籤（英文，專案裡沒有中文字型）：S 編號、場景、實驗、給模型的力、caption 類型、方向誤差。
 - 用 -with-prompt 版本（前幾幀畫了力的箭頭：紅 = 直接力、綠 = A 的目標力、橘 = B 的目標力）。
@@ -31,9 +31,15 @@ INFO = {
     "S13": ("Exp 10 learned planner", "DIRECT push from learned planner", "A err 11, B err 12"),
     "S14": ("Exp 11 GF world model, PAIR", "B arrow changed to 45 deg; caption says B -> upper right", "B went ~108 deg (old goal), not 45"),
     "S15": ("Exp 11 GF world model, PAIR", "B arrow changed to 90 deg; caption says B -> top", "B went ~178 deg, not 90"),
+    "S16": ("Exp 05 plan -> video", "DIRECT push on cue ball (planned, same angle as S7)", "A err 13, B err 52"),
+    "S17": ("Exp 09 original goal", "DIRECT push, best-effort angle for your goal", "A err 1, B err 23"),
+    "S18": ("Exp 09 original goal", "DIRECT push, same input as S17 (seed 2, a bit blurry)", "A err 151, B err 18"),
+    "S19": ("Exp 09 alternative goal", "DIRECT push for the nearest feasible goal", "carom instead of chain"),
+    "S20": ("Exp 11 GF world model", "DIRECT push from GF-WM, caption = your directions", "A barely moved, B err 19"),
 }
 SCENE_DESC = {"pool8": "white -> red -> yellow (chain)", "pool7": "white -> yellow -> red (chain)",
-              "pool4": "white -> blue, white -> yellow (carom)", "pool2": "white -> red, white -> green (carom)"}
+              "pool4": "white -> blue, white -> yellow (carom)", "pool2": "white -> red, white -> green (carom)",
+              "pool5": "white -> brown -> teal (chain)"}
 
 
 def read_list():
@@ -86,8 +92,8 @@ def clip(it):
 
 
 items = read_list()
-assert len(items) == 14, [i["id"] for i in items]
-intro = card(["Dual-goal billiards: all confirmed successes (14 videos)",
+assert len(items) == 19, [i["id"] for i in items]
+intro = card(["Dual-goal billiards: all confirmed successes (19 videos)",
               "Success = cue hits A first, then B is hit (directions not required)",
               "Every clip here was checked by eye and judged a success",
               "Arrows in the first frames: red = direct push on cue ball, green/orange = goal dots on A / B",

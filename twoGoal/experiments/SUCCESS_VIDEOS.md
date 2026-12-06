@@ -1,10 +1,11 @@
 # 成功影片紀錄（2026-12-04，使用者親自看過、判為成功）
 
 **成功的定義**（使用者訂的）：順序對（母球先碰 A，之後 B 被撞）、兩顆球都有撞到、看起來合理。**不要求方向。**
-共 **14 支**成功，另外有 1 支「差一點」。
+共 **19 支**成功（5 個場景），另外有 1 支「差一點」。
 - S1–S10 是第一輪看的（12/04 凌晨）。
 - S11–S13 是實驗 10 跑完後第二輪看的（12/04 早上）。
 - S14、S15 是實驗 11 的配對影片，第四輪看的（12/05）。
+- S16–S20 是第六輪看的（12/07）：原本驗證器自動判成功、你還沒看過的影片。
 - **S8 已撤回**：第三輪（12/04）你重看 `07_plan_v2/outputs/pool8/B2naive`，判為沒有成功。編號不重排，避免和之前的對話對不上。
 
 原始清單和驗證器的對照在 `08_verify_loop/human/`（`user_review.csv`、README、縮圖 `strips/`）。
@@ -16,15 +17,30 @@
 - 「驗證器」是 `08_verify_loop/verifier.py` 的判斷：順序成功（`seq_ok`），以及 A、B 方向和目標差幾度。
 
 **剪輯影片**：
-- **只有成功影片的合輯**（12/05）：`compilation/success_reel.mp4`，約 1.6 分鐘。
-  - S1–S15 共 14 支（不含撤回的 S8），照 S 編號排；每段上方標 S 編號、場景、實驗、給模型的力、方向誤差。
-  - 一個場景一支：`compilation/success_reel_<場景>.mp4`（pool8 5 支、pool7 4 支、pool2 4 支、pool4 1 支）。
+- **只有成功影片的合輯**（12/07 更新）：`compilation/success_reel.mp4`，約 2.2 分鐘。
+  - S1–S20 共 19 支（不含撤回的 S8），照 S 編號排；每段上方標 S 編號、場景、實驗、給模型的力、方向誤差。
+  - 一個場景一支：`compilation/success_reel_<場景>.mp4`（pool8 6 支、pool7 5 支、pool2 4 支、pool5 3 支、pool4 1 支）。
   - 由 `compilation/make_success_reel.py` 產生（只用 CPU），影片清單從這份文件的「檔案」欄讀，清單存在 `compilation/success_reel.json`。
-- **從失敗到成功的過程**（12/05 更新，含 10、11 和 S14、S15）：
-  - 一個場景一支：`compilation/success_progression_<場景>.mp4`，有 pool8（1.2 分鐘）、pool7（2.0 分鐘）、pool4（1.2 分鐘）、pool2（1.6 分鐘）。
-  - 全部接在一起：`compilation/success_progression.mp4`，約 6.1 分鐘。
+- **從失敗到成功的過程**（12/07 更新，加了 pool5 和第六輪的判斷）：
+  - 一個場景一支：`compilation/success_progression_<場景>.mp4`，有 pool8（1.2 分鐘）、pool7（2.0）、pool4（1.2）、pool2（1.6）、pool5（1.7）。
+  - 全部接在一起：`compilation/success_progression.mp4`，約 7.8 分鐘。
   - 每個場景依實驗順序（01 → 11）放失敗和成功的嘗試，可以看到怎麼從失敗變成成功。
   - 由 `compilation/make_compilation.py` 產生（影片不進 git），片段清單在 `compilation/clips.json`。
+
+## 你的評語（12/07 第六輪，自動判成功的影片）
+
+| 你說的 | 對應的影片 | 記錄 |
+|---|---|---|
+| 成功 | 05 B2 pool8（推 16°）→ **S16** | 驗證器也判成功 |
+| 成功；s2「雖然有點糊掉」 | 09 B2orig pool5 seed 1、2（推 110°）→ **S17、S18** | 預覽和最後影片都看了；驗證器也判成功 |
+| 算有成功 | 09 B2alt pool5 seed 0（推 96°，第 20 步預覽）→ **S19** | 驗證器也判成功 |
+| 算有 | 11 main pool7（推 138°，第 20 步預覽）→ **S20** | 驗證器也判成功 |
+| 失敗 | 02 dual_order pool5、09 B2alt pool5 seed 1 | 驗證器判成功 |
+| 不算 | 07 B2v2 pool7 seed 0、1 | 驗證器判成功；07 B2v2 pool7 只剩 seed 2（S6） |
+| 失敗 | 01 pool5，推 31° 那支（= arrowA_order） | 驗證器也判失敗。自動判成功的是 **arrowB_order（光點 28.3°）**，那支還沒看 |
+
+- **pool5 第一次有確認過的成功**（S17–S19，都來自 09），成功場景從 4 個變成 5 個。
+- 驗證器在你看過的 29 支裡 21 支一致；不一致的 8 支裡有 7 支是它多判成功。
 
 ## 你的評語（12/05 第四輪，實驗 11）
 
@@ -46,7 +62,9 @@
 
 另外，`07_plan_v2/outputs/pool4/`、`pool7/` 底下第一批的影片（B2v2、B1v2、B1delay）原本是**捷徑（symlink）**，所以你打不開。12/04 已經換成真的檔案（從 `07_plan_v2/outputs/B2v2/`、`B1v2/`、`B1delay/` 複製，逐位元組相同），現在可以直接開。
 
-## 我從這 14 支看到的（想法）
+## 我從這些成功影片看到的（想法）
+
+第 1–9 點寫於 S1–S15 時；12/07 加入 S16–S20 後，數字已更新，結論不變。
 
 **1. 推的角度差幾度，影片幾乎不變。S11–S13 其實是 07 影片的「重播」。**
 
@@ -69,30 +87,32 @@
 - 想要不一樣的結果，要換 seed、換 caption，或換一個差很多（幾十度）的推法；微調角度沒有用。
 
 **2. 能穩定控制的只有「誰先被撞」，不是路線和方向。**
-- 直接力推母球讓「母球先碰 A」變得可靠：14 支裡 10 支是直接力。
+- 直接力推母球讓「母球先碰 A」變得可靠：19 支裡 15 支是直接力。
 - 模型常常不照我們給的路線演：
   - S7、S12 規劃要碰 2 次邊，模型跳過碰邊，直接撞 A；
   - S2 的 caption 寫接力，影片演開侖；
   - 差一點的 pool1，物理上紅球該往左下，影片卻照 caption 往右。
-- 方向也對（A、B 都在 45° 內）的只有 6/14 支。
+- 方向也對（A、B 都在 45° 內）的只有 7/19 支。
 
 **3. 成功集中在少數幾個「好演」的場景。**
-- pool8（5 支）和 pool7（4 支）的 A、B 目標方向一樣，等於「一直線推過去」。
+- pool8（6 支）和 pool7（5 支）的 A、B 目標方向一樣，等於「一直線推過去」。
 - 需要轉角度的開侖：
   - pool2 的 4 支（S9、S10、S13、S14）都是瞄準紅球附近（42–47°），其實是同一種打法；
   - pool4 只有 S5（seed 2）。
-- pool3、pool6b、pool5、pool1 在你看過的影片裡一支都沒有。
-  - pool5：07 的兩支你 12/06 看過，都沒有成功。剩下 01、02、09 的幾支是自動判成功、你還沒看，在 `08_verify_loop/human/README.md` 的待確認表。
+- pool5（3 支，S17–S19）也是接力，但只有 09 成功：B2orig 推 110°（07 第一批的最佳努力推法）兩個 seed 都成功；B2alt 推 96°（替代目標）seed 0 成功。01、02、07 的 pool5 你看過都失敗。
+- pool3、pool6b、pool1 在你看過的影片裡一支都沒有。
 
 **4. 10 是目前最好的一組（你的看法），但它的成功大多是 07 的重播。**
-- 用你的判斷（沒看過的用驗證器）：
+- 你確認過的成功（12/07 更新）：
 
-| 條件 | 成功支數 | 成功場景 | 你親自確認的 |
+| 條件 | 你確認成功 | 成功場景 | 自動判成功、你還沒看 |
 |---|---|---|---|
-| 07 規劃 v2（B2v2） | 4/12 | pool7、pool8（2 個） | 2 支 |
-| 07 直接瞄準（B2naive） | 1/8 | pool2（1 個） | 1 支 |
-| 10 學習式 | 5/16 | pool2、pool7、pool8（3 個） | 4 支 |
-| 11 GF-WM（main + pair） | 3/12 | pool2、pool7（2 個） | 2 支（S14、S15） |
+| 05 規劃（B1 + B2） | 3/16 | pool7、pool8（2 個） | — |
+| 07 規劃 v2（B2v2） | 2/12 | pool7、pool8（2 個） | — |
+| 07 直接瞄準（B2naive） | 1/8 | pool2（1 個） | — |
+| 09 替代目標 | 3/9 | pool5（1 個） | — |
+| 10 學習式 | 4/16 | pool2、pool7、pool8（3 個） | pool7 128° |
+| 11 GF-WM（main + pair） | 3/12 | pool2、pool7（2 個） | — |
 
 - 10 的確是成功最多、而且你確認最多的一組。
 - 但第 1 點的像素比較顯示：10 的 pool2 ≈ 07 直接瞄準的 S9、10 的 pool8 ≈ 07 規劃的 S7、10 的 pool7 ≈ 07 規劃 pool7 seed 0。10 等於把 07 兩個條件裡成功的角度湊在一起，**還沒有讓 07 做不到的場景成功**。
@@ -135,7 +155,7 @@
 ### 對期末報告的建議
 - **主結果**：
   - 用直接力推母球，影片模型可以演出「母球 → A → B」兩段碰撞；
-  - 但只在部分場景成功（14 支、4 個場景），而且大多是 A、B 同方向的接力；
+  - 但只在部分場景成功（19 支、5 個場景），而且大多是 A、B 同方向的接力；
   - 拿掉直接力（只給目標力）時成功率低很多。
 - **失敗的原因**（每一點都有影片當例子）：
   - 第二段碰撞傳不出去（pool4、pool6b 的 B 不動）；
@@ -143,14 +163,14 @@
   - 方向不照指定（不到一半方向對）；
   - 幻覺（07 B2naive pool8、07 B2v2 pool1 的球消失；S11 的變色）。
 - **誠實的限制**：
-  - 07 的規劃器沒有贏過直接瞄準；10 學習式最好，但大多是 07 角度的重播；
+  - 07 的規劃和直接瞄準在 seed 0 打平（各 1/8）；10 學習式最好，但大多是 07 角度的重播；
   - 影片模型對推的角度不敏感，10° 以內的差別幾乎看不出來（第 1 點），所以「成功支數」裡有很多其實是同一支的重播，**用場景數比用支數誠實**；
   - 大多只有 1 個 seed；
   - 方向的達成率低。
 - **還可以補的實驗**（都很小）：
   1. ~~caption 對照~~：12/04 晚上已做（實驗 11，第 6 點），caption 不寫方向時 0/3；
   2. 差一點的場景多跑 seed：pool1 L1、pool4 B2v2，各 2–3 個 seed；
-  3. 剩下自動判成功、你還沒看的影片（見 `08_verify_loop/human/README.md`）。10 pool7 128° 和 S11 幾乎一樣（像素差 1.6），應該也算。11 main pool7（GF-WM 規劃，推 138°）也自動判成功，見 `11_wm_plan/README.md`。
+  3. 剩下 2 支自動判成功、你還沒看的影片：01 arrowB_order pool5（光點 28.3°）、10 pool7 128°（和 S11 幾乎一樣）。見 `08_verify_loop/human/README.md`。
 
 ## 總表
 
@@ -171,13 +191,18 @@
 | S13 | 10 學習式規劃器 L1 | pool2 | 0 | 直接力（學習式規劃器的推法） | 推 44° / 400 | 沿用 07 B2v2 | 11.1° | 12° |
 | S14 | 11 GF-WM 配對（B 換成往右上） | pool2 | 0 | 直接力（GF-WM 的推法） | 推 47° / 400 | 寫目標方向（B 換成 45°） | 11.3° | 62°（對新目標；對原目標 11°） |
 | S15 | 11 GF-WM 配對（B 換成往上） | pool7 | 0 | 直接力（GF-WM 的推法） | 推 138° / 391.4 | 寫目標方向（B 換成 90°） | 95° | 88°（對新目標） |
+| S16 | 05 B2 | pool8 | 0 | 直接力（05 規劃的推法） | 推 16° / 278.6 | 模擬結果 | 12.7° | 52° |
+| S17 | 09 B2orig | pool5 | 1 | 直接力（07 第一批的最佳努力推法） | 推 110° / 400 | 模擬結果 | 1.4° | 22.7° |
+| S18 | 09 B2orig | pool5 | 2 | 直接力（同 S17） | 推 110° / 400 | 模擬結果 | 151°（A 方向反了） | 18.1° |
+| S19 | 09 B2alt | pool5 | 0 | 直接力（替代目標的推法） | 推 96° / 400 | 替代目標的模擬結果 | 117°（對你的原目標） | 39°（對你的原目標） |
+| S20 | 11 GF-WM main | pool7 | 0 | 直接力（GF-WM 的推法） | 推 138° / 391.4 | 寫目標方向 | 172° | 18.9° |
 | 差一點 | 10 學習式規劃器 L1 | pool1 | 0 | 直接力（學習式規劃器的推法） | 推 220° / 400 | 沿用 07 B2v2 | — | B 沒被撞 |
 
 統計：
-- 14 支成功裡（不含撤回的 S8），**直接力 10 支、目標力 4 支**。
-- 場景：pool8 5 支、pool7 4 支、pool2 4 支、pool4 1 支。
-- 方向也對（A、B 都在 45° 內）的有 6 支：S3、S4、S6、S9、S10、S13。
-- 依實驗：02 1 支、03 1 支、05 2 支、07 4 支、10 4 支、11 2 支。
+- 19 支成功裡（不含撤回的 S8），**直接力 15 支、目標力 4 支**。
+- 場景：pool8 6 支、pool7 5 支、pool2 4 支、pool5 3 支、pool4 1 支。
+- 方向也對（A、B 都在 45° 內）的有 7 支：S3、S4、S6、S9、S10、S13、S17。
+- 依實驗：02 1 支、03 1 支、05 3 支、07 4 支、09 3 支、10 4 支、11 3 支。
 
 ---
 
@@ -345,6 +370,43 @@
   - 打法照 caption 演了開侖，但 A、B 的方向都沒照 caption（caption 寫 A 往左、B 往上）。
 - 驗證器：順序 ✗（沒抓到 B 被撞），**你判成功**。A 誤差 95°；B 約 178°，和新目標（90°）差 88°。
 - 備註：和 S11 像素差 2.8、和 main 2.7，比 pool2 那組更不像重播。main（caption 寫接力）也演成開侖，兩支的 B 都往左。
+
+### S16　05 B2 pool8 seed 0
+- 檔案：`05_plan_to_video/outputs/B2/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_278.6__prj_angle_16.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`
+- 給模型的：直接力推白球，角度 16°，力道 278.6（05 用真實球桌物理規劃，規劃要碰邊）。
+- caption：*A cue stick strikes the white cue ball once. The cue ball hits the red ball first, and the red ball moves to the lower left and hits the yellow ball, which moves to the lower left. The camera is static.*
+- 畫面裡發生什麼：白撞紅，紅往左下撞黃（接力），很清楚。
+- 驗證器：順序成功 ✓；A 誤差 12.7°、B 誤差 52°。
+- 備註：推法（16°）、caption、seed 都和 S7（07 B2v2）相同，只差力道（278.6 vs 400）。兩支的像素差 1.62，和 S10/S13 這組重播差不多（同一算法 1.65），可以視為同一支影片。
+
+### S17　09 B2orig pool5 seed 1
+- 檔案：`09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4`
+- 給模型的：直接力推白球，角度 110°，力道 400。這是 07 第一批（不准碰邊）替你原本的目標找的最佳努力推法，09 拿來當對照。
+- caption：*A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and the brown ball moves to the upper right and hits the teal ball, which moves to the right. The camera is static.*
+- 畫面裡發生什麼：白撞棕，棕往右撞藍綠（接力）。S18 同樣的輸入換 seed 2，也成功。
+- 驗證器：兩支都順序成功 ✓。S17 A 1.4°、B 22.7°（方向也對）；S18 A 151°、B 18.1°，你說「有點糊掉」但算成功。
+- 備註：兩支像素差 4.6，換 seed 的差異比一般大。pool5 在 07 的兩個推法（163°、101°）都失敗，110° 卻兩個 seed 都成功。
+
+### S18　09 B2orig pool5 seed 2
+- 檔案：`09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4`
+- 和 S17 同一個輸入，只換 seed（說明見 S17）。你說「有點糊掉」但算成功。
+- 驗證器：順序成功 ✓；A 151°、B 18.1°。
+
+### S19　09 B2alt pool5 seed 0
+- 檔案：`09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`（你看的是第 20 步預覽）
+- 給模型的：直接力推白球，角度 96°，力道 400。目標先改成「做得到、離你原本最近」的一組（A 129.8°、B 68.4°，開侖），再規劃。
+- caption：*A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and the brown ball moves to the upper left. Then the cue ball glances off and hits the teal ball, which moves toward the top of the frame. The camera is static.*
+- 畫面裡發生什麼：白撞棕，白再往右上撞藍綠（開侖）。
+- 驗證器：順序成功 ✓；對你原本的目標，A 差 117°、B 差 39°（替代目標本來就和原目標不同）。
+- 備註：seed 1 你判失敗，所以這個推法是 1/2。
+
+### S20　11 GF-WM main pool7 seed 0
+- 檔案：`11_wm_plan/outputs/main/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_138.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`（你看的是第 20 步預覽）
+- 給模型的：直接力推白球，角度 138°（GF-WM 挑的），力道 391.4。
+- caption：*A cue stick strikes the white cue ball next to the player's hand once. The cue ball hits the yellow ball first, and the yellow ball moves to the left and hits the red ball, which moves to the left. The camera is static.*（和 10 一字不差）
+- 畫面裡發生什麼：白撞黃（黃幾乎沒動），白球轉去撞紅，紅往左。caption 寫接力，影片演開侖。
+- 驗證器：順序成功 ✓；A 172°（黃幾乎沒動，方向量不準）、B 18.9°。
+- 備註：和 S11（10，131°）像素差 2.1；和 S15（同推法，只換 B 的方向詞）2.7。
 
 ### 差一點　10 學習式規劃器 L1 pool1 seed 0
 - 檔案：`10_learned_planner/videos/outputs/pool1/L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`

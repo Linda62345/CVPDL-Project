@@ -357,3 +357,18 @@
 - 使用者要求把 04、07、10 的規劃器「當成小白」寫清楚 → GUIDE 新增「零之二、規劃器白話說明」。
 - 使用者要求在 GUIDE 寫清楚「每個實驗吃的 input、怎麼變成目標力或直接力」→ 新增 GUIDE 0.8：CSV 欄位、一列 → 光點影片的四步（附 pool7 B2v2 的數字）、merge_rows / delay_goal、01–11 每個條件的輸入表。
   - 讀推論程式時發現：驗證模式下一列同時填直接力和目標力，兩個通道都會畫。所以「還缺的實驗」第 1 項不一定要用 merge_rows，已更新。
+
+## 2026-12-07：第六輪人工確認＋簡報
+
+- 使用者看完 12 支自動判成功的影片：
+  - 成功的 5 支成為 S16–S20：05 B2 pool8、09 B2orig pool5 seed 1 和 2、09 B2alt pool5 seed 0、11 main pool7。
+  - 失敗：02 dual_order pool5、09 B2alt pool5 seed 1、07 B2v2 pool7 seed 0 和 1。
+  - 01 pool5 使用者看的是 arrowA_order（31°），判失敗；自動判成功的 arrowB_order（28.3°）還沒看。
+  - 確認成功 14 → **19 支**，場景 4 → **5 個**（pool5 第一次成功，只在 09）。
+  - 驗證器和人工 21/29 一致，不一致的 8 支裡 7 支是驗證器多判成功。
+  - 07 B2v2 變成 2/12。seed 0 時規劃 1/8、直接瞄準 1/8，打平。
+  - 剩 2 支自動判成功還沒看：01 arrowB_order pool5、10 L pool7 128°。
+- 合輯重剪：progression 加了 pool5（共約 7.8 分鐘），success reel 變成 19 支（約 2.2 分鐘）。
+- 期末簡報做在 claude.ai，是 Slides 類型的 artifact，以使用者的 Google Slides 初稿為基礎。
+  - 補了 merge_rows 的三幀圖、01–03 的失敗原因、05 → 07 的對照表。
+  - 名詞改成 forward model / planner / propose-then-verify。

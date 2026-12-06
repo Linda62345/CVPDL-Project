@@ -1,6 +1,6 @@
 """
 把「成功的影片」和同一個場景之前失敗的嘗試剪成一支影片，看每個場景怎麼從失敗變成成功。
-- 場景：使用者確認過有成功的 pool8、pool7、pool4、pool2（SUCCESS_VIDEOS.md）。
+- 場景：使用者確認過有成功的 pool8、pool7、pool4、pool2、pool5（SUCCESS_VIDEOS.md；pool5 是 12/07 加的）。
 - 每個場景依實驗順序（01 → 02 → 03 → 05 → 07 → 09 → 10 → 11）放影片，放到「最後一支成功」為止。
 - 12/05 更新：加入 11（caption 對照、GF-WM main、配對）和第四輪的使用者判斷（S14、S15）。
 - 同一個條件有多個 seed 時：整組都失敗只放 seed 0（標註其他 seed 也失敗）；有成功就全部放。
@@ -31,7 +31,8 @@ COND = {"arrowA_goal": "goal dot on A, caption: directions", "arrowA_order": "go
 SCENES = [("pool8", "C white -> A red -> B yellow (chain), goal: A 215 deg, B 215 deg"),
           ("pool7", "C white -> A yellow -> B red (chain), goal: A 160 deg, B 160 deg"),
           ("pool4", "C white -> A blue, then C -> B yellow (carom), goal: A 352 deg, B 82 deg"),
-          ("pool2", "C white -> A red, then C -> B green (carom), goal: A 29 deg, B 119 deg")]
+          ("pool2", "C white -> A red, then C -> B green (carom), goal: A 29 deg, B 119 deg"),
+          ("pool5", "C white -> A brown -> B teal (chain), goal: A 31 deg, B 28 deg")]
 ORDER = ["01", "02", "03", "05", "07", "09", "10", "11"]
 CORDER = ["arrowA_goal", "arrowA_order", "arrowB_goal", "arrowB_order", "dual_goal", "dual_order", "dualnew", "B1", "B2",
           "B1v2", "B1delay", "B2v2", "B2naive", "B2alt", "B2orig", "L", "capgeneric", "main", "pair"]
