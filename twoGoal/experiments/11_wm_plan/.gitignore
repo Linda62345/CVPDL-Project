@@ -1,5 +1,3 @@
-outputs/
-*/outputs/
 wm/data/tracks.npz
 logs/
 */logs/

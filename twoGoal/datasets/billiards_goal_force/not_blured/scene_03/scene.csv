@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+input.jpg,-1,-1,644,198,-1,11.0,350,644,198,-1,832,480,Several billiard balls rest on a pool table. The camera remains fixed.

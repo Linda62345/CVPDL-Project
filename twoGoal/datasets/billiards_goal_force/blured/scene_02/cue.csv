@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+input.jpg,-1,-1,230,192,-1,204.9,350,230,192,-1,832,480,A player strikes the cue ball with a pool cue. The cue ball rolls across the table. The camera remains fixed.
