@@ -1,0 +1,38 @@
+<section id="planner">
+<div class="head">
+<p class="eyebrow">規劃器</p>
+<h2>尋找能同時完成 two goals 的推法</h2>
+</div>
+<div class="flow">
+<div class="card in" style="--i:0">
+<h3>Input</h3>
+<ul class="pts">
+<li>球桌照片上白球、A、B 的位置</li>
+<li>兩支目標箭頭 θA、θB</li>
+</ul>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card hl in" style="--i:1; flex:1.6;">
+<h3>大量試打與模擬</h3>
+<ul class="pts">
+<li>720 個方向 × 20 種滾動距離 = 14,400 桿</li>
+<li>2D 物理模擬器算出每桿的碰撞</li>
+<li>合格：白球先撞 A、A 再撞 B；A、B 都在 15° 內；B 在 5.4 秒內被撞</li>
+<li>選「推歪 ±1° 也還合格」的一桿</li>
+</ul>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card in" style="--i:2">
+<h3>Goal Force</h3>
+<ul class="pts">
+<li>推法 → 直接力</li>
+<li>模擬結果 → caption</li>
+<li>加上原始照片，生成影片</li>
+</ul>
+</div>
+</div>
+<div class="card in" style="--i:3">
+<p style="color:#16211C;"><b>模擬器</b>：俯視的等重圓盤，每 2 ms 更新一次：移動、等減速摩擦、碰邊反彈、彈性碰撞。被撞的球沿兩球中心連線出發，所以推的方向差 1°，A 的方向可能差好幾度。</p>
+</div>
+<aside>（約 30 秒）規劃器的輸入是三顆球的位置和兩支箭頭。我們窮舉 720 個方向乘 20 種滾動距離，共一萬四千多桿，每一桿都用 2D 模擬器算出碰撞結果。合格的條件是順序對、兩顆球方向都在 15 度內、而且在影片結束前撞到。最後挑推歪正負 1 度也還合格的那一桿，因為影片模型不會精準照角度推。結果轉成直接力和 caption 交給 Goal Force。</aside>
+</section>

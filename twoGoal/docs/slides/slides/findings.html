@@ -1,0 +1,29 @@
+<section id="findings">
+<div class="head">
+<p class="eyebrow">發現</p>
+<h2>瓶頸不在規劃，在影片模型</h2>
+</div>
+<div class="cols3">
+<div class="card in" style="--i:0">
+<h3>不照物理演</h3>
+<p class="big bad">0 / 5</p>
+<p>要碰邊的規劃，影片一次都沒照演。推的角度差 10° 以內，影片幾乎一樣。</p>
+</div>
+<div class="card in" style="--i:1">
+<h3>caption 決定 B 會不會被撞</h3>
+<p class="big bad">3 → 0</p>
+<p>同樣的推法和 seed，caption 拿掉方向，原本成功的 3 支，B 一次都沒被撞到。</p>
+</div>
+<div class="card in" style="--i:2">
+<h3>B 的方向改不動</h3>
+<p class="big bad">0 / 4</p>
+<p>只換 B 的目標（配對實驗）：順序還能成功（2/4），但 B 不往新方向走。</p>
+</div>
+</div>
+<div class="cue in" style="--i:3">
+<x-icon name="Play"></x-icon>
+<p>播放影片 4：success_grid_pool7（15 秒）<span class="sub">　05 光點放在 A 失敗｜10 成功但白球變色｜11 同一推法、caption 拿掉方向就失敗｜11 配對成功但 B 方向沒變</span></p>
+</div>
+<aside>（約 30 秒，不含影片）三個發現。第一，影片模型不照物理演：要碰邊的規劃一次都沒照演，角度差 10 度以內的影片幾乎一模一樣，所以規劃器的精度用不上。第二，caption 才是 B 會不會被撞的關鍵：推法和 seed 完全不變，只把 caption 的方向拿掉，3 支成功變 0 支。第三，B 的方向控制不了：只換 B 的目標，順序還能成功，但 B 還是往原本的方向走。
+【播放 pool7 影片】重點：左上 05 規劃後把光點放在 A，母球從頭到尾沒動，是旁邊另一顆球自己跑走，失敗；右上 10 學出來的規劃器成功，不過白球撞黃球後變成一顆橘球去撞紅球，這是幻覺，但碰撞還在，我們算成功；左下 11 capgeneric 用跟 10 一樣的推法，只是 caption 不寫方向，紅球就沒被撞到；右下 11 pair 把 B 的目標改成往上，順序成功，但紅球還是往左走。</aside>
+</section>

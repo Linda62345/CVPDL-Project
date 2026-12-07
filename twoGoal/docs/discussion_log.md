@@ -372,3 +372,8 @@
 - 期末簡報做在 claude.ai，是 Slides 類型的 artifact，以使用者的 Google Slides 初稿為基礎。
   - 補了 merge_rows 的三幀圖、01–03 的失敗原因、05 → 07 的對照表。
   - 名詞改成 forward model / planner / propose-then-verify。
+
+### 12/07 簡報影片改成 2x2 短版
+- 使用者覺得 success_progression_pool*.mp4 太長（1.2–2 分鐘）。決定：每個場景只挑 4 個關鍵設定，2x2 同時播兩次，約 15 秒（`experiments/compilation/make_grid.py` → `success_grid_<場景>.mp4`）。不把全部設定塞進同一個畫面：一個場景 12–20 支，每格會太小。
+- 放進來的成功都是使用者確認過的；標籤只寫 SUCCESS / FAIL（使用者要求不標是否人工確認）。舊的長版影片保留。
+- pool7 的 4 格：05 B1 失敗（母球沒動）、10 幻覺、11 capgeneric、11 pair（先換 07 B2v2 seed 0，使用者覺得看起來有點成功，改用 05 B1）。

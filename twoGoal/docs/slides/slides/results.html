@@ -1,0 +1,36 @@
+<section id="results" style="gap:32px;">
+<div class="head">
+<p class="eyebrow">結果</p>
+<h2>8 個場景裡做到 5 個</h2>
+</div>
+<div class="cols2" style="grid-template-columns:1.7fr 1fr;">
+<table class="t in" style="--i:0; font-size:23px;">
+<tr><th style="width:30%">實驗</th><th>成功的場景（設定）</th></tr>
+<tr><td>01 一個光點</td><td>—</td></tr>
+<tr><td>02 兩個光點</td><td>pool8（order）</td></tr>
+<tr><td>03 兩個光點 + 路徑</td><td>pool8（dualnew）</td></tr>
+<tr><td>05 模擬器規劃</td><td>pool8（B1、B2）、pool7（B2）</td></tr>
+<tr><td>07 模擬器 v2</td><td>pool8（B2v2）、pool7（B2v2）、pool2（B2naive）、pool4（B1v2）</td></tr>
+<tr><td>09 替代目標</td><td>pool5（B2alt、B2orig）</td></tr>
+<tr><td>10 學出來的規劃器</td><td>pool2 ×2、pool7、pool8（L）</td></tr>
+<tr><td>11 GF world model</td><td>pool7（main、pair）、pool2（pair）</td></tr>
+</table>
+<div class="card in" style="--i:1">
+<h3>規劃讓更多場景成功</h3>
+<p>不規劃：只有 pool8（一直線）。</p>
+<p>有規劃：pool7、pool4、pool2、pool5 也成功，包括要轉角度的開侖。</p>
+<p class="small">pool5：原本的目標做不到，09 先把目標換成最近做得到的一組再規劃，才第一次成功。pool1、3、6b 沒有成功。</p>
+</div>
+</div>
+<div class="cue in" style="--i:2">
+<x-icon name="Play"></x-icon>
+<p>播放影片 2：success_grid_pool4（15 秒）<span class="sub">　三格失敗，只有右下 07 B1v2 seed 2 成功</span></p>
+</div>
+<div class="cue in" style="--i:3">
+<x-icon name="Play"></x-icon>
+<p>播放影片 3：success_grid_pool2（15 秒）<span class="sub">　02 不規劃失敗｜07 直接瞄準 A 成功｜10 學習式規劃器重現｜11 配對</span></p>
+</div>
+<aside>（約 30 秒，不含影片）全部 168 支裡，我們人工確認成功的有 19 支，8 個場景做到 5 個。不規劃只有 pool8 成功；加了規劃器之後，pool7、pool4、pool2、pool5 也成功了，其中 pool5 是先把目標換成做得到的最近一組再規劃（實驗 09）才成功的。
+【播放 pool4 影片】重點：pool4 在模擬器裡完全做得到、也不用碰邊，但影片大多失敗，第二段碰撞沒有發生。右下 07 B1v2 seed 2 是唯一成功：白球撞藍球後自己往上撞到黃球；它旁邊同一個輸入的 seed 0 就失敗。
+【播放 pool2 影片】重點：左上不規劃失敗；右上 07 模擬器說不碰邊做不到，可是直接瞄準 A 推反而成功了；左下 10 的學習式規劃器選了很接近的角度，又成功；右下 11 配對把 B 的目標改成右上，順序成功，但 B 還是往原本的方向走。</aside>
+</section>

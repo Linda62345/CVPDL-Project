@@ -1,0 +1,22 @@
+<section id="scenes" style="gap:32px;">
+<div class="head">
+<p class="eyebrow">結果</p>
+<h2>每個場景在哪些實驗成功</h2>
+</div>
+<table class="t in" style="--i:0; font-size:28px;">
+<tr><th style="width:12%">場景</th><th style="width:10%">打法</th><th style="width:34%">給模型目標力（光點）時成功</th><th>給模型直接力（推母球）時成功</th></tr>
+<tr><td>pool8</td><td>接力</td><td>02、03（A、B 各一個光點）、05（光點在 A）</td><td>05、07、10</td></tr>
+<tr><td>pool7</td><td>接力</td><td>—</td><td>05、07、10、11</td></tr>
+<tr><td>pool2</td><td>開侖</td><td>—</td><td>07、10、11</td></tr>
+<tr><td>pool5</td><td>接力</td><td>—</td><td>09</td></tr>
+<tr><td>pool4</td><td>開侖</td><td>07（光點在 A）</td><td>—</td></tr>
+<tr><td style="color:#7A877F;">pool1</td><td style="color:#7A877F;">開侖</td><td style="color:#7A877F;">—</td><td style="color:#7A877F;">沒有成功</td></tr>
+<tr><td style="color:#7A877F;">pool3</td><td style="color:#7A877F;">開侖</td><td style="color:#7A877F;">—</td><td style="color:#7A877F;">沒有成功</td></tr>
+<tr><td style="color:#7A877F;">pool6b</td><td style="color:#7A877F;">接力</td><td style="color:#7A877F;">—</td><td style="color:#7A877F;">沒有成功</td></tr>
+</table>
+<div class="card hl in" style="--i:1">
+<p style="color:#16211C;">我們給的都是<b>兩支目標箭頭</b>（A、B 要往哪走）。差別在轉給模型時：直接畫成<b>目標力</b>光點，或先規劃成一個推母球的<b>直接力</b>。共 19 支、5 個場景，其中 15 支是直接力。</p>
+</div>
+<p class="small in" style="--i:2">01 一個光點　02、03 兩個光點　05、07 模擬器規劃　09 替代目標　10 學出來的規劃器　11 GF world model</p>
+<aside>（約 25 秒）先預告結果。我們的輸入一直都是兩支目標箭頭，差別在轉給模型的方式：直接畫成目標力光點，或先規劃成一個推母球的直接力。8 個場景裡有 5 個成功過，共 19 支，其中 15 支是直接力。目標力只在 pool8 和 pool4 成功：pool8 是一直線的接力最簡單，連不規劃都成功；pool4 是光點放在 A 的一支。pool7、pool2、pool5 都要靠直接力；pool5 還要先把目標換成做得到的（09）。pool1、3、6b 到最後都沒有成功。</aside>
+</section>

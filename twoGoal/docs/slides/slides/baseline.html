@@ -1,0 +1,29 @@
+<section id="baseline">
+<div class="head">
+<p class="eyebrow">BASELINE · 實驗 01</p>
+<h2>只把一支箭頭畫成目標力</h2>
+</div>
+<div class="cols2">
+<div class="card in" style="--i:0">
+<h3>Prompt（兩種）</h3>
+<p><b>Goal</b>：寫方向。…the {A} ball moves {A 方向}, and the {B} ball moves {B 方向}.</p>
+<p class="small">可能比較簡單，因為直接指定方向</p>
+<p><b>Order</b>：The cue ball hits the {A} ball first, and then the {B} ball is hit.</p>
+<p class="small">可能比較難，因為不寫方向</p>
+</div>
+<div class="card in" style="--i:1">
+<h3>Direction</h3>
+<p>一個目標力光點，二選一：</p>
+<ul class="pts">
+<li>放在 A，往 θA</li>
+<li>放在 B，往 θB</li>
+</ul>
+<p>光點放在 B 時，<b>母球會走捷徑</b>：跳過 A，直接去撞 B（16 支裡 8 支）</p>
+</div>
+</div>
+<div class="stat in" style="--i:2">
+<div class="card"><p class="big bad">0 / 32</p><p>人工確認成功</p></div>
+<div class="card" style="flex:2;"><p>只給一支箭頭，模型只會完成那一個目標，另一顆球不會被照顧到。</p></div>
+</div>
+<aside>（約 25 秒）第一個 baseline 只給一支箭頭，畫成一個目標力光點，放在 A 或 B 上，搭配兩種 caption：一種直接寫方向，一種只寫順序。結果 32 支沒有一支成功。光點放在 B 的時候，母球常常直接跳過 A 去撞 B，等於走捷徑。</aside>
+</section>
