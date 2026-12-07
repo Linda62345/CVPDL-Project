@@ -1,37 +1,26 @@
-<section id="mlps" style="gap:26px;">
+<section id="mlps" style="gap:28px;">
 <div class="head">
 <p class="eyebrow">LEARNING-BASED · 實驗 10</p>
 <h2>兩個 MLP 的輸入和輸出</h2>
 </div>
-<p class="small in" style="--i:0">共同輸入：<b>場景特徵 18 維</b>，由 C、A、B 的 (x, y) 和球半徑算出（位置、兩兩之間的方向與距離）。兩個都是全連接網路：Linear → LayerNorm → SiLU 疊幾層。</p>
-<div class="cols2 in" style="--i:1">
-<div class="card">
-<h3>Forward model（模擬器的替身）</h3>
-<p><b>輸入</b>　場景 18 維 ＋ <b>一桿推法</b>（方向的 Fourier 特徵、log 滾動距離），共 123 維</p>
-<p><b>網路</b>　5 層 × 512</p>
-<p><b>輸出</b></p>
-<ul class="pts">
-<li>這桿合不合格（母球先撞 A、B 在影片內被撞）</li>
-<li>碰邊 0 / 1 / 2 次</li>
-<li>A、B 被撞後的方向（cos, sin）</li>
-</ul>
-<p class="small">場景 ＋ 一桿 → 會發生什麼</p>
+<div class="cols2 in" style="--i:0">
+<div class="card" style="gap:12px;">
+<h3>Forward model</h3>
+<p><b>輸入</b>　場景 ＋ 一桿推法（方向、距離）</p>
+<p><b>模型</b>　MLP，5 層 × 512</p>
+<p><b>輸出</b>　這桿合不合格、碰邊幾次、A 和 B 被撞後的方向</p>
+<p class="small">場景 ＋ 一桿 → 會發生什麼（模擬器的替身）</p>
 </div>
-<div class="card hl">
-<h3>Planner（反過來）</h3>
-<p><b>輸入</b>　場景 18 維 ＋ <b>兩個目標方向</b> θA、θB（cos, sin），共 22 維</p>
-<p><b>網路</b>　4 層 × 1024，接兩個輸出頭</p>
-<p><b>輸出</b></p>
-<ul class="pts">
-<li>3,600 桿（360 方向 × 10 距離）各自是好桿的機率</li>
-<li>這組目標做不做得到的機率</li>
-</ul>
+<div class="card hl" style="gap:12px;">
+<h3>Planner</h3>
+<p><b>輸入</b>　場景 ＋ 兩個目標方向 θA、θB</p>
+<p><b>模型</b>　MLP，4 層 × 1024，接兩個輸出頭</p>
+<p><b>輸出</b>　3,600 桿各自是好桿的機率；這組目標做不做得到</p>
 <p class="small">場景 ＋ 兩個目標 → 哪幾桿好</p>
 </div>
 </div>
-<div class="card in" style="--i:2">
-<p style="color:#16211C;"><b>訓練：</b>label 都是 2D 模擬器算出來的（3.5 萬個場景 × 3,600 桿）。Planner 的答案常常不只一桿，所以 loss = −log（落在「好推法集合」裡的機率總和），不用硬選一個。<br><b>使用：</b>Planner 提名前 20 桿 → 2D 模擬器檢查 → 合格的變成直接力 ＋ caption 交給 Goal Force。</p>
-</div>
+<p class="code in" style="--i:1">MLP = 全連接層：Linear → LayerNorm → SiLU，疊 4–5 層<br>場景 = C、A、B 的座標和球半徑算出的 18 維特徵（不是照片）<br>label 全部由 2D 模擬器產生：3.5 萬個場景 × 3,600 桿</p>
+<p class="small in" style="--i:2">實際使用：Planner 提名前 20 桿 → 2D 模擬器檢查 → 合格的變成直接力 ＋ caption 交給 Goal Force</p>
 <aside>（約 30 秒）這頁補充兩個 MLP。輸入都不是照片，而是三顆球的座標算出來的 18 維場景特徵。Forward model 輸入場景加一桿推法，預測這桿合不合格、會不會碰邊、A 和 B 被撞後往哪走，等於模擬器的替身。Planner 反過來，輸入場景加兩個目標方向，輸出 3,600 桿各自是好桿的機率，以及這組目標做不做得到。label 都是模擬器算的；因為同一組目標常常有好幾桿都可以，Planner 的 loss 是落在好推法集合裡的機率總和，不用硬選一個答案。實際生成影片時，是 Planner 提名 20 桿，再交給原本的模擬器檢查。
 （被問到的話）推法方向用相對於 C→A 的角度取 1 到 48 倍頻的 cos、sin，因為撞不撞得到 A 主要看這個角，差 1 度就可能不同。</aside>
 </section>
