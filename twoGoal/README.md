@@ -16,31 +16,7 @@
 - 各實驗的 prompt 和箭頭怎麼設計、差在哪裡：[`experiments/README_prompts.md`](experiments/README_prompts.md)
 - 影片、縮圖、預覽圖放在哪裡：[`experiments/README_videos.md`](experiments/README_videos.md)
 - 成功影片紀錄與分析：[`experiments/SUCCESS_VIDEOS.md`](experiments/SUCCESS_VIDEOS.md)；實驗說明：[`experiments/GUIDE.md`](experiments/GUIDE.md)
-
-## 資料夾
-
-```
-twoGoal/
-├── docs/            計劃書（proposal.md、research_plan_v3.md，舊版在 archive/）、討論紀錄、相關研究、figs/
-├── data/photos/     8 張原始撞球照片（不要修改）
-└── experiments/
-    ├── 01_baseline/           原版 Goal Force、單一箭頭（A 或 B）× 2 種 caption，32 支
-    ├── 02_dual/               兩個目標力放進同一支影片（--merge_rows，零樣本），18 支
-    ├── 03_dual_new_prompt/    同上，caption 寫出完整路徑，8 支
-    ├── 04_planner_sim/        2D 撞球 world model + 三種規劃器（只用 CPU）
-    └── 05_plan_to_video/      規劃結果 → Goal Force：B1（精確目標力）、B2（直接力），各 8 支
-```
-
-每個實驗資料夾的內容大致相同：
-
-| 檔案 / 資料夾 | 內容 |
-|---|---|
-| `make_*_inputs.py` | 產生 Goal Force 的輸入 CSV 和裁切後的圖片 → `data/`，預覽圖 → `previews/` |
-| `run_*.sh` | 在 GPU 上跑生成（nohup、可中斷續跑），影片 → `outputs/` |
-| `make_sheets*.py` | 每支影片做 3×3 縮圖 → `results/sheets/` |
-| `results/` | 評分表和結果說明 |
-
-實驗之間有相依關係：`01_baseline/make_inputs.py` 定義了所有場景（球的位置、裁切），後面的實驗都會 import 它。
+- 實驗之間的相依：`01_baseline/make_inputs.py` 定義了所有場景（球的位置、裁切），後面的實驗都會 import 它；實驗 17 用到哪些其他實驗的程式，見 [17 的 README 第 8.1 節](experiments/17_learned_alt_plan/README.md)
 
 ## 結果總表
 
