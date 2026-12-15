@@ -55,6 +55,15 @@ twoGoal/
 | 07 B2v2 | 規劃器 v2 + 直接力，pool4、pool7 × 3 seed | **3/6**（pool7 3/3，自動判斷） | 成敗由場景決定，不是 seed |
 | 07 B1v2、B1delay | 目標力（延後 / 不延後） | 0/12 | pool7 都是 A 自己動 |
 | 08 提早驗證 | 第 20 步的預覽 | 5/6 和最後影片一致 | 可省約 37% GPU 時間 |
+| 09_alt_goal | 做不到時改用離使用者箭頭最近、做得到的目標 + 直接力 | **3/9**（都是 pool5） | 規劃落在可行區邊緣時，結果會隨 seed 改變 |
+| 10_learned_planner | learned planner（兩個 MLP 學 07 的模擬器）+ 直接力 | **4/16**（pool2 × 2、pool7、pool8） | 角度和 07 成功的只差 1–2°，沒有帶來新打法；模擬裡的好推法不保證影片成功 |
+| 11_wm_plan | 用「學 Goal Force 行為的 world model」規劃，caption 寫使用者的目標方向 | **3/15**（pool2、pool7 × 2） | caption 不寫方向就 0/3：寫方向是 B 被撞到的必要條件；只換 B 的箭頭時，B 的方向不會跟著改（0/4） |
+| 12–14 | 閉環規劃（Goal Force 當 world model）、MYRIAD 規劃器、掃角度 | — | 中途停止或沒有產生影片，資料夾沒有進 repo；經過見 `docs/discussion_log.md` 12/08 |
+| 15_physics_gf_step30 | 物理先驗 + Bayesian optimization，邊跑邊學；直接力 / 目標力 / 兩者都給 | **6/72**（另 13 支自動成功還沒看） | 成功：pool3、pool7、pool8（直接力）；pool2、pool6b、pool8（目標力） |
+| 16_stagewise_gf | 參考 SPIRAL：分段生成（C 撞 A、A 撞 B），每段檢查、失敗重做 | 12 支，中途停止，未確認 | 使用者判「跑得更差」：用上一段的偏差去補償等於在追雜訊，碰撞切開後也不好接 |
+| **17_learned_alt_plan（最終）** | goal force 在 A + prompt 一起規劃，邊跑邊學 | **4/19**，加 1 支幾乎成功（pool1、pool2、pool8 × 2；pool4 幾乎） | **pool1 第一次成功**；automatic verifier 判成功的 5 支沒有誤判；pool7、pool6b 都是 A 提早動 |
+
+09 以後的成功數都是使用者看過影片確認的（定義：順序對，不要求方向）；詳見 [`docs/report.md`](docs/report.md)。
 
 ## 重現
 
