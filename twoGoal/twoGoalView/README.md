@@ -12,9 +12,9 @@
 | `runs/replay/` | 追蹤 → 3D 重播 → 輸出影片；**成果影片在 `glb_fixed/`（修正版）和 `glb_raw/`（忠實版）**，說明見該資料夾的 README |
 
 ## 來源：ViewForce（從哪裡 clone、用了哪些檔案）
-- **repo**：<https://github.com/XintiWu/ViewForce>（同學 XintiWu 的專案），clone 到 `twoGoalView/ViewForce/`：
+- **repo**：<https://github.com/XintiWu/ViewForce>（同學 XintiWu 的專案），clone 到 `twoGoal/twoGoalView/ViewForce/`：
   ```
-  git clone https://github.com/XintiWu/ViewForce.git twoGoalView/ViewForce
+  git clone https://github.com/XintiWu/ViewForce.git twoGoal/twoGoalView/ViewForce
   ```
   我們用的版本：`main` 在 `3e8cb33`（2026-12-11）；3D 模型取自 branch `review/orbit-dual-view-eight` 的 `241771f`（2026-12-07）。
 - **用到的檔案**（都在 branch `review/orbit-dual-view-eight` 的 `outputs/viewforce/orbit_dual_view_2026-12-07/` 底下）：
@@ -33,7 +33,7 @@
 - ViewForce：照上面 clone。
 - 3D 模型：從 branch 取出，放到 `runs/vf_scenes/`：
   ```
-  cd twoGoalView/ViewForce && git fetch origin review/orbit-dual-view-eight
+  cd twoGoal/twoGoalView/ViewForce && git fetch origin review/orbit-dual-view-eight
   for i in 1 2 3 4 5 6 7 8; do
     git show origin/review/orbit-dual-view-eight:outputs/viewforce/orbit_dual_view_2026-12-07/models/scene_0$i.glb > ../runs/vf_scenes/scene_0$i.glb
   done

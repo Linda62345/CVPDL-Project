@@ -30,7 +30,7 @@
 - 鏡頭從原照片相機的方向出發（同方位角、仰角，拉遠看整張桌子），整圈焦距固定。右下角小視窗是原 Goal Force 影片，和球路同步。
 
 ## 用 ViewForce 的 3D 模型輸出（2026-12-15，CPU）
-- `render_glb.py` → `glb/`：無頭 Chromium（Playwright，SwiftShader 軟體 WebGL，裝在 `twoGoalView/.venv`、`twoGoalView/.cache/ms-playwright`）跑 `viewer/`，逐幀截圖。畫面是 ViewForce 的 `scene_XX.glb`（木紋桌框、桌腳、球桿、背景牆、照片取樣材質）。
+- `render_glb.py` → `glb/`：無頭 Chromium（Playwright，SwiftShader 軟體 WebGL，裝在 `twoGoal/twoGoalView/.venv`、`twoGoal/twoGoalView/.cache/ms-playwright`）跑 `viewer/`，逐幀截圖。畫面是 ViewForce 的 `scene_XX.glb`（木紋桌框、桌腳、球桿、背景牆、照片取樣材質）。
 - 每支 5 種影片 × 3：`<id>_orbit_play.mp4`、`<id>_orbit_then_play.mp4`、`<id>_multiview.mp4`；相機、球路和 `orbit/`、`multiview/` 完全相同。
 - 執行前要在 `viewer/` 開 `python3 -m http.server 8876 --bind 127.0.0.1`；每張截圖約 0.4 秒，5 支共約 30 分鐘。
 - 已知：ViewForce 模型的桌子範圍和照片不完全一樣（例如 pool1 的 B 在模型裡幾乎貼桌框）；模型裡的球桿是靜止的。

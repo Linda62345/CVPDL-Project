@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJ = os.path.abspath(os.path.join(HERE, "../../.."))
+PROJ = os.path.abspath(os.path.join(HERE, "../../../.."))
 EXP = os.path.join(PROJ, "twoGoal/experiments")
 sys.path.insert(0, os.path.join(EXP, "08_verify_loop"))
 from verifier import track_multi  # noqa: E402

@@ -13,7 +13,7 @@ from PIL import Image, ImageOps
 from scipy.optimize import least_squares
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "../../.."))           # CVPDL-Project
+ROOT = os.path.abspath(os.path.join(HERE, "../../../.."))           # CVPDL-Project
 TG = os.path.join(ROOT, "twoGoal")
 # scene_07（pool1）的黃球（我們的 C）被 ViewForce 為了展示往桌內移了約 0.32 m → 反推相機時不用它
 WT = {}

@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJ = os.path.abspath(os.path.join(HERE, "../../.."))
+PROJ = os.path.abspath(os.path.join(HERE, "../../../.."))
 PW, PH = 832, 480                                  # 每格大小（= Goal Force 影片）
 LABEL = "CAB"
 LCOL = [(255, 255, 255), (80, 80, 255), (0, 220, 255)]     # BGR：C 白、A 紅、B 黃
@@ -64,7 +64,7 @@ def poly(img, cam, P, color):
 
 # ---------------- 顏色取樣 ----------------
 def photo_of(scene):
-    sys.path.insert(0, os.path.join(PROJ, "twoGoalView/runs/vf_scenes"))
+    sys.path.insert(0, os.path.join(PROJ, "twoGoal/twoGoalView/runs/vf_scenes"))
     from fit_camera import load_scenes, photo
     sc = [s for s in load_scenes() if s["name"] == scene][0]
     return photo(sc["photo"])

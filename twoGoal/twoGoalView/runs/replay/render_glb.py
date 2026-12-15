@@ -6,7 +6,7 @@
   <id>_orbit_then_play.mp4   先靜止繞一圈（12 秒），再從原照片方向放慢 2 倍播放
   <id>_multiview.mp4         2×2：原 Goal Force 影片 / 原照片相機（同裁切）/ 俯視 / 側面
 相機和 render_orbit.py、render_multiview.py 完全相同（同一套函式），只是改用他們的 3D 模型來畫。
-執行：twoGoalView/.venv/bin/python render_glb.py [id ...]（需先在 viewer/ 開 http.server 8876）
+執行：twoGoal/twoGoalView/.venv/bin/python render_glb.py [id ...]（需先在 viewer/ 開 http.server 8876）
 """
 import base64, json, os, sys
 import cv2
