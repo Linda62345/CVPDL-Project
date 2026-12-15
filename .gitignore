@@ -22,3 +22,14 @@ logs/
 nohup.out
 *nohup*.out
 .DS_Store
+
+# 影片不進 git（已追蹤的舊影片不受影響）
+dominoRepair/**/*.mp4
+
+# 開發過程的暫存檔：只收腳本、簡報原始檔、圖文報告，除錯用的截圖留在本機
+dominoRepair/scratch/**
+!dominoRepair/scratch/**/
+!dominoRepair/scratch/**/*.py
+!dominoRepair/scratch/deck/**
+!dominoRepair/scratch/report/**
+*.bak[0-9]

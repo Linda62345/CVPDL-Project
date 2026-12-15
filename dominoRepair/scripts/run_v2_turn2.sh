@@ -7,10 +7,10 @@ cd "$REPO"
 PY=goal-force/venv/bin/python; TOOLS=dominoRepair/tools
 OFF=dominoRepair/experiments/01_official_repair
 T2=dominoRepair/experiments/02_two_turn
-T1TR=$OFF/domino_push/orig_tracks.npz
+T1TR=${T1TR:-$OFF/domino_push/orig_tracks.npz}   # 第一回合的追蹤（換 seed 重生成時用那支的）
 T1FIX=$(realpath "$1")
 N=${2:-M3v2}   # 輸出名稱（例：M3v3 = 用 freeze 修復的第一回合）
-A_IDS="0 1 2 3 4 5 31 32 33"
+A_IDS=${A_IDS:-"0 1 2 3 4 5 31 32 33"}
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 echo "[v2] topic2 ${N} (Goal Force) $(date +%T)"
