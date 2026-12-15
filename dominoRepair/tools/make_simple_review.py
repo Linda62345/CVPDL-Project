@@ -21,6 +21,7 @@ GRAY, GREEN, RED, DARK = (90, 90, 90), (30, 130, 60), (170, 40, 40), (40, 40, 40
 E = os.path.join(TOPIC, "experiments")
 OFF = os.path.join(E, "01_official_repair")
 V2 = os.path.join(E, "05_fix_v2")
+RS = os.path.join(E, "06_resample")
 T2 = os.path.join(E, "02_two_turn")
 
 
@@ -55,20 +56,20 @@ def view(f, crop, size):
 def sheet(rows, ts, crop, size, out, title):
     W = size[0] * len(ts)
     parts = [bar(W, title, DARK, 60)]
-    for name, color, sub, path in rows:
-        v = read_video(path)[0]
-        parts += [bar(W, name, color, sub=sub), np.hstack([tag(view(v[t], crop, size), f"第 {t} 幀") for t in ts]),
+    for name, color, sub, path, *off in rows:
+        v, o = read_video(path)[0], (off[0] if off else 0)  # off：這支影片比原版多幾幀開頭（原版去掉了前 16 幀）
+        parts += [bar(W, name, color, sub=sub), np.hstack([tag(view(v[t + o], crop, size), f"第 {t + o} 幀") for t in ts]),
                   np.full((10, W, 3), 255, np.uint8)]
     cv2.imwrite(out, cv2.cvtColor(np.vstack(parts), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92])
 
 
 def video(rows, out, title, size, crop=None, fps=6):
-    vids = [read_video(p)[0] for *_, p in rows]
+    vids = [read_video(r[3])[0][(r[4] if len(r) > 4 else 0):] for r in rows]
     frames = []
     for t in range(min(len(v) for v in vids)):
         parts = [bar(size[0], title, DARK)]
-        for (name, color, sub, _), v in zip(rows, vids):
-            parts += [bar(size[0], name, color, sub=sub), tag(view(v[t], crop, size), f"第 {t} 幀")]
+        for (name, color, sub, *_), v in zip(rows, vids):
+            parts += [bar(size[0], name, color, sub=sub), tag(view(v[t], crop, size), f"時間 {t}")]
         frames.append(even(np.vstack(parts)))
     write_video(out, frames, fps, quality=8)
 
@@ -93,14 +94,21 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TOPIC, "review")
     os.makedirs(out, exist_ok=True)
     p = os.path.join
-    dp = [("① 原版（Goal Force，有問題）", GRAY, "後排末端長出大方塊", p(OFF, "domino_push", "orig.mp4")),
-          ("② 現在的修復：只擦掉方塊（v2 erase）", GREEN, "其他像素都不動", p(V2, "domino_push", "v2_erase.mp4")),
-          ("③ 上一版：搬鄰居倒下＋VACE", RED, "倒下時殘影、後排怪骨牌", p(V2, "domino_push", "v2_transplant_vace.mp4")),
-          ("④ 舊版 v1（失敗）", RED, "T 字形怪東西", p(OFF, "domino_push", "pose_hint.mp4"))]
-    sheet(dp, [30, 36, 44, 64], (240, 420, 580, 790), (420, 360), p(out, "簡單對照_子題1_單回合修復.jpg"),
-          "子題 1：單回合修復（放大彎道末端）")
-    video(dp[:3], p(out, "影片_子題1_最新修復_放大.mp4"), "子題1 放大彎道末端（慢速）", (480, 300), (230, 410, 600, 888), fps=5)
-    video(dp[:2], p(out, "影片_子題1_最新修復_全畫面.mp4"), "全畫面：上原版 下現在的修復", (832, 480), fps=8)
+    RG = os.path.join(E, "07_regen", "domino_push")
+    dp = [("① 原版（Goal Force，有問題）", GRAY, "彎道長出大方塊、連鎖停住", p(OFF, "domino_push", "orig.mp4")),
+          ("② 現在的修復 seed 0（局部重畫＋第二個目標力＋起點漸進放開＋抽掉停住的幀）", GREEN, "彎道是整齊的扇形；抽 6 幀", p(RG, "regenHe_seed0_retime.mp4")),
+          ("③ 現在的修復 seed 1（同一套做法）", GREEN, "後排整排倒到拱門；彎道末端較亂；抽 1 幀", p(RG, "regenHe_seed1_retime.mp4")),
+          ("④ 現在的修復 seed 2（同一套做法）", GREEN, "彎道往外倒成尖角；抽 7 幀", p(RG, "regenHe_seed2_retime.mp4")),
+          ("⑤ 之前：起點直接重畫、沒抽幀（regenH seed 2）", RED, "第 25 幀在倒的骨牌站回直立，停 8 幀", p(RG, "regenH_seed2.mp4")),
+          ("⑥ 更早：只重畫彎道（regenC seed 1）", RED, "沒有方塊，但連鎖卡在彎道", p(RG, "regenC_seed1.mp4"))]
+    sheet(dp, [24, 27, 30, 34, 38, 44, 50, 57], (190, 420, 240, 800), (330, 136), p(out, "簡單對照_子題1_單回合修復.jpg"),
+          "子題 1：單回合修復（放大骨牌區）")
+    video(dp[:4], p(out, "影片_子題1_最新修復_放大.mp4"), "子題1 放大骨牌區（慢速）：原版和 3 個 seed 的修復", (700, 287), (190, 420, 240, 800), fps=6)
+    video(dp[:2], p(out, "影片_子題1_最新修復_全畫面.mp4"), "全畫面：上原版 下現在的修復 seed 0", (832, 480), fps=8)
+    rs = [("① 原版（Goal Force seed 0，有問題）", GRAY, "鏈尾長出大方塊", p(OFF, "domino_push", "orig.mp4")),
+          ("② 對照做法：整支換 seed 重新生成（seed 3）", GREEN, "乾淨，但整支影片都不一樣了", p(RS, "seed3", "orig.mp4"), 16)]
+    sheet(rs, [20, 30, 40, 64], (220, 420, 380, 790), (480, 234), p(out, "簡單對照_子題1_換seed重生成.jpg"),
+          "子題 1 對照：偵測到壞掉就整支重新生成")
     bp = [("① 原版（Goal Force，本來就沒壞）", GRAY, None, p(OFF, "ball_push", "orig.mp4")),
           ("② 現在的修復（判斷沒有壞 → 完全不動）", GREEN, "和原版一模一樣", p(V2, "ball_push", "v2_transplant_vace.mp4")),
           ("③ 舊版 v1（誤判 5 張壞掉 → 修壞了）", RED, "延後倒、疊成紙片", p(OFF, "ball_push", "pose_hint.mp4"))]
