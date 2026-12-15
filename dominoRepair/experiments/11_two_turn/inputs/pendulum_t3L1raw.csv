@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+pendulum_t3L1raw.png,-1.0,-1.0,750,430,-1,180.0,350.0,750,430,-1,832,480,"The red block slides to the left across the table."

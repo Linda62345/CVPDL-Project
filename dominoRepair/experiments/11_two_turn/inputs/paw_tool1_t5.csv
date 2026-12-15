@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+paw_tool1_t5.png,-1.0,-1.0,252,245,-1,0,350.0,252,245,-1,832,480,"A dark chess piece is pushed and slides to the right across the chessboard."
