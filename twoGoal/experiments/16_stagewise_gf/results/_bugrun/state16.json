@@ -1,0 +1,177 @@
+{
+ "counter": 3,
+ "gate_all": false,
+ "scenes": {
+  "pool7": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 3,
+   "n_stage": {
+    "1": 3,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": [
+    {
+     "jid": "001_pool7_s1_a1",
+     "diag": "gen_fail",
+     "decision": "\u63db\u7a2e\u5b50"
+    },
+    {
+     "jid": "002_pool7_s1_a2",
+     "diag": "gen_fail",
+     "decision": "\u63db\u7a2e\u5b50"
+    }
+   ]
+  },
+  "pool4": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  },
+  "pool6b": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  },
+  "pool5": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  },
+  "pool8": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  },
+  "pool2": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  },
+  "pool1": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  },
+  "pool3": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  }
+ }
+}

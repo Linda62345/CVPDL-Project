@@ -1,0 +1,415 @@
+{
+ "pool7": {
+  "scene": "pool7",
+  "kind": "chain",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 159.5,
+  "goal_B": 159.5,
+  "cands": [
+   {
+    "thA": 159.2,
+    "thB": 159.5,
+    "errA": 0.3,
+    "errB": 0.0,
+    "push": 129.5,
+    "tA_frame": 10,
+    "cue_speed_px": 15.16
+   },
+   {
+    "thA": 152.8,
+    "thB": 175.4,
+    "errA": 6.7,
+    "errB": 15.9,
+    "push": 318.0,
+    "tA_frame": 61,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 167.5,
+    "thB": 138.3,
+    "errA": 8.0,
+    "errB": 21.2,
+    "push": 128.0,
+    "tA_frame": 7,
+    "cue_speed_px": 20.64
+   },
+   {
+    "thA": 146.5,
+    "thB": 195.2,
+    "errA": 13.0,
+    "errB": 35.7,
+    "push": 132.0,
+    "tA_frame": 6,
+    "cue_speed_px": 24.09
+   },
+   {
+    "thA": 174.1,
+    "thB": 113.2,
+    "errA": 14.6,
+    "errB": 46.3,
+    "push": 127.0,
+    "tA_frame": 23,
+    "cue_speed_px": 8.84
+   },
+   {
+    "thA": 139.6,
+    "thB": 214.4,
+    "errA": 19.9,
+    "errB": 54.9,
+    "push": 18.0,
+    "tA_frame": 49,
+    "cue_speed_px": 24.09
+   }
+  ]
+ },
+ "pool4": {
+  "scene": "pool4",
+  "kind": "carom",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 352.0,
+  "goal_B": 81.9,
+  "cands": [
+   {
+    "thA": 351.6,
+    "thB": 81.8,
+    "errA": 0.4,
+    "errB": 0.1,
+    "push": 27.0,
+    "tA_frame": 16,
+    "cue_speed_px": 19.11
+   },
+   {
+    "thA": 357.6,
+    "thB": 74.6,
+    "errA": 5.6,
+    "errB": 7.3,
+    "push": 26.0,
+    "tA_frame": 13,
+    "cue_speed_px": 22.3
+   },
+   {
+    "thA": 344.9,
+    "thB": 89.1,
+    "errA": 7.1,
+    "errB": 7.2,
+    "push": 28.0,
+    "tA_frame": 21,
+    "cue_speed_px": 15.16
+   },
+   {
+    "thA": 337.0,
+    "thB": 97.6,
+    "errA": 15.0,
+    "errB": 15.7,
+    "push": 29.0,
+    "tA_frame": 28,
+    "cue_speed_px": 13.0
+   },
+   {
+    "thA": 6.1,
+    "thB": 61.9,
+    "errA": 14.1,
+    "errB": 20.0,
+    "push": 24.5,
+    "tA_frame": 11,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 329.5,
+    "thB": 106.6,
+    "errA": 22.5,
+    "errB": 24.7,
+    "push": 64.0,
+    "tA_frame": 24,
+    "cue_speed_px": 26.02
+   }
+  ]
+ },
+ "pool6b": {
+  "scene": "pool6b",
+  "kind": "chain",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 177.5,
+  "goal_B": 177.4,
+  "cands": [
+   {
+    "thA": 178.2,
+    "thB": 173.5,
+    "errA": 0.7,
+    "errB": 3.9,
+    "push": 120.0,
+    "tA_frame": 14,
+    "cue_speed_px": 15.16
+   },
+   {
+    "thA": 171.7,
+    "thB": 201.2,
+    "errA": 5.8,
+    "errB": 23.8,
+    "push": 121.0,
+    "tA_frame": 9,
+    "cue_speed_px": 22.3
+   },
+   {
+    "thA": 185.5,
+    "thB": 138.7,
+    "errA": 8.0,
+    "errB": 38.7,
+    "push": 10.0,
+    "tA_frame": 58,
+    "cue_speed_px": 24.09
+   },
+   {
+    "thA": 165.6,
+    "thB": 238.7,
+    "errA": 11.9,
+    "errB": 61.3,
+    "push": 122.0,
+    "tA_frame": 13,
+    "cue_speed_px": 15.16
+   },
+   {
+    "thA": 191.6,
+    "thB": 115.6,
+    "errA": 14.1,
+    "errB": 61.8,
+    "push": 101.5,
+    "tA_frame": 27,
+    "cue_speed_px": 20.64
+   }
+  ]
+ },
+ "pool5": {
+  "scene": "pool5",
+  "kind": "carom",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 31.0,
+  "goal_B": 28.3,
+  "cands": [
+   {
+    "thA": 164.3,
+    "thB": 31.9,
+    "errA": 133.3,
+    "errB": 3.6,
+    "push": 14.5,
+    "tA_frame": 48,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 154.6,
+    "thB": 42.3,
+    "errA": 123.6,
+    "errB": 14.0,
+    "push": 93.0,
+    "tA_frame": 9,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 147.5,
+    "thB": 49.5,
+    "errA": 116.5,
+    "errB": 21.2,
+    "push": 17.0,
+    "tA_frame": 53,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 141.1,
+    "thB": 56.5,
+    "errA": 110.1,
+    "errB": 28.2,
+    "push": 13.5,
+    "tA_frame": 48,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 133.6,
+    "thB": 66.0,
+    "errA": 102.6,
+    "errB": 37.7,
+    "push": 95.5,
+    "tA_frame": 11,
+    "cue_speed_px": 22.3
+   },
+   {
+    "thA": 269.3,
+    "thB": 6.2,
+    "errA": 121.7,
+    "errB": 22.1,
+    "push": 269.5,
+    "tA_frame": 35,
+    "cue_speed_px": 26.02
+   }
+  ]
+ },
+ "pool8": {
+  "scene": "pool8",
+  "kind": "chain",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 215.3,
+  "goal_B": 215.3,
+  "cands": [
+   {
+    "thA": 215.9,
+    "thB": 213.9,
+    "errA": 0.6,
+    "errB": 1.4,
+    "push": 16.0,
+    "tA_frame": 24,
+    "cue_speed_px": 20.64
+   },
+   {
+    "thA": 222.8,
+    "thB": 189.7,
+    "errA": 7.5,
+    "errB": 25.6,
+    "push": 350.5,
+    "tA_frame": 26,
+    "cue_speed_px": 19.11
+   },
+   {
+    "thA": 230.3,
+    "thB": 156.4,
+    "errA": 15.0,
+    "errB": 58.9,
+    "push": 12.5,
+    "tA_frame": 20,
+    "cue_speed_px": 24.09
+   }
+  ]
+ },
+ "pool2": {
+  "scene": "pool2",
+  "kind": "carom",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 28.5,
+  "goal_B": 118.7,
+  "cands": [
+   {
+    "thA": 29.0,
+    "thB": 118.5,
+    "errA": 0.5,
+    "errB": 0.2,
+    "push": 44.5,
+    "tA_frame": 8,
+    "cue_speed_px": 22.3
+   },
+   {
+    "thA": 22.3,
+    "thB": 142.1,
+    "errA": 6.2,
+    "errB": 23.4,
+    "push": 46.0,
+    "tA_frame": 23,
+    "cue_speed_px": 10.31
+   },
+   {
+    "thA": 35.5,
+    "thB": 94.5,
+    "errA": 7.0,
+    "errB": 24.2,
+    "push": 43.0,
+    "tA_frame": 7,
+    "cue_speed_px": 24.09
+   },
+   {
+    "thA": 15.0,
+    "thB": 178.1,
+    "errA": 13.5,
+    "errB": 59.4,
+    "push": 47.5,
+    "tA_frame": 23,
+    "cue_speed_px": 10.31
+   },
+   {
+    "thA": 241.8,
+    "thB": 118.7,
+    "errA": 146.7,
+    "errB": 0.0,
+    "push": 73.0,
+    "tA_frame": 27,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 252.1,
+    "thB": 85.8,
+    "errA": 136.4,
+    "errB": 32.9,
+    "push": 73.5,
+    "tA_frame": 54,
+    "cue_speed_px": 17.69
+   }
+  ]
+ },
+ "pool1": {
+  "scene": "pool1",
+  "kind": "carom",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 221.0,
+  "goal_B": 348.3,
+  "cands": [
+   {
+    "thA": 258.7,
+    "thB": 332.4,
+    "errA": 37.7,
+    "errB": 15.9,
+    "push": 21.5,
+    "tA_frame": 59,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 250.5,
+    "thB": 52.9,
+    "errA": 29.5,
+    "errB": 64.6,
+    "push": 355.5,
+    "tA_frame": 52,
+    "cue_speed_px": 26.02
+   }
+  ]
+ },
+ "pool3": {
+  "scene": "pool3",
+  "kind": "bank",
+  "feasible_order": true,
+  "time_relaxed": false,
+  "goal_A": 24.0,
+  "goal_B": 216.5,
+  "cands": [
+   {
+    "thA": 33.4,
+    "thB": 214.2,
+    "errA": 9.4,
+    "errB": 2.3,
+    "push": 22.5,
+    "tA_frame": 8,
+    "cue_speed_px": 24.09
+   },
+   {
+    "thA": 356.1,
+    "thB": 166.5,
+    "errA": 27.9,
+    "errB": 50.0,
+    "push": 28.5,
+    "tA_frame": 8,
+    "cue_speed_px": 26.02
+   },
+   {
+    "thA": 180.7,
+    "thB": 257.7,
+    "errA": 156.7,
+    "errB": 41.2,
+    "push": 15.0,
+    "tA_frame": 14,
+    "cue_speed_px": 26.02
+   }
+  ]
+ }
+}

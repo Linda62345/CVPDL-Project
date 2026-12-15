@@ -1,0 +1,353 @@
+{
+ "counter": 13,
+ "gate_all": false,
+ "scenes": {
+  "pool7": {
+   "status": "failed",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 3,
+   "n_stage": {
+    "1": 3,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 10,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": [
+    {
+     "jid": "001_pool7_s1_a1",
+     "diag": "early_A",
+     "decision": "\u5ef6\u5f8c\u76ee\u6a19\u529b\u5230\u7b2c 10 \u5e40"
+    },
+    {
+     "jid": "002_pool7_s1_a2",
+     "diag": "early_A",
+     "decision": "\u63db\u7a2e\u5b50"
+    },
+    {
+     "jid": "003_pool7_s1_a3",
+     "diag": "early_A",
+     "decision": "\u63db\u7a2e\u5b50"
+    }
+   ],
+   "failed_at": 1
+  },
+  "pool4": {
+   "status": "failed",
+   "stage": 1,
+   "plan_i": 1,
+   "n_gen": 3,
+   "n_stage": {
+    "1": 3,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": [
+    {
+     "jid": "004_pool4_s1_a1",
+     "diag": "dir_miss",
+     "decision": "\u76ee\u6a19\u529b\u53cd\u5411\u88dc\u511f -32.2\u00b0"
+    },
+    {
+     "jid": "005_pool4_s1_a2",
+     "diag": "early_A",
+     "decision": "\u5ef6\u5f8c\u76ee\u6a19\u529b\u5230\u7b2c 16 \u5e40"
+    },
+    {
+     "jid": "006_pool4_s1_a3",
+     "diag": "dir_miss",
+     "decision": "\u91cd\u65b0\u898f\u5283\uff1a07 \u7684\u7b2c 2 \u500b\u5019\u9078\uff08\u03b8A' 357.6\uff09"
+    }
+   ],
+   "failed_at": 1
+  },
+  "pool6b": {
+   "status": "waiting_review",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 1,
+   "n_stage": {
+    "1": 1,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {
+    "s1": {
+     "video": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/outputs/pool6b/007_pool6b_s1_a1/step-3000_007_pool6b_s1_a1__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_178.2__seed_16007.mp4",
+     "jid": "007_pool6b_s1_a1",
+     "cut": 36,
+     "pos_cut": null,
+     "pred": null,
+     "speed": null,
+     "thA_meas": null,
+     "hitter_dir": null
+    }
+   },
+   "wait": {
+    "jid": "007_pool6b_s1_a1",
+    "complete": true,
+    "video": "16_stagewise_gf/outputs/pool6b/007_pool6b_s1_a1/step-3000_007_pool6b_s1_a1__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_178.2__seed_16007.mp4"
+   },
+   "history": [
+    {
+     "jid": "007_pool6b_s1_a1",
+     "diag": "complete_in_stage1",
+     "decision": "\u7b49\u4f7f\u7528\u8005\u78ba\u8a8d\u7b2c 1 \u6bb5"
+    }
+   ]
+  },
+  "pool5": {
+   "status": "done_auto",
+   "stage": 2,
+   "plan_i": 0,
+   "n_gen": 3,
+   "n_stage": {
+    "1": 2,
+    "2": 1,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {
+    "s1": {
+     "video": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/outputs/pool5/009_pool5_s1_a2/step-3000_009_pool5_s1_a2__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_322.0__seed_16009.mp4",
+     "jid": "009_pool5_s1_a2",
+     "cut": 60,
+     "pos_cut": [
+      [
+       390.0,
+       125.0
+      ],
+      [
+       281.0,
+       170.0
+      ],
+      [
+       439.0,
+       91.0
+      ]
+     ],
+     "pred": {
+      "thB": 18.911311973525827,
+      "dist": 22.394963085783722,
+      "perp_r": 1.45
+     },
+     "speed": 1.12,
+     "thA_meas": 204.17910714668918,
+     "hitter_dir": 65.55604521958347,
+     "frame": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/outputs/pool5/009_pool5_s1_a2/cut_60.png"
+    },
+    "s2": {
+     "video": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/outputs/pool5/010_pool5_s2_a1/step-3000_010_pool5_s2_a1__prj_coords_0.47_0.74__tgt_coords_0.53_0.81__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_18.9__seed_16010.mp4",
+     "jid": "010_pool5_s2_a1",
+     "cut": null,
+     "pos_cut": null,
+     "pred": null,
+     "speed": null,
+     "thA_meas": null,
+     "hitter_dir": null
+    }
+   },
+   "wait": null,
+   "history": [
+    {
+     "jid": "008_pool5_s1_a1",
+     "diag": "dir_miss",
+     "decision": "\u76ee\u6a19\u529b\u53cd\u5411\u88dc\u511f -157.7\u00b0"
+    },
+    {
+     "jid": "009_pool5_s1_a2",
+     "diag": "ok",
+     "decision": "\u901a\u904e \u2192 \u7b2c 2 \u6bb5"
+    },
+    {
+     "jid": "010_pool5_s2_a1",
+     "diag": "ok",
+     "decision": "\u5b8c\u6210\uff08\u7b49\u4f7f\u7528\u8005\u78ba\u8a8d\uff09"
+    }
+   ],
+   "final": {
+    "video": "16_stagewise_gf/outputs/pool5/final_pool5.mp4",
+    "stages": 2,
+    "seq_ok": true,
+    "verifier": {
+     "onset_C": 3,
+     "onset_A": 45,
+     "onset_B": 63,
+     "dirA": 207.0,
+     "dirB": 26.6,
+     "distA": 78.3,
+     "distB": 275.1,
+     "cue_first": true,
+     "A_hit_by_cue": true,
+     "A_dir_ok": false,
+     "B_moved": true,
+     "B_dir_ok": true,
+     "order_ok": true,
+     "both_ok": false,
+     "A_contact": true,
+     "A_contact_frame": 37,
+     "B_hit": true,
+     "seq_ok": true,
+     "score": 4.013
+    },
+    "n_gen": 3
+   }
+  },
+  "pool8": {
+   "status": "done_auto",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 1,
+   "n_stage": {
+    "1": 1,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {
+    "s1": {
+     "video": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/outputs/pool8/011_pool8_s1_a1/step-3000_011_pool8_s1_a1__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_215.9__seed_16011.mp4",
+     "jid": "011_pool8_s1_a1",
+     "cut": 44,
+     "pos_cut": null,
+     "pred": null,
+     "speed": null,
+     "thA_meas": null,
+     "hitter_dir": null
+    }
+   },
+   "wait": null,
+   "history": [
+    {
+     "jid": "011_pool8_s1_a1",
+     "diag": "complete_in_stage1",
+     "decision": "\u5b8c\u6210\uff08\u7b49\u4f7f\u7528\u8005\u78ba\u8a8d\uff09"
+    }
+   ],
+   "final": {
+    "video": "16_stagewise_gf/outputs/pool8/final_pool8.mp4",
+    "stages": 1,
+    "seq_ok": true,
+    "verifier": {
+     "onset_C": 14,
+     "onset_A": 27,
+     "onset_B": 51,
+     "dirA": 0.0,
+     "dirB": 188.9,
+     "distA": 10.0,
+     "distB": 245.1,
+     "cue_first": true,
+     "A_hit_by_cue": true,
+     "A_dir_ok": false,
+     "B_moved": true,
+     "B_dir_ok": true,
+     "order_ok": true,
+     "both_ok": false,
+     "A_contact": true,
+     "A_contact_frame": 29,
+     "B_hit": true,
+     "seq_ok": true,
+     "score": 4.049
+    },
+    "n_gen": 1
+   }
+  },
+  "pool2": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 2,
+   "n_stage": {
+    "1": 2,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": -35.8,
+    "rotated": true
+   },
+   "mem": {},
+   "wait": null,
+   "history": [
+    {
+     "jid": "012_pool2_s1_a1",
+     "diag": "dir_miss",
+     "decision": "\u76ee\u6a19\u529b\u53cd\u5411\u88dc\u511f -35.8\u00b0"
+    }
+   ]
+  },
+  "pool1": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  },
+  "pool3": {
+   "status": "running",
+   "stage": 1,
+   "plan_i": 0,
+   "n_gen": 0,
+   "n_stage": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "mods": {
+    "delay": 0,
+    "emph": null,
+    "rot": 0.0,
+    "rotated": false
+   },
+   "mem": {},
+   "wait": null,
+   "history": []
+  }
+ }
+}

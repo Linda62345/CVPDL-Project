@@ -1,0 +1,23 @@
+{
+ "onset_C": 0,
+ "onset_A": 10,
+ "onset_B": 52,
+ "dirA": 355.0,
+ "dirB": 228.5,
+ "distA": 197.3,
+ "distB": 41.3,
+ "cue_first": true,
+ "A_hit_by_cue": true,
+ "A_dir_ok": false,
+ "B_moved": true,
+ "B_dir_ok": true,
+ "order_ok": true,
+ "both_ok": false,
+ "A_contact": true,
+ "A_contact_frame": 12,
+ "B_hit": true,
+ "seq_ok": true,
+ "score": 4.151,
+ "stop": false,
+ "thr": 2.5
+}
