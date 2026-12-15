@@ -1,0 +1,20 @@
+{
+ "frames": 81,
+ "stalled": false,
+ "t_stall": 73,
+ "stall_point": [
+  691,
+  324
+ ],
+ "wave_speed": 1.01,
+ "object_height": 66.0,
+ "start": 61,
+ "goal2_xy": [
+  589,
+  278
+ ],
+ "goal2_angle": 171.6,
+ "goal2_start": 64,
+ "mask_fraction": 0.0122,
+ "unfallen_objects": 24.4
+}

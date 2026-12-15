@@ -1,0 +1,15 @@
+{
+ "video": "orig.mp4",
+ "nA": 8,
+ "nB": 25,
+ "extra_cream_px": -231,
+ "A_stay_fallen": 0.625,
+ "A_stood_up": 0,
+ "A_lost": 0,
+ "A_moved": 8,
+ "A_deform_rate": 0.14814814814814814,
+ "B_fell": 0.0,
+ "B_lost": 0,
+ "pips_turn2_start": 173,
+ "pips_turn2_end": 125
+}
