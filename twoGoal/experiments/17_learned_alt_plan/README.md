@@ -159,6 +159,18 @@ Goal Force 不會完全照給的方向走（見第 3 節），所以每個 θ �
   - 橘色箭頭 = 規劃的 B 方向。
 - 結果：`results/summary17.md`、`results/bo17_trials.jsonl`、`results/bo17_dirs.jsonl`。
 
+### 8.1 用到其他實驗的程式
+實驗 17 沒有重寫已經在前面實驗做好、驗證過的部分，直接 import，所以前後實驗的 tracking、caption、模擬器都是同一套，結果可以互相比較。要跑 17，下面這些資料夾都要在。
+
+| 來源 | 用到的東西 | 為什麼用 |
+|---|---|---|
+| `../10_learned_planner/` | `models.py`（`Policy`、`WorldModel`）、`gen_data.py`（2D billiards simulator）、`ckpt/policy.pt`、`ckpt/world.pt` | 2.1 節的兩個 network 就是實驗 10 訓練的；simulator 用來驗證 network 挑出的推法。`ckpt/` 不在 git 裡，要另外拿。 |
+| `../16_stagewise_gf/` | `seg.py`（場景座標、tracking、方向、提早動檢查）、`analyze.py`（`b_done`：B 有沒有被撞到） | 8 個場景的球位置和 automatic verifier 的判斷沿用 16，不另寫一份。 |
+| `../15_physics_gf_step30/` | `physics.py`（`caption_for`、`nearest_word`） | 4 節的 prompt 用 15 的 caption 寫法（方向轉成文字）。 |
+| `../08_verify_loop/` | `verifier.py`（`track_multi`、`onset`，由 `seg.py` 呼叫） | 三顆球的 tracking 和「什麼時候開始動」都是 08 的 verifier。 |
+| `../01_baseline/` | `make_inputs.py`（`draw_arrow`、`draw_dashed`） | 只有 `preview17.py` 畫預覽圖用。 |
+| `../../../setup/goal-force.patch` | `--job_queue`（工作檔裡設 `preview_steps=[30]`、`mode=check`）、`--delay_goal` | `gpu_server.sh` 讓模型只載入一次、從 `queue/` 依序拿工作，並在第 30 步存預覽給 `check17.py` 判斷要不要提早停。要先用 `setup/install.sh` 套 patch。 |
+
 ## 9. 使用者標記（`results/user_labels.json`）
 1 = 成功、0.5 = 幾乎成功、0 = 失敗。只用來評估，不給邊跑邊學用。
 
