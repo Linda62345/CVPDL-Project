@@ -1,10 +1,10 @@
 # twoGoal：雙目標力
 
-> **最終採用實驗 17**（[`experiments/17_learned_alt_plan/`](experiments/17_learned_alt_plan/README.md)）：goal force 加在 A 上，和 prompt 一起規劃，邊跑邊學。整體表現在所有實驗裡最好：
+> **最終採用實驗 17**（[`experiments/17_learned_alt_plan/`](experiments/17_learned_alt_plan/README.md)）：目標力在第一顆球上（A 球），和 prompt 一起規劃，邊跑邊學。整體表現在所有實驗裡最好：
 > - 使用者確認成功 4 / 19 支（21%），加上幾乎成功 1 支是 26%；成功分散在 pool1、pool2、pool8，pool4 幾乎成功，不只集中在最容易的場景。
 > - **pool1 第一次成功**：之前所有實驗都沒有確認成功過，規劃器原本還判斷它做不到。
 > - automatic verifier 判成功的 5 支，使用者看過全部是成功或幾乎成功，沒有誤判，所以可以放心用它邊跑邊學。
-> - 只用一支 goal force 箭頭（Goal Force 原本的使用方式），不需要改成推母球的 direct force。
+> - 只用一個目標力，加在第一顆球上（A 球），這是 Goal Force 原本的使用方式，不需要改成推母球的直接力。
 >
 > 各實驗的比較見 [`docs/report.md`](docs/report.md)。
 
@@ -37,7 +37,7 @@
 | 12–14 | 閉環規劃（Goal Force 當 world model）、MYRIAD 規劃器、掃角度 | — | 中途停止或沒有產生影片，資料夾沒有進 repo；經過見 `docs/discussion_log.md` 12/08 |
 | 15_physics_gf_step30 | 物理先驗 + Bayesian optimization，邊跑邊學；直接力 / 目標力 / 兩者都給 | **6/72**（另 13 支自動成功還沒看） | 成功：pool3、pool7、pool8（直接力）；pool2、pool6b、pool8（目標力） |
 | 16_stagewise_gf | 參考 SPIRAL：分段生成（C 撞 A、A 撞 B），每段檢查、失敗重做 | 12 支，中途停止，未確認 | 使用者判「跑得更差」：用上一段的偏差去補償等於在追雜訊，碰撞切開後也不好接 |
-| **17_learned_alt_plan（最終）** | goal force 在 A + prompt 一起規劃，邊跑邊學 | **4/19**，加 1 支幾乎成功（pool1、pool2、pool8 × 2；pool4 幾乎） | **pool1 第一次成功**；automatic verifier 判成功的 5 支沒有誤判；pool7、pool6b 都是 A 提早動 |
+| **17_learned_alt_plan（最終）** | 目標力在第一顆球上（A 球）+ prompt 一起規劃，邊跑邊學 | **4/19**，加 1 支幾乎成功（pool1、pool2、pool8 × 2；pool4 幾乎） | **pool1 第一次成功**；automatic verifier 判成功的 5 支沒有誤判；pool7、pool6b 都是 A 提早動 |
 
 09 以後的成功數都是使用者看過影片確認的（定義：順序對，不要求方向）；詳見 [`docs/report.md`](docs/report.md)。
 
