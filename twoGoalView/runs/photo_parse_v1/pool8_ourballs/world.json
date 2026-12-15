@@ -1,0 +1,241 @@
+{
+  "schema": "viewforce.photo_billiards.v1",
+  "status": "NEEDS_REVIEW",
+  "table": {
+    "representation": "parametric_photo",
+    "inner_extent_estimate_m": [
+      2.84,
+      1.42
+    ],
+    "texture": "felt_estimated.png",
+    "raw_photo_texture": "cloth.jpg",
+    "appearance_mode": "estimated_uniform_felt",
+    "appearance_provenance": "Robust visible cloth color with inferred uniform hidden surface; not original photographic texture",
+    "cloth_color_rgb": [
+      106,
+      146,
+      217
+    ],
+    "frame_color_rgb": [
+      64,
+      37,
+      23
+    ],
+    "plane_z_m": 0
+  },
+  "objects": [
+    {
+      "id": "ball_00",
+      "label": "\u7403 1",
+      "position_m": [
+        1.5028680562973022,
+        1.0814464092254639,
+        0.0305
+      ],
+      "radius_m": 0.0305,
+      "color_rgb": [
+        198,
+        176,
+        133
+      ],
+      "is_cue": true,
+      "observation": {
+        "center_px": [
+          348.43650287172943,
+          435.8647096362476
+        ],
+        "radius_px": 38.28972559029994,
+        "color_rgb": [
+          198,
+          176,
+          133
+        ],
+        "saturation": 71.0,
+        "origin": "manual_observation"
+      },
+      "feasibility_correction_m": 0.0
+    },
+    {
+      "id": "ball_01",
+      "label": "\u7403 2",
+      "position_m": [
+        2.2645068168640137,
+        0.8685746192932129,
+        0.0305
+      ],
+      "radius_m": 0.0305,
+      "color_rgb": [
+        126,
+        1,
+        19
+      ],
+      "is_cue": false,
+      "observation": {
+        "center_px": [
+          527.7600510529675,
+          544.3522654754307
+        ],
+        "radius_px": 38.28972559029994,
+        "color_rgb": [
+          126,
+          1,
+          19
+        ],
+        "saturation": 253.0,
+        "origin": "manual_observation"
+      },
+      "feasibility_correction_m": 0.0
+    },
+    {
+      "id": "ball_02",
+      "label": "\u7403 3",
+      "position_m": [
+        1.1442855596542358,
+        0.516152560710907,
+        0.0305
+      ],
+      "radius_m": 0.0305,
+      "color_rgb": [
+        183,
+        112,
+        1
+      ],
+      "is_cue": false,
+      "observation": {
+        "center_px": [
+          264.83726866624124,
+          730.6955966815572
+        ],
+        "radius_px": 38.28972559029994,
+        "color_rgb": [
+          183,
+          112,
+          1
+        ],
+        "saturation": 253.0,
+        "origin": "manual_observation"
+      },
+      "feasibility_correction_m": 0.0
+    }
+  ],
+  "cue_index": 0,
+  "source_image": "original.jpg",
+  "source_camera": {
+    "error": 6.692731828612137,
+    "rotated": false,
+    "focal_from_orthogonality": false,
+    "numerical_camera_fit": true,
+    "K": [
+      [
+        24029.615061418503,
+        0,
+        333.0
+      ],
+      [
+        0,
+        24029.615061418503,
+        500.0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "R": [
+      [
+        0.4506386670755741,
+        -0.0006821456430330993,
+        -0.8927061814581947
+      ],
+      [
+        -0.009456226215192395,
+        -0.9999472507885097,
+        -0.004009417198102721
+      ],
+      [
+        -0.8926563569045574,
+        0.010248430017472174,
+        -0.4506213467647312
+      ]
+    ],
+    "t": [
+      -0.6583971358724928,
+      0.9729821175150366,
+      47.53067252469722
+    ],
+    "eye": [
+      42.734456923842274,
+      0.4853668996851756,
+      20.834481563900134
+    ],
+    "quad": [
+      [
+        -0.0,
+        267.0063781738281
+      ],
+      [
+        664.0031127929688,
+        253.3327178955078
+      ],
+      [
+        665.0,
+        999.0
+      ],
+      [
+        -0.0,
+        999.0
+      ]
+    ]
+  },
+  "source_quad_px": [
+    [
+      -0.0,
+      267.0063781738281
+    ],
+    [
+      664.0031127929688,
+      253.3327178955078
+    ],
+    [
+      665.0,
+      999.0
+    ],
+    [
+      -0.0,
+      999.0
+    ]
+  ],
+  "image_size": [
+    666,
+    1000
+  ],
+  "automation": {
+    "manual_corners": false,
+    "per_image_ball_coordinates": true,
+    "learned_weights_used": false
+  },
+  "priors": {
+    "table_length_m": 2.84,
+    "table_width_m": 1.42,
+    "ball_radius_m": 0.0305,
+    "hidden_table_body": "Procedural geometry, not reconstructed"
+  },
+  "metrics": {
+    "detected_balls": 3,
+    "camera_corner_residual_px": 6.692731828612137,
+    "border_fraction": 0.020080321285140562,
+    "max_feasibility_correction_m": 0.0,
+    "build_time_s": 0.5761683790478855
+  },
+  "warnings": [
+    "Rectangular camera fit has substantial reprojection residual"
+  ],
+  "source_sha256": "2cfdba9a722b0b844991cdb662d8b9c78cd42395989ee5b06310781a0ec8783f",
+  "algorithm_sha256": "817b72a9184e3855446af5e825c1ab39b4aa00d02ad0b571ed204fee725e6fa8",
+  "limits": [
+    "Photo-driven parametric model, not a faithful full 3D reconstruction",
+    "Green/blue cloth and isolated balls only; cue sticks, people and pockets not simulated",
+    "Unseen faces, lighting and material parameters are priors; no measured physical parameters"
+  ]
+}

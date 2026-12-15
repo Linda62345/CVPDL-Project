@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>twoGoal × ViewForce 全視角重播</title>
+<style>
+body{margin:0;background:#171a20;color:#eef0f5;font:15px system-ui;display:grid;grid-template-rows:auto 1fr;height:100dvh}
+nav{display:flex;align-items:center;flex-wrap:wrap;padding:12px 16px;gap:12px;background:#242934}
+button,select{font:inherit;background:#343d4c;color:white;border:1px solid #546173;border-radius:6px;padding:5px 9px}
+main{min-height:0;position:relative}#gf{position:absolute;right:12px;bottom:12px;width:34%;max-width:520px;border:2px solid #546173;border-radius:6px;background:#000}canvas{display:block}output{margin-left:auto;color:#c3cbd8}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<nav>
+<label>場景 <select id="scene"></select></label>
+<button id="orbit">自動環繞</button>
+<button id="overview">重設視角</button>
+<button id="original">原照方位</button>
+<button id="motion">播放球路</button><span style="color:#c3cbd8">右下：原本的 Goal Force 影片（twoGoal 實驗 17）</span>
+<label><input type="checkbox" id="background" checked> 背景</label>
+<output id="status"></output>
+</nav>
+<main id="stage"><video id="gf" muted playsinline></video></main>
+<script type="module" src="./viewer.js"></script>
+</html>
