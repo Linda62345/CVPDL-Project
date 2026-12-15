@@ -1,0 +1,2 @@
+cd /home/yoyo/Desktop/Albert/cv_Final/CVPDL-Project/dominoRepair && bash scripts/run_goalforce.sh experiments/11_two_turn/gf_outputs '0' /home/yoyo/Desktop/Albert/cv_Final/CVPDL-Project/dominoRepair/experiments/11_two_turn/inputs/soccer_tool_t2F.csv >> experiments/11_two_turn/gf.log 2>&1
+cd /home/yoyo/Desktop/Albert/cv_Final/CVPDL-Project/dominoRepair && bash scripts/run_goalforce.sh experiments/11_two_turn/gf_outputs '0' /home/yoyo/Desktop/Albert/cv_Final/CVPDL-Project/dominoRepair/experiments/11_two_turn/inputs/soccer_tool_t2L1F.csv >> experiments/11_two_turn/gf.log 2>&1
