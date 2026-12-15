@@ -1,5 +1,13 @@
 # twoGoal：雙目標力
 
+> **最終採用實驗 17**（[`experiments/17_learned_alt_plan/`](experiments/17_learned_alt_plan/README.md)）：goal force 加在 A 上，和 prompt 一起規劃，邊跑邊學。整體表現在所有實驗裡最好：
+> - 使用者確認成功 4 / 19 支（21%），加上幾乎成功 1 支是 26%；成功分散在 pool1、pool2、pool8，pool4 幾乎成功，不只集中在最容易的場景。
+> - **pool1 第一次成功**：之前所有實驗都沒有確認成功過，規劃器原本還判斷它做不到。
+> - automatic verifier 判成功的 5 支，使用者看過全部是成功或幾乎成功，沒有誤判，所以可以放心用它邊跑邊學。
+> - 只用一支 goal force 箭頭（Goal Force 原本的使用方式），不需要改成推母球的 direct force。
+>
+> 各實驗的比較見 [`docs/report.md`](docs/report.md)。
+
 使用者在一張撞球照片上畫兩支箭頭，分別指定 A 球和 B 球要被推的方向；系統只能推白球一次。
 問題：Goal Force 一次只能處理一個目標。我們的做法是**先用 world model 模擬、共同規劃推法，再用 Goal Force 生成影片**。
 
