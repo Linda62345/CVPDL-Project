@@ -1,0 +1,5 @@
+{"kind": "goal", "scene": "pool4", "tid": "g1_pool4", "err": 47.0}
+{"kind": "goal", "scene": "pool1", "tid": "g1_pool1", "err": 15.0}
+{"kind": "goal", "scene": "pool4", "tid": "g2_pool4", "err": 30.7}
+{"kind": "goal", "scene": "pool8", "tid": "g2_pool8", "err": 17.3}
+{"kind": "goal", "scene": "pool2", "tid": "g2_pool2", "err": 20.3}
