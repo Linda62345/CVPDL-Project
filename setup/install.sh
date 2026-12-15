@@ -27,9 +27,19 @@ if [ ! -d venv ]; then
 fi
 venv/bin/python -c "import torch, diffsynth; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 
-# 3. 權重（約 130 GB，需要很久）
-#    Goal Force checkpoint → goal-force/checkpoints/
-venv/bin/python scripts/download_files/download_checkpoints.py
-#    Wan2.2-I2V-A14B 基礎模型 → goal-force/models/（第一次跑 demo 時自動下載）
-echo "最後一步請手動執行，會下載 Wan2.2 並產生測試影片："
-echo "  cd goal-force && VRAM_LIMIT_GB=16 venv/bin/python scripts/inference/inference-Wan2.2-I2V-A14B-base-model-demo.py"
+# 3. 權重（約 130 GB）
+#    同一台機器上已經有人下載過時，設 GF_WEIGHTS 用 symbolic link 共用，不要重複下載：
+#      GF_WEIGHTS=/service/flux/linda623458/gf_weights bash setup/install.sh
+#    GF_WEIGHTS 底下要有 models/Wan-AI/... 和 checkpoints/goal_force/step-3000.safetensors
+if [ -n "${GF_WEIGHTS:-}" ]; then
+  ln -sfn "$GF_WEIGHTS/models" models
+  mkdir -p checkpoints/goal_force
+  ln -sfn "$GF_WEIGHTS/checkpoints/goal_force/step-3000.safetensors" checkpoints/goal_force/step-3000.safetensors
+  ls -L models/Wan-AI checkpoints/goal_force/step-3000.safetensors >/dev/null && echo "weights linked from $GF_WEIGHTS"
+else
+  #  Goal Force checkpoint → goal-force/checkpoints/
+  venv/bin/python scripts/download_files/download_checkpoints.py
+  #  Wan2.2-I2V-A14B 基礎模型 → goal-force/models/（第一次跑 demo 時自動下載）
+  echo "最後一步請手動執行，會下載 Wan2.2 並產生測試影片："
+  echo "  cd goal-force && VRAM_LIMIT_GB=16 venv/bin/python scripts/inference/inference-Wan2.2-I2V-A14B-base-model-demo.py"
+fi

@@ -1,0 +1,30 @@
+<section id="problem">
+<div class="head">
+<p class="eyebrow">問題</p>
+<h2>給兩支箭頭，影片模型能一桿做到嗎？</h2>
+</div>
+<div class="cols2">
+<div class="card in" style="--i:0">
+<h3>任務</h3>
+<p>一張實拍撞球照片，三顆球：</p>
+<ul class="pts">
+<li><b>C</b> 母球：被球桿打的球</li>
+<li><b>A</b>：第一顆被撞，目標方向 θA</li>
+<li><b>B</b>：第二顆被撞，目標方向 θB</li>
+</ul>
+<p>8 張照片：pool1–4 開侖（C 撞 A 後偏出去撞 B），pool5–8 接力（A 再撞 B）</p>
+</div>
+<div class="card in" style="--i:1">
+<h3>難在哪</h3>
+<ul class="pts">
+<li>Goal Force 一次只吃<b>一個</b>力：推母球（直接力），或指定某顆球往哪走（目標力）</li>
+<li>它不會自己想「要怎麼推，A 和 B 才會都對」</li>
+<li>每支影片 22 分鐘（RTX 5090），沒辦法大量亂試</li>
+</ul>
+</div>
+</div>
+<div class="card hl in" style="--i:2">
+<p style="color:#16211C;"><b>成功的定義：</b>母球先碰 A，之後 B 被撞到，畫面合理。方向對不對是次要指標。</p>
+</div>
+<aside>（約 30 秒）任務：照片裡有母球 C、第一顆球 A、第二顆球 B，各給一支目標箭頭。困難在於 Goal Force 一次只能吃一個力，可以推母球，或指定某顆球往哪走，它不會自己推理兩顆球之間的關係。我們的成功定義是順序對、兩顆都撞到、看起來合理；方向是次要指標。總共跑了 168 支影片，成功數只算我們人工看過確認的。</aside>
+</section>

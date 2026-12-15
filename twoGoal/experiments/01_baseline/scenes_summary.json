@@ -1,0 +1,1186 @@
+[
+  {
+    "name": "pool1_arrowA_goal",
+    "scene": "pool1",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 353.4,
+    "text_ball": "B",
+    "text_angle": 353.4,
+    "text_word": "to the right",
+    "err": 0.2,
+    "cut": 69.2,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      103,
+      1477,
+      955
+    ],
+    "C": [
+      428,
+      157
+    ],
+    "A": [
+      292,
+      278
+    ],
+    "B": [
+      680,
+      323
+    ],
+    "caption": "A cue stick strikes the yellow ball once. As a result, the red ball moves to the right, and the white ball moves to the right. The camera is static.",
+    "plan_caption": "A cue stick strikes the yellow ball, which rolls across the table and hits the red ball. The red ball then rolls into the white ball, and the white ball moves to the right. The camera is static.",
+    "note": "母球改黃球（人和桿在黃球上）。11/29 使用者指出紅球應往右下（朝白球）＝接力。照片平面上看似做不到，但用桌面四邊做 homography 換到桌面座標後，黃→紅→白接力可行（切球角約 69°，若長邊判斷相反則約 30°）；紅球在畫面上的方向約 353°。"
+  },
+  {
+    "name": "pool1_arrowA_order",
+    "scene": "pool1",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 353.4,
+    "text_ball": "B",
+    "text_angle": 353.4,
+    "text_word": "to the right",
+    "err": 0.2,
+    "cut": 69.2,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      103,
+      1477,
+      955
+    ],
+    "C": [
+      428,
+      157
+    ],
+    "A": [
+      292,
+      278
+    ],
+    "B": [
+      680,
+      323
+    ],
+    "caption": "A cue stick strikes the yellow ball once. The yellow ball hits the red ball first, and then the white ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the yellow ball, which rolls across the table and hits the red ball. The red ball then rolls into the white ball, and the white ball moves to the right. The camera is static.",
+    "note": "母球改黃球（人和桿在黃球上）。11/29 使用者指出紅球應往右下（朝白球）＝接力。照片平面上看似做不到，但用桌面四邊做 homography 換到桌面座標後，黃→紅→白接力可行（切球角約 69°，若長邊判斷相反則約 30°）；紅球在畫面上的方向約 353°。"
+  },
+  {
+    "name": "pool1_arrowB_goal",
+    "scene": "pool1",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 353.4,
+    "text_ball": "A",
+    "text_angle": 353.4,
+    "text_word": "to the right",
+    "err": 0.2,
+    "cut": 69.2,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      103,
+      1477,
+      955
+    ],
+    "C": [
+      428,
+      157
+    ],
+    "A": [
+      292,
+      278
+    ],
+    "B": [
+      680,
+      323
+    ],
+    "caption": "A cue stick strikes the yellow ball once. As a result, the red ball moves to the right, and the white ball moves to the right. The camera is static.",
+    "plan_caption": "A cue stick strikes the yellow ball, which rolls across the table and hits the red ball, and the red ball moves to the right. The red ball then rolls into the white ball. The camera is static.",
+    "note": "母球改黃球（人和桿在黃球上）。11/29 使用者指出紅球應往右下（朝白球）＝接力。照片平面上看似做不到，但用桌面四邊做 homography 換到桌面座標後，黃→紅→白接力可行（切球角約 69°，若長邊判斷相反則約 30°）；紅球在畫面上的方向約 353°。"
+  },
+  {
+    "name": "pool1_arrowB_order",
+    "scene": "pool1",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 353.4,
+    "text_ball": "A",
+    "text_angle": 353.4,
+    "text_word": "to the right",
+    "err": 0.2,
+    "cut": 69.2,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      103,
+      1477,
+      955
+    ],
+    "C": [
+      428,
+      157
+    ],
+    "A": [
+      292,
+      278
+    ],
+    "B": [
+      680,
+      323
+    ],
+    "caption": "A cue stick strikes the yellow ball once. The yellow ball hits the red ball first, and then the white ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the yellow ball, which rolls across the table and hits the red ball, and the red ball moves to the right. The red ball then rolls into the white ball. The camera is static.",
+    "note": "母球改黃球（人和桿在黃球上）。11/29 使用者指出紅球應往右下（朝白球）＝接力。照片平面上看似做不到，但用桌面四邊做 homography 換到桌面座標後，黃→紅→白接力可行（切球角約 69°，若長邊判斷相反則約 30°）；紅球在畫面上的方向約 353°。"
+  },
+  {
+    "name": "pool2_arrowA_goal",
+    "scene": "pool2",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "carom",
+    "arrow_ball": "A",
+    "arrow_angle": 28.5,
+    "text_ball": "B",
+    "text_angle": 118.7,
+    "text_word": "to the upper left",
+    "err": 0.2,
+    "cut": 16.2,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      88,
+      1300,
+      838
+    ],
+    "C": [
+      460,
+      380
+    ],
+    "A": [
+      620,
+      238
+    ],
+    "B": [
+      497,
+      100
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the red ball to the upper right of the cue ball moves to the upper right, and the green ball moves to the upper left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball up and to the right of it. The cue ball glances off and rebounds into the green ball, and the green ball moves to the upper left. The camera is static.",
+    "note": "紅球選白球右上方那顆。"
+  },
+  {
+    "name": "pool2_arrowA_order",
+    "scene": "pool2",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "carom",
+    "arrow_ball": "A",
+    "arrow_angle": 28.5,
+    "text_ball": "B",
+    "text_angle": 118.7,
+    "text_word": "to the upper left",
+    "err": 0.2,
+    "cut": 16.2,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      88,
+      1300,
+      838
+    ],
+    "C": [
+      460,
+      380
+    ],
+    "A": [
+      620,
+      238
+    ],
+    "B": [
+      497,
+      100
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball to the upper right of the cue ball first, and then the green ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball up and to the right of it. The cue ball glances off and rebounds into the green ball, and the green ball moves to the upper left. The camera is static.",
+    "note": "紅球選白球右上方那顆。"
+  },
+  {
+    "name": "pool2_arrowB_goal",
+    "scene": "pool2",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "carom",
+    "arrow_ball": "B",
+    "arrow_angle": 118.7,
+    "text_ball": "A",
+    "text_angle": 28.5,
+    "text_word": "to the upper right",
+    "err": 0.2,
+    "cut": 16.2,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      88,
+      1300,
+      838
+    ],
+    "C": [
+      460,
+      380
+    ],
+    "A": [
+      620,
+      238
+    ],
+    "B": [
+      497,
+      100
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the red ball to the upper right of the cue ball moves to the upper right, and the green ball moves to the upper left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball up and to the right of it, and the red ball moves to the upper right. The cue ball glances off and rebounds into the green ball. The camera is static.",
+    "note": "紅球選白球右上方那顆。"
+  },
+  {
+    "name": "pool2_arrowB_order",
+    "scene": "pool2",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "carom",
+    "arrow_ball": "B",
+    "arrow_angle": 118.7,
+    "text_ball": "A",
+    "text_angle": 28.5,
+    "text_word": "to the upper right",
+    "err": 0.2,
+    "cut": 16.2,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      88,
+      1300,
+      838
+    ],
+    "C": [
+      460,
+      380
+    ],
+    "A": [
+      620,
+      238
+    ],
+    "B": [
+      497,
+      100
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball to the upper right of the cue ball first, and then the green ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball up and to the right of it, and the red ball moves to the upper right. The cue ball glances off and rebounds into the green ball. The camera is static.",
+    "note": "紅球選白球右上方那顆。"
+  },
+  {
+    "name": "pool3_arrowA_goal",
+    "scene": "pool3",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "carom",
+    "arrow_ball": "A",
+    "arrow_angle": 24.0,
+    "text_ball": "B",
+    "text_angle": 216.5,
+    "text_word": "to the lower left",
+    "err": 16.7,
+    "cut": 0.2,
+    "feasible": false,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      27,
+      526,
+      331
+    ],
+    "C": [
+      543,
+      284
+    ],
+    "A": [
+      740,
+      196
+    ],
+    "B": [
+      332,
+      232
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the yellow ball moves to the upper right, and the red ball moves to the lower left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the yellow ball. The cue ball glances off and rebounds off the cushion into the red ball, and the red ball moves to the lower left. The camera is static.",
+    "note": "影像平面上無法直接開侖，需經上方顆星。原圖只有 526x350，放大後較糊。"
+  },
+  {
+    "name": "pool3_arrowA_order",
+    "scene": "pool3",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "carom",
+    "arrow_ball": "A",
+    "arrow_angle": 24.0,
+    "text_ball": "B",
+    "text_angle": 216.5,
+    "text_word": "to the lower left",
+    "err": 16.7,
+    "cut": 0.2,
+    "feasible": false,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      27,
+      526,
+      331
+    ],
+    "C": [
+      543,
+      284
+    ],
+    "A": [
+      740,
+      196
+    ],
+    "B": [
+      332,
+      232
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the yellow ball first, and then the red ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the yellow ball. The cue ball glances off and rebounds off the cushion into the red ball, and the red ball moves to the lower left. The camera is static.",
+    "note": "影像平面上無法直接開侖，需經上方顆星。原圖只有 526x350，放大後較糊。"
+  },
+  {
+    "name": "pool3_arrowB_goal",
+    "scene": "pool3",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "carom",
+    "arrow_ball": "B",
+    "arrow_angle": 216.5,
+    "text_ball": "A",
+    "text_angle": 24.0,
+    "text_word": "to the upper right",
+    "err": 16.7,
+    "cut": 0.2,
+    "feasible": false,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      27,
+      526,
+      331
+    ],
+    "C": [
+      543,
+      284
+    ],
+    "A": [
+      740,
+      196
+    ],
+    "B": [
+      332,
+      232
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the yellow ball moves to the upper right, and the red ball moves to the lower left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the yellow ball, and the yellow ball moves to the upper right. The cue ball glances off and rebounds off the cushion into the red ball. The camera is static.",
+    "note": "影像平面上無法直接開侖，需經上方顆星。原圖只有 526x350，放大後較糊。"
+  },
+  {
+    "name": "pool3_arrowB_order",
+    "scene": "pool3",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "carom",
+    "arrow_ball": "B",
+    "arrow_angle": 216.5,
+    "text_ball": "A",
+    "text_angle": 24.0,
+    "text_word": "to the upper right",
+    "err": 16.7,
+    "cut": 0.2,
+    "feasible": false,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      27,
+      526,
+      331
+    ],
+    "C": [
+      543,
+      284
+    ],
+    "A": [
+      740,
+      196
+    ],
+    "B": [
+      332,
+      232
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the yellow ball first, and then the red ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the yellow ball, and the yellow ball moves to the upper right. The cue ball glances off and rebounds off the cushion into the red ball. The camera is static.",
+    "note": "影像平面上無法直接開侖，需經上方顆星。原圖只有 526x350，放大後較糊。"
+  },
+  {
+    "name": "pool4_arrowA_goal",
+    "scene": "pool4",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "carom",
+    "arrow_ball": "A",
+    "arrow_angle": 352.0,
+    "text_ball": "B",
+    "text_angle": 81.9,
+    "text_word": "toward the top of the frame",
+    "err": 0.1,
+    "cut": 35.1,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      0,
+      1200,
+      692
+    ],
+    "C": [
+      331,
+      329
+    ],
+    "A": [
+      622,
+      214
+    ],
+    "B": [
+      587,
+      98
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the blue ball moves to the right, and the yellow ball moves toward the top of the frame. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the blue ball. The cue ball glances off and rebounds into the yellow ball, and the yellow ball moves toward the top of the frame. The camera is static.",
+    "note": "白→藍的路徑很靠近粉紅球，可能擦到。"
+  },
+  {
+    "name": "pool4_arrowA_order",
+    "scene": "pool4",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "carom",
+    "arrow_ball": "A",
+    "arrow_angle": 352.0,
+    "text_ball": "B",
+    "text_angle": 81.9,
+    "text_word": "toward the top of the frame",
+    "err": 0.1,
+    "cut": 35.1,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      0,
+      1200,
+      692
+    ],
+    "C": [
+      331,
+      329
+    ],
+    "A": [
+      622,
+      214
+    ],
+    "B": [
+      587,
+      98
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the blue ball first, and then the yellow ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the blue ball. The cue ball glances off and rebounds into the yellow ball, and the yellow ball moves toward the top of the frame. The camera is static.",
+    "note": "白→藍的路徑很靠近粉紅球，可能擦到。"
+  },
+  {
+    "name": "pool4_arrowB_goal",
+    "scene": "pool4",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "carom",
+    "arrow_ball": "B",
+    "arrow_angle": 81.9,
+    "text_ball": "A",
+    "text_angle": 352.0,
+    "text_word": "to the right",
+    "err": 0.1,
+    "cut": 35.1,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      0,
+      1200,
+      692
+    ],
+    "C": [
+      331,
+      329
+    ],
+    "A": [
+      622,
+      214
+    ],
+    "B": [
+      587,
+      98
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the blue ball moves to the right, and the yellow ball moves toward the top of the frame. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the blue ball, and the blue ball moves to the right. The cue ball glances off and rebounds into the yellow ball. The camera is static.",
+    "note": "白→藍的路徑很靠近粉紅球，可能擦到。"
+  },
+  {
+    "name": "pool4_arrowB_order",
+    "scene": "pool4",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "carom",
+    "arrow_ball": "B",
+    "arrow_angle": 81.9,
+    "text_ball": "A",
+    "text_angle": 352.0,
+    "text_word": "to the right",
+    "err": 0.1,
+    "cut": 35.1,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      0,
+      1200,
+      692
+    ],
+    "C": [
+      331,
+      329
+    ],
+    "A": [
+      622,
+      214
+    ],
+    "B": [
+      587,
+      98
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the blue ball first, and then the yellow ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the blue ball, and the blue ball moves to the right. The cue ball glances off and rebounds into the yellow ball. The camera is static.",
+    "note": "白→藍的路徑很靠近粉紅球，可能擦到。"
+  },
+  {
+    "name": "pool5_arrowA_goal",
+    "scene": "pool5",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 31.0,
+    "text_ball": "B",
+    "text_angle": 28.3,
+    "text_word": "to the upper right",
+    "err": 2.7,
+    "cut": 79.5,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      299,
+      1108,
+      939
+    ],
+    "C": [
+      403,
+      389
+    ],
+    "A": [
+      353,
+      137
+    ],
+    "B": [
+      439,
+      91
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the brown ball moves to the upper right, and the teal ball moves to the upper right. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the brown ball. The brown ball then rolls into the teal ball, and the teal ball moves to the upper right. The camera is static.",
+    "note": "直式照片，取中間橫條。"
+  },
+  {
+    "name": "pool5_arrowA_order",
+    "scene": "pool5",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 31.0,
+    "text_ball": "B",
+    "text_angle": 28.3,
+    "text_word": "to the upper right",
+    "err": 2.7,
+    "cut": 79.5,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      299,
+      1108,
+      939
+    ],
+    "C": [
+      403,
+      389
+    ],
+    "A": [
+      353,
+      137
+    ],
+    "B": [
+      439,
+      91
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and then the teal ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the brown ball. The brown ball then rolls into the teal ball, and the teal ball moves to the upper right. The camera is static.",
+    "note": "直式照片，取中間橫條。"
+  },
+  {
+    "name": "pool5_arrowB_goal",
+    "scene": "pool5",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 28.3,
+    "text_ball": "A",
+    "text_angle": 31.0,
+    "text_word": "to the upper right",
+    "err": 2.7,
+    "cut": 79.5,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      299,
+      1108,
+      939
+    ],
+    "C": [
+      403,
+      389
+    ],
+    "A": [
+      353,
+      137
+    ],
+    "B": [
+      439,
+      91
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the brown ball moves to the upper right, and the teal ball moves to the upper right. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the brown ball, and the brown ball moves to the upper right. The brown ball then rolls into the teal ball. The camera is static.",
+    "note": "直式照片，取中間橫條。"
+  },
+  {
+    "name": "pool5_arrowB_order",
+    "scene": "pool5",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 28.3,
+    "text_ball": "A",
+    "text_angle": 31.0,
+    "text_word": "to the upper right",
+    "err": 2.7,
+    "cut": 79.5,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      299,
+      1108,
+      939
+    ],
+    "C": [
+      403,
+      389
+    ],
+    "A": [
+      353,
+      137
+    ],
+    "B": [
+      439,
+      91
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and then the teal ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the brown ball, and the brown ball moves to the upper right. The brown ball then rolls into the teal ball. The camera is static.",
+    "note": "直式照片，取中間橫條。"
+  },
+  {
+    "name": "pool6b_arrowA_goal",
+    "scene": "pool6b",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 177.5,
+    "text_ball": "B",
+    "text_angle": 177.4,
+    "text_word": "to the left",
+    "err": 0.1,
+    "cut": 57.2,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      83,
+      1567,
+      987
+    ],
+    "C": [
+      435,
+      328
+    ],
+    "A": [
+      295,
+      163
+    ],
+    "B": [
+      64,
+      152
+    ],
+    "caption": "Another cue stick strikes the white cue ball once. As a result, the green ball on the left moves to the left, and the black ball moves to the left. The cue stick lying on the table stays still. The camera is static.",
+    "plan_caption": "Another cue stick strikes the white cue ball, which rolls across the table and hits the green ball on the left. The green ball then rolls into the black ball, and the black ball moves to the left. The cue stick lying on the table stays still. The camera is static.",
+    "note": "可行的替代路線。"
+  },
+  {
+    "name": "pool6b_arrowA_order",
+    "scene": "pool6b",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 177.5,
+    "text_ball": "B",
+    "text_angle": 177.4,
+    "text_word": "to the left",
+    "err": 0.1,
+    "cut": 57.2,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      83,
+      1567,
+      987
+    ],
+    "C": [
+      435,
+      328
+    ],
+    "A": [
+      295,
+      163
+    ],
+    "B": [
+      64,
+      152
+    ],
+    "caption": "Another cue stick strikes the white cue ball once. The cue ball hits the green ball on the left first, and then the black ball is hit. The cue stick lying on the table stays still. The camera is static.",
+    "plan_caption": "Another cue stick strikes the white cue ball, which rolls across the table and hits the green ball on the left. The green ball then rolls into the black ball, and the black ball moves to the left. The cue stick lying on the table stays still. The camera is static.",
+    "note": "可行的替代路線。"
+  },
+  {
+    "name": "pool6b_arrowB_goal",
+    "scene": "pool6b",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 177.4,
+    "text_ball": "A",
+    "text_angle": 177.5,
+    "text_word": "to the left",
+    "err": 0.1,
+    "cut": 57.2,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      83,
+      1567,
+      987
+    ],
+    "C": [
+      435,
+      328
+    ],
+    "A": [
+      295,
+      163
+    ],
+    "B": [
+      64,
+      152
+    ],
+    "caption": "Another cue stick strikes the white cue ball once. As a result, the green ball on the left moves to the left, and the black ball moves to the left. The cue stick lying on the table stays still. The camera is static.",
+    "plan_caption": "Another cue stick strikes the white cue ball, which rolls across the table and hits the green ball on the left, and the green ball moves to the left. The green ball then rolls into the black ball. The cue stick lying on the table stays still. The camera is static.",
+    "note": "可行的替代路線。"
+  },
+  {
+    "name": "pool6b_arrowB_order",
+    "scene": "pool6b",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 177.4,
+    "text_ball": "A",
+    "text_angle": 177.5,
+    "text_word": "to the left",
+    "err": 0.1,
+    "cut": 57.2,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      83,
+      1567,
+      987
+    ],
+    "C": [
+      435,
+      328
+    ],
+    "A": [
+      295,
+      163
+    ],
+    "B": [
+      64,
+      152
+    ],
+    "caption": "Another cue stick strikes the white cue ball once. The cue ball hits the green ball on the left first, and then the black ball is hit. The cue stick lying on the table stays still. The camera is static.",
+    "plan_caption": "Another cue stick strikes the white cue ball, which rolls across the table and hits the green ball on the left, and the green ball moves to the left. The green ball then rolls into the black ball. The cue stick lying on the table stays still. The camera is static.",
+    "note": "可行的替代路線。"
+  },
+  {
+    "name": "pool7_arrowA_goal",
+    "scene": "pool7",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 159.5,
+    "text_ball": "B",
+    "text_angle": 159.5,
+    "text_word": "to the left",
+    "err": 0.0,
+    "cut": 30.3,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      0,
+      1567,
+      904
+    ],
+    "C": [
+      498,
+      191
+    ],
+    "A": [
+      381,
+      72
+    ],
+    "B": [
+      286,
+      36
+    ],
+    "caption": "A cue stick strikes the white cue ball next to the player's hand once. As a result, the yellow ball moves to the left, and the red ball moves to the left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball next to the player's hand, which rolls across the table and hits the yellow ball. The yellow ball then rolls into the red ball, and the red ball moves to the left. The camera is static.",
+    "note": "畫面有兩顆白色系球；母球取靠近手的那顆。"
+  },
+  {
+    "name": "pool7_arrowA_order",
+    "scene": "pool7",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 159.5,
+    "text_ball": "B",
+    "text_angle": 159.5,
+    "text_word": "to the left",
+    "err": 0.0,
+    "cut": 30.3,
+    "feasible": true,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      0,
+      1567,
+      904
+    ],
+    "C": [
+      498,
+      191
+    ],
+    "A": [
+      381,
+      72
+    ],
+    "B": [
+      286,
+      36
+    ],
+    "caption": "A cue stick strikes the white cue ball next to the player's hand once. The cue ball hits the yellow ball first, and then the red ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball next to the player's hand, which rolls across the table and hits the yellow ball. The yellow ball then rolls into the red ball, and the red ball moves to the left. The camera is static.",
+    "note": "畫面有兩顆白色系球；母球取靠近手的那顆。"
+  },
+  {
+    "name": "pool7_arrowB_goal",
+    "scene": "pool7",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 159.5,
+    "text_ball": "A",
+    "text_angle": 159.5,
+    "text_word": "to the left",
+    "err": 0.0,
+    "cut": 30.3,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      0,
+      1567,
+      904
+    ],
+    "C": [
+      498,
+      191
+    ],
+    "A": [
+      381,
+      72
+    ],
+    "B": [
+      286,
+      36
+    ],
+    "caption": "A cue stick strikes the white cue ball next to the player's hand once. As a result, the yellow ball moves to the left, and the red ball moves to the left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball next to the player's hand, which rolls across the table and hits the yellow ball, and the yellow ball moves to the left. The yellow ball then rolls into the red ball. The camera is static.",
+    "note": "畫面有兩顆白色系球；母球取靠近手的那顆。"
+  },
+  {
+    "name": "pool7_arrowB_order",
+    "scene": "pool7",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 159.5,
+    "text_ball": "A",
+    "text_angle": 159.5,
+    "text_word": "to the left",
+    "err": 0.0,
+    "cut": 30.3,
+    "feasible": true,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      0,
+      1567,
+      904
+    ],
+    "C": [
+      498,
+      191
+    ],
+    "A": [
+      381,
+      72
+    ],
+    "B": [
+      286,
+      36
+    ],
+    "caption": "A cue stick strikes the white cue ball next to the player's hand once. The cue ball hits the yellow ball first, and then the red ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball next to the player's hand, which rolls across the table and hits the yellow ball, and the yellow ball moves to the left. The yellow ball then rolls into the red ball. The camera is static.",
+    "note": "畫面有兩顆白色系球；母球取靠近手的那顆。"
+  },
+  {
+    "name": "pool8_arrowA_goal",
+    "scene": "pool8",
+    "variant": "arrowA",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 215.3,
+    "text_ball": "B",
+    "text_angle": 215.3,
+    "text_word": "to the lower left",
+    "err": 54.7,
+    "cut": 79.9,
+    "feasible": false,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      613,
+      1044,
+      1215
+    ],
+    "C": [
+      435,
+      56
+    ],
+    "A": [
+      659,
+      191
+    ],
+    "B": [
+      331,
+      424
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the red ball moves to the lower left, and the yellow ball moves to the lower left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball. The red ball then rolls into the yellow ball, and the yellow ball moves to the lower left. The camera is static.",
+    "note": "透視很強。影像平面上 白→紅 與 紅→黃 差約 114°，直接接力做不到；保留使用者原意的方向。"
+  },
+  {
+    "name": "pool8_arrowA_order",
+    "scene": "pool8",
+    "variant": "arrowA",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "A",
+    "arrow_angle": 215.3,
+    "text_ball": "B",
+    "text_angle": 215.3,
+    "text_word": "to the lower left",
+    "err": 54.7,
+    "cut": 79.9,
+    "feasible": false,
+    "arrow_end_in_frame": true,
+    "crop_box": [
+      0,
+      613,
+      1044,
+      1215
+    ],
+    "C": [
+      435,
+      56
+    ],
+    "A": [
+      659,
+      191
+    ],
+    "B": [
+      331,
+      424
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball first, and then the yellow ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball. The red ball then rolls into the yellow ball, and the yellow ball moves to the lower left. The camera is static.",
+    "note": "透視很強。影像平面上 白→紅 與 紅→黃 差約 114°，直接接力做不到；保留使用者原意的方向。"
+  },
+  {
+    "name": "pool8_arrowB_goal",
+    "scene": "pool8",
+    "variant": "arrowB",
+    "caption_type": "goal",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 215.3,
+    "text_ball": "A",
+    "text_angle": 215.3,
+    "text_word": "to the lower left",
+    "err": 54.7,
+    "cut": 79.9,
+    "feasible": false,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      613,
+      1044,
+      1215
+    ],
+    "C": [
+      435,
+      56
+    ],
+    "A": [
+      659,
+      191
+    ],
+    "B": [
+      331,
+      424
+    ],
+    "caption": "A cue stick strikes the white cue ball once. As a result, the red ball moves to the lower left, and the yellow ball moves to the lower left. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball, and the red ball moves to the lower left. The red ball then rolls into the yellow ball. The camera is static.",
+    "note": "透視很強。影像平面上 白→紅 與 紅→黃 差約 114°，直接接力做不到；保留使用者原意的方向。"
+  },
+  {
+    "name": "pool8_arrowB_order",
+    "scene": "pool8",
+    "variant": "arrowB",
+    "caption_type": "order",
+    "kind": "chain",
+    "arrow_ball": "B",
+    "arrow_angle": 215.3,
+    "text_ball": "A",
+    "text_angle": 215.3,
+    "text_word": "to the lower left",
+    "err": 54.7,
+    "cut": 79.9,
+    "feasible": false,
+    "arrow_end_in_frame": false,
+    "crop_box": [
+      0,
+      613,
+      1044,
+      1215
+    ],
+    "C": [
+      435,
+      56
+    ],
+    "A": [
+      659,
+      191
+    ],
+    "B": [
+      331,
+      424
+    ],
+    "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball first, and then the yellow ball is hit. The camera is static.",
+    "plan_caption": "A cue stick strikes the white cue ball, which rolls across the table and hits the red ball, and the red ball moves to the lower left. The red ball then rolls into the yellow ball. The camera is static.",
+    "note": "透視很強。影像平面上 白→紅 與 紅→黃 差約 114°，直接接力做不到；保留使用者原意的方向。"
+  }
+]

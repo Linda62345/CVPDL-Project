@@ -1,0 +1,117 @@
+[
+ {
+  "id": "g1_pool1",
+  "scene": "pool1",
+  "frames": 81,
+  "fps": 15.0,
+  "travel_in_ball_radii": [
+   59.33260813961579,
+   42.30309625610772,
+   14.768482492553666
+  ]
+ },
+ {
+  "id": "g2_pool2",
+  "scene": "pool2",
+  "frames": 81,
+  "fps": 15.0,
+  "travel_in_ball_radii": [
+   57.54098930807458,
+   11.978854835382695,
+   8.537916181748505
+  ]
+ },
+ {
+  "id": "g1_pool8",
+  "scene": "pool8",
+  "frames": 81,
+  "fps": 15.0,
+  "travel_in_ball_radii": [
+   20.936709563905943,
+   0.6211190571510893,
+   4.234851571066596
+  ]
+ },
+ {
+  "id": "g2_pool8",
+  "scene": "pool8",
+  "frames": 81,
+  "fps": 15.0,
+  "travel_in_ball_radii": [
+   16.73582704059434,
+   5.729986741472737,
+   3.3500760819613196
+  ]
+ },
+ {
+  "id": "g1_pool4",
+  "scene": "pool4",
+  "frames": 81,
+  "fps": 15.0,
+  "travel_in_ball_radii": [
+   67.6019553883341,
+   11.548130653749038,
+   15.536575916602105
+  ]
+ },
+ {
+  "id": "g1_pool1_raw",
+  "scene": "pool1",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g1_pool1_fixed",
+  "scene": "pool1",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g2_pool2_raw",
+  "scene": "pool2",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g2_pool2_fixed",
+  "scene": "pool2",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g1_pool8_raw",
+  "scene": "pool8",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g1_pool8_fixed",
+  "scene": "pool8",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g2_pool8_raw",
+  "scene": "pool8",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g2_pool8_fixed",
+  "scene": "pool8",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g1_pool4_raw",
+  "scene": "pool4",
+  "frames": 81,
+  "fps": 15.0
+ },
+ {
+  "id": "g1_pool4_fixed",
+  "scene": "pool4",
+  "frames": 81,
+  "fps": 15.0
+ }
+]

@@ -1,0 +1,22 @@
+<section id="explist" style="gap:24px;">
+<div class="head">
+<p class="eyebrow">實驗總覽 · 01–11</p>
+<h2>每個實驗在做什麼</h2>
+</div>
+<table class="t in" style="--i:0; font-size:23px;">
+<tr><th style="width:9%">實驗</th><th style="width:15%">有沒有規劃</th><th style="width:44%">在做什麼</th><th>給模型的輸入</th></tr>
+<tr><td>01</td><td>沒有</td><td>Baseline：只畫一個球的目標</td><td>一個目標力光點（A 或 B）</td></tr>
+<tr><td>02</td><td>沒有</td><td>把兩個目標合進同一個控制訊號（merge rows）</td><td>兩個目標力光點（A、B 各一）</td></tr>
+<tr><td>03</td><td>沒有</td><td>同 02，caption 寫出碰撞路徑：誰先撞誰、再由誰去撞 B</td><td>兩個目標力光點 + 路徑 caption</td></tr>
+<tr style="color:#7A877F;"><td>04</td><td>有</td><td>建 2D 撞球模擬器和規劃器（只在 CPU，不生影片）</td><td>—</td></tr>
+<tr><td>05</td><td>有</td><td>用模擬器規劃推法，再交給 Goal Force</td><td>目標力光點在 A，或直接力推母球</td></tr>
+<tr style="color:#7A877F;"><td>06</td><td>沒有</td><td>力道校準：量「力道 → 球走多遠」</td><td>固定方向，只改力道</td></tr>
+<tr><td>07</td><td>有</td><td>規劃器 v2：模擬器改成影片的尺度，挑最穩的推法</td><td>多數是直接力推母球</td></tr>
+<tr style="color:#7A877F;"><td>08</td><td>沒有新規劃</td><td>驗收迴圈：同樣輸入換 seed 重跑，加自動驗證器</td><td>同 07</td></tr>
+<tr><td>09</td><td>有</td><td>目標做不到時，先換成最近、做得到的目標再規劃</td><td>直接力推母球</td></tr>
+<tr><td>10</td><td>有</td><td>學出來的規劃器（forward model + planner MLP）</td><td>直接力推母球</td></tr>
+<tr><td>11</td><td>有</td><td>GF world model：從生成影片學 Goal Force 自己的物理再規劃</td><td>直接力推母球 + caption 寫目標方向</td></tr>
+</table>
+<p class="small in" style="--i:1">灰色是工具或校準實驗，不直接產生成功影片。我們的輸入一直都是兩支目標箭頭，「給模型的輸入」是轉換後真正交給 Goal Force 的東西。</p>
+<aside>（約 25 秒）先給大家一張地圖。01 到 03 不做規劃，直接把目標箭頭畫成光點給模型；04 開始我們建了物理模擬器，先規劃怎麼推再交給模型，後面 05、07、09、10、11 都是不同的規劃方式。04、06、08 是工具和校準，不直接產生成功影片。</aside>
+</section>

@@ -1,0 +1,26 @@
+<section id="inputs">
+<div class="head">
+<p class="eyebrow">PROMPT AND DIRECTION SETTING</p>
+<h2>Goal Force 吃三樣東西</h2>
+</div>
+<div class="cols3">
+<div class="card in" style="--i:0">
+<h3>直接力</h3>
+<p>一個光點從<b>母球</b>出發，往推的方向等速移動</p>
+<p class="small">「這顆球被往這邊推」</p>
+</div>
+<div class="card in" style="--i:1">
+<h3>目標力</h3>
+<p>一個光點從<b>A 或 B</b> 出發，往目標方向移動</p>
+<p class="small">「這顆球最後要往這邊走」</p>
+</div>
+<div class="card in" style="--i:2">
+<h3>Caption</h3>
+<p>一句描述影片內容的文字</p>
+<p class="small">例：The cue ball hits the red ball first, and then the yellow ball is hit.</p>
+</div>
+</div>
+<p class="code in" style="--i:3">CSV 一列 → 81 幀的光點影片：光點走的距離只看力道（30 → 104 px，400 → 416 px），5.4 秒內走完</p>
+<p class="small">力道實測幾乎不影響球實際滾多遠（實驗 06），所以重點是<b>方向</b>和 <b>caption</b>。</p>
+<aside>（約 25 秒）模型的輸入有三種。直接力是從母球出發的移動光點，代表球被往哪推；目標力是從 A 或 B 出發的光點，代表這顆球最後要往哪走；再加一句 caption。CSV 的一列會被畫成 81 幀的光點影片。我們量過，力道大小幾乎不影響球實際滾多遠，所以真正有用的是方向和 caption。</aside>
+</section>

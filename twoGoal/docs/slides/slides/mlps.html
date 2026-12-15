@@ -1,0 +1,26 @@
+<section id="mlps" style="gap:28px;">
+<div class="head">
+<p class="eyebrow">LEARNING-BASED · 實驗 10</p>
+<h2>兩個 MLP 的輸入和輸出</h2>
+</div>
+<div class="cols2 in" style="--i:0">
+<div class="card" style="gap:12px;">
+<h3>Forward model</h3>
+<p><b>輸入</b>　場景 ＋ 一桿推法（方向、距離）</p>
+<p><b>模型</b>　MLP，5 層 × 512</p>
+<p><b>輸出</b>　這桿合不合格、碰邊幾次、A 和 B 被撞後的方向</p>
+<p class="small">場景 ＋ 一桿 → 會發生什麼（模擬器的替身）</p>
+</div>
+<div class="card hl" style="gap:12px;">
+<h3>Planner</h3>
+<p><b>輸入</b>　場景 ＋ 兩個目標方向 θA、θB</p>
+<p><b>模型</b>　MLP，4 層 × 1024，接兩個輸出頭</p>
+<p><b>輸出</b>　3,600 桿各自是好桿的機率；這組目標做不做得到</p>
+<p class="small">場景 ＋ 兩個目標 → 哪幾桿好</p>
+</div>
+</div>
+<p class="code in" style="--i:1">MLP = 全連接層：Linear → LayerNorm → SiLU，疊 4–5 層<br>場景 = C、A、B 的座標和球半徑算出的 18 維特徵（不是照片）<br>label 全部由 2D 模擬器產生：3.5 萬個場景 × 3,600 桿</p>
+<p class="small in" style="--i:2">實際使用：Planner 提名前 20 桿 → 2D 模擬器檢查 → 合格的變成直接力 ＋ caption 交給 Goal Force</p>
+<aside>（約 30 秒）這頁補充兩個 MLP。輸入都不是照片，而是三顆球的座標算出來的 18 維場景特徵。Forward model 輸入場景加一桿推法，預測這桿合不合格、會不會碰邊、A 和 B 被撞後往哪走，等於模擬器的替身。Planner 反過來，輸入場景加兩個目標方向，輸出 3,600 桿各自是好桿的機率，以及這組目標做不做得到。label 都是模擬器算的；因為同一組目標常常有好幾桿都可以，Planner 的 loss 是落在好推法集合裡的機率總和，不用硬選一個答案。實際生成影片時，是 Planner 提名 20 桿，再交給原本的模擬器檢查。
+（被問到的話）推法方向用相對於 C→A 的角度取 1 到 48 倍頻的 cos、sin，因為撞不撞得到 A 主要看這個角，差 1 度就可能不同。</aside>
+</section>

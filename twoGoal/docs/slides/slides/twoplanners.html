@@ -1,0 +1,28 @@
+<section id="twoplanners">
+<div class="head">
+<p class="eyebrow">兩種規劃器</p>
+<h2>窮舉 vs. 學出來的規劃器</h2>
+</div>
+<div class="cols2" style="grid-template-columns:1fr 1.5fr;">
+<div class="card in" style="--i:0">
+<h3>Brute-force（07）</h3>
+<p>14,400 桿全部丟進 2D 模擬器，留下合格的，挑最穩健的一桿。</p>
+<p class="big">1.82 s</p>
+<p>每次規劃</p>
+</div>
+<div class="card hl in" style="--i:1">
+<h3>Learning-based（10）</h3>
+<p><b>1.</b> 隨機生成 3.5 萬個場景，每個用模擬器試打 3,600 桿，約 1.3 億筆結果</p>
+<p><b>2.</b> 訓練兩個 MLP：</p>
+<ul class="pts">
+<li><b>Forward model</b>：場景＋一桿 → 碰撞結果（模擬器的替身）</li>
+<li><b>Planner</b>：場景＋兩支箭頭 → 每桿是好桿的機率，以及目標做不做得到</li>
+</ul>
+<p><b>3.</b> Propose-then-verify：Planner 提名前 20 桿，交給原本的 2D 模擬器檢查</p>
+<p class="big">0.13 s</p>
+<p>每次規劃，約快 14 倍</p>
+</div>
+</div>
+<aside>（約 30 秒）第二種是學出來的規劃器。我們先用模擬器產生大約 1.3 億筆試打結果，訓練兩個 MLP。Forward model 輸入場景和一桿，預測會發生什麼，等於模擬器的替身；Planner 反過來，輸入場景和兩支箭頭，直接輸出每一桿是好桿的機率，也判斷這組目標做不做得到。實際使用時讓 Planner 提名 20 桿，再交給原本的模擬器檢查，一次規劃從 1.82 秒降到 0.13 秒，快約 14 倍。
+（被問到成功率的話）在 300 個沒看過的場景上，提名 20 桿再驗證是 91%，只信第 1 名是 33%，判斷做不做得到的 AUC 0.987。</aside>
+</section>

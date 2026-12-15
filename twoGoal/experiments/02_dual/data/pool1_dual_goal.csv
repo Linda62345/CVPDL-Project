@@ -1,0 +1,3 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+pool1.png,-1.0,-1.0,428,323,-1,353.4,100.0,292,202,-1,832,480,"A cue stick strikes the yellow ball once. As a result, the red ball moves to the right, and the white ball moves to the right. The camera is static."
+pool1.png,-1.0,-1.0,428,323,-1,353.4,100.0,680,157,-1,832,480,"A cue stick strikes the yellow ball once. As a result, the red ball moves to the right, and the white ball moves to the right. The camera is static."

@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+pool2.png,46.0,400.0,460,100,-1,-1.0,-1.0,620,242,-1,832,480,"A cue stick strikes the white cue ball once. The cue ball hits the red ball, and then the green ball is hit. The camera is static."

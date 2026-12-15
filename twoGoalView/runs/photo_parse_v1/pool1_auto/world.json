@@ -1,0 +1,181 @@
+{
+  "schema": "viewforce.photo_billiards.v1",
+  "status": "NEEDS_REVIEW",
+  "table": {
+    "representation": "parametric_photo",
+    "inner_extent_estimate_m": [
+      2.84,
+      1.42
+    ],
+    "texture": "felt_estimated.png",
+    "raw_photo_texture": "cloth.jpg",
+    "appearance_mode": "estimated_uniform_felt",
+    "appearance_provenance": "Robust visible cloth color with inferred uniform hidden surface; not original photographic texture",
+    "cloth_color_rgb": [
+      51,
+      148,
+      124
+    ],
+    "frame_color_rgb": [
+      64,
+      37,
+      23
+    ],
+    "plane_z_m": 0
+  },
+  "objects": [
+    {
+      "id": "ball_00",
+      "label": "\u7403 1",
+      "position_m": [
+        2.4417905807495117,
+        0.5811607837677002,
+        0.0305
+      ],
+      "radius_m": 0.0305,
+      "color_rgb": [
+        171,
+        29,
+        39
+      ],
+      "is_cue": true,
+      "observation": {
+        "center_px": [
+          430.20001220703125,
+          478.20001220703125
+        ],
+        "radius_px": 20.64000129699707,
+        "color_rgb": [
+          171,
+          29,
+          39
+        ],
+        "saturation": 212.0,
+        "circularity": 0.9,
+        "origin": "circle"
+      },
+      "feasibility_correction_m": 0.0
+    }
+  ],
+  "cue_index": 0,
+  "source_image": "original.jpg",
+  "source_camera": {
+    "error": 62.27261206185553,
+    "rotated": true,
+    "focal_from_orthogonality": false,
+    "numerical_camera_fit": true,
+    "K": [
+      [
+        1421.388644424351,
+        0,
+        600.0
+      ],
+      [
+        0,
+        1421.388644424351,
+        450.0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "R": [
+      [
+        0.37592680990571975,
+        -0.9067630702107607,
+        0.19094441101028375
+      ],
+      [
+        -0.3572945944859209,
+        0.04828756661484729,
+        0.9327426674391808
+      ],
+      [
+        -0.854996845810118,
+        -0.4188663813346349,
+        -0.3058289525901329
+      ]
+    ],
+    "t": [
+      -0.303263873552234,
+      0.8889268876254877,
+      4.263699567087924
+    ],
+    "eye": [
+      4.077063473728064,
+      1.4680078113959918,
+      0.5327292781554251
+    ],
+    "quad": [
+      [
+        0.0,
+        746.0
+      ],
+      [
+        1.0,
+        412.0
+      ],
+      [
+        1199.0,
+        309.0
+      ],
+      [
+        462.0,
+        840.0
+      ]
+    ]
+  },
+  "source_quad_px": [
+    [
+      0.0,
+      746.0
+    ],
+    [
+      1.0,
+      412.0
+    ],
+    [
+      1199.0,
+      309.0
+    ],
+    [
+      462.0,
+      840.0
+    ]
+  ],
+  "image_size": [
+    1200,
+    900
+  ],
+  "automation": {
+    "manual_corners": false,
+    "per_image_ball_coordinates": false,
+    "learned_weights_used": false
+  },
+  "priors": {
+    "table_length_m": 2.84,
+    "table_width_m": 1.42,
+    "ball_radius_m": 0.0305,
+    "hidden_table_body": "Procedural geometry, not reconstructed"
+  },
+  "metrics": {
+    "detected_balls": 1,
+    "camera_corner_residual_px": 62.27261206185553,
+    "border_fraction": 0.0055762081784386614,
+    "max_feasibility_correction_m": 0.0,
+    "build_time_s": 0.9234121820190921
+  },
+  "warnings": [
+    "Rectangular camera fit has substantial reprojection residual",
+    "Only one ball detected; collision demo needs another ball"
+  ],
+  "source_sha256": "0425cdfa76f130c2daf1e813dc4096b02f75e819e2dbd591e74f2b8ec0286ab2",
+  "algorithm_sha256": "817b72a9184e3855446af5e825c1ab39b4aa00d02ad0b571ed204fee725e6fa8",
+  "limits": [
+    "Photo-driven parametric model, not a faithful full 3D reconstruction",
+    "Green/blue cloth and isolated balls only; cue sticks, people and pockets not simulated",
+    "Unseen faces, lighting and material parameters are priors; no measured physical parameters"
+  ]
+}

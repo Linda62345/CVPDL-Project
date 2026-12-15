@@ -1,0 +1,560 @@
+{
+ "rows": [
+  {
+   "scene": "pool4",
+   "seed": 0,
+   "final": {
+    "cue_first": 1,
+    "A_hit_by_cue": 1,
+    "A_dir_ok": 0,
+    "B_moved": 0,
+    "B_dir_ok": 0,
+    "order_ok": 0,
+    "both_ok": 0,
+    "score": 0.025,
+    "dirA": 176.4,
+    "dirB": null
+   },
+   "final_vs_07_mean_abs_diff": 0.0,
+   "steps": {
+    "5": {
+     "cue_first": 1,
+     "A_hit_by_cue": 0,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 0.894,
+     "dirA": 11.1,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 0.667
+    },
+    "10": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.827,
+     "dirA": 23.2,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 0.833
+    },
+    "15": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.9,
+     "dirA": 10.1,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 0.833
+    },
+    "20": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.853,
+     "dirA": 18.4,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 0.833
+    },
+    "30": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.899,
+     "dirA": 10.1,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 0.833
+    }
+   }
+  },
+  {
+   "scene": "pool4",
+   "seed": 1,
+   "final": {
+    "cue_first": 1,
+    "A_hit_by_cue": 1,
+    "A_dir_ok": 1,
+    "B_moved": 0,
+    "B_dir_ok": 0,
+    "order_ok": 0,
+    "both_ok": 0,
+    "score": 1.925,
+    "dirA": 5.4,
+    "dirB": null
+   },
+   "final_vs_07_mean_abs_diff": 0.0,
+   "steps": {
+    "5": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.935,
+     "dirA": 3.7,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "10": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.932,
+     "dirA": 4.3,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "15": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.931,
+     "dirA": 4.4,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "20": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.929,
+     "dirA": 4.9,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "30": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": 1.925,
+     "dirA": 5.4,
+     "dirB": null,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    }
+   }
+  },
+  {
+   "scene": "pool4",
+   "seed": 2,
+   "final": {
+    "cue_first": 1,
+    "A_hit_by_cue": 0,
+    "A_dir_ok": 0,
+    "B_moved": 1,
+    "B_dir_ok": 0,
+    "order_ok": 1,
+    "both_ok": 0,
+    "score": 1.662,
+    "dirA": 197.1,
+    "dirB": 167.9
+   },
+   "final_vs_07_mean_abs_diff": 0.0,
+   "steps": {
+    "5": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 4.39,
+     "dirA": 6.3,
+     "dirB": 177.4,
+     "agree_both": 1,
+     "agree_sub": 0.667
+    },
+    "10": {
+     "cue_first": 1,
+     "A_hit_by_cue": 0,
+     "A_dir_ok": 0,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 1.678,
+     "dirA": 198.1,
+     "dirB": 166.0,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "15": {
+     "cue_first": 1,
+     "A_hit_by_cue": 0,
+     "A_dir_ok": 0,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 1.65,
+     "dirA": 195.1,
+     "dirB": 167.9,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "20": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 0,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 2.716,
+     "dirA": 205.9,
+     "dirB": 167.0,
+     "agree_both": 1,
+     "agree_sub": 0.833
+    },
+    "30": {
+     "cue_first": 1,
+     "A_hit_by_cue": 0,
+     "A_dir_ok": 0,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 1.66,
+     "dirA": 196.8,
+     "dirB": 167.9,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    }
+   }
+  },
+  {
+   "scene": "pool7",
+   "seed": 0,
+   "final": {
+    "cue_first": 1,
+    "A_hit_by_cue": 1,
+    "A_dir_ok": 1,
+    "B_moved": 1,
+    "B_dir_ok": 1,
+    "order_ok": 1,
+    "both_ok": 1,
+    "score": 8.687,
+    "dirA": 129.2,
+    "dirB": 185.5
+   },
+   "final_vs_07_mean_abs_diff": 0.0,
+   "steps": {
+    "5": {
+     "cue_first": 1,
+     "A_hit_by_cue": 0,
+     "A_dir_ok": 0,
+     "B_moved": 0,
+     "B_dir_ok": 0,
+     "order_ok": 0,
+     "both_ok": 0,
+     "score": -0.653,
+     "dirA": 277.1,
+     "dirB": null,
+     "agree_both": 0,
+     "agree_sub": 0.167
+    },
+    "10": {
+     "cue_first": 1,
+     "A_hit_by_cue": 0,
+     "A_dir_ok": 0,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 1.77,
+     "dirA": 248.5,
+     "dirB": 27.1,
+     "agree_both": 0,
+     "agree_sub": 0.5
+    },
+    "15": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 4.089,
+     "dirA": 126.9,
+     "dirB": 28.2,
+     "agree_both": 0,
+     "agree_sub": 0.833
+    },
+    "20": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 1,
+     "order_ok": 1,
+     "both_ok": 1,
+     "score": 8.675,
+     "dirA": 130.3,
+     "dirB": 188.9,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "30": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 1,
+     "order_ok": 1,
+     "both_ok": 1,
+     "score": 8.712,
+     "dirA": 133.9,
+     "dirB": 185.7,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    }
+   }
+  },
+  {
+   "scene": "pool7",
+   "seed": 1,
+   "final": {
+    "cue_first": 1,
+    "A_hit_by_cue": 1,
+    "A_dir_ok": 1,
+    "B_moved": 1,
+    "B_dir_ok": 1,
+    "order_ok": 1,
+    "both_ok": 1,
+    "score": 8.926,
+    "dirA": 155.4,
+    "dirB": 168.7
+   },
+   "final_vs_07_mean_abs_diff": 0.0,
+   "steps": {
+    "5": {
+     "cue_first": 1,
+     "A_hit_by_cue": 0,
+     "A_dir_ok": 0,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 1.936,
+     "dirA": 273.2,
+     "dirB": 237.3,
+     "agree_both": 0,
+     "agree_sub": 0.5
+    },
+    "10": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 4.473,
+     "dirA": 178.8,
+     "dirB": 235.1,
+     "agree_both": 0,
+     "agree_sub": 0.833
+    },
+    "15": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 4.259,
+     "dirA": 156.0,
+     "dirB": 289.4,
+     "agree_both": 0,
+     "agree_sub": 0.833
+    },
+    "20": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 4.542,
+     "dirA": 183.7,
+     "dirB": 217.7,
+     "agree_both": 0,
+     "agree_sub": 0.833
+    },
+    "30": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 4.667,
+     "dirA": 155.4,
+     "dirB": 215.4,
+     "agree_both": 0,
+     "agree_sub": 0.833
+    }
+   }
+  },
+  {
+   "scene": "pool7",
+   "seed": 2,
+   "final": {
+    "cue_first": 1,
+    "A_hit_by_cue": 1,
+    "A_dir_ok": 1,
+    "B_moved": 1,
+    "B_dir_ok": 1,
+    "order_ok": 1,
+    "both_ok": 1,
+    "score": 8.802,
+    "dirA": 189.5,
+    "dirB": 165.3
+   },
+   "final_vs_07_mean_abs_diff": 0.0,
+   "steps": {
+    "5": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 0,
+     "B_moved": 1,
+     "B_dir_ok": 0,
+     "order_ok": 1,
+     "both_ok": 0,
+     "score": 2.594,
+     "dirA": 255.1,
+     "dirB": 2.0,
+     "agree_both": 0,
+     "agree_sub": 0.667
+    },
+    "10": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 1,
+     "order_ok": 1,
+     "both_ok": 1,
+     "score": 8.855,
+     "dirA": 184.4,
+     "dirB": 160.8,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "15": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 1,
+     "order_ok": 1,
+     "both_ok": 1,
+     "score": 8.947,
+     "dirA": 150.9,
+     "dirB": 160.3,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "20": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 1,
+     "order_ok": 1,
+     "both_ok": 1,
+     "score": 8.928,
+     "dirA": 153.4,
+     "dirB": 166.3,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    },
+    "30": {
+     "cue_first": 1,
+     "A_hit_by_cue": 1,
+     "A_dir_ok": 1,
+     "B_moved": 1,
+     "B_dir_ok": 1,
+     "order_ok": 1,
+     "both_ok": 1,
+     "score": 8.808,
+     "dirA": 187.3,
+     "dirB": 166.3,
+     "agree_both": 1,
+     "agree_sub": 1.0
+    }
+   }
+  }
+ ],
+ "summary": {
+  "5": {
+   "agree_both": 0.5,
+   "agree_sub": 0.611
+  },
+  "10": {
+   "agree_both": 0.667,
+   "agree_sub": 0.861
+  },
+  "15": {
+   "agree_both": 0.667,
+   "agree_sub": 0.917
+  },
+  "20": {
+   "agree_both": 0.833,
+   "agree_sub": 0.916
+  },
+  "30": {
+   "agree_both": 0.833,
+   "agree_sub": 0.944
+  }
+ }
+}

@@ -1,0 +1,908 @@
+{
+ "rows": [
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B1v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_310.7__tgt_indirect_angle_351.6__seed_0.mp4",
+   "given": 351.6,
+   "err": 6.6,
+   "meas": 358.2
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B1v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_310.7__tgt_indirect_angle_351.6__seed_1.mp4",
+   "given": 351.6,
+   "err": 32.6,
+   "meas": 24.2
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B1v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_310.7__tgt_indirect_angle_351.6__seed_2.mp4",
+   "given": 351.6,
+   "err": 85.4,
+   "meas": 77.0
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B1delay/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_310.7__tgt_indirect_angle_351.6__delay_16__seed_0.mp4",
+   "given": 351.6,
+   "err": 0.8,
+   "meas": 352.4
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B1delay/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_310.7__tgt_indirect_angle_351.6__delay_16__seed_1.mp4",
+   "given": 351.6,
+   "err": 36.7,
+   "meas": 28.3
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B1delay/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_310.7__tgt_indirect_angle_351.6__delay_16__seed_2.mp4",
+   "given": 351.6,
+   "err": 22.8,
+   "meas": 14.4
+  },
+  {
+   "kind": "goal",
+   "scene": "pool6b",
+   "video": "15_physics_gf_step30/outputs_goal/pool6b/g1_pool6b/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_181.0__seed_2001.mp4",
+   "given": 181.0,
+   "err": 2.9,
+   "meas": 183.9
+  },
+  {
+   "kind": "goal",
+   "scene": "pool8",
+   "video": "15_physics_gf_step30/outputs_goal/pool8/g1_pool8/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_208.0__seed_2003.mp4",
+   "given": 208.0,
+   "err": 3.7,
+   "meas": 211.7
+  },
+  {
+   "kind": "goal",
+   "scene": "pool8",
+   "video": "15_physics_gf_step30/outputs_goal/pool8/g2_pool8/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_190.0__seed_2011.mp4",
+   "given": 190.0,
+   "err": 17.9,
+   "meas": 207.9
+  },
+  {
+   "kind": "goal",
+   "scene": "pool8",
+   "video": "15_physics_gf_step30/outputs_goal/pool8/g3_pool8/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_235.0__seed_2019.mp4",
+   "given": 235.0,
+   "err": 121.9,
+   "meas": 356.9
+  },
+  {
+   "kind": "goal",
+   "scene": "pool2",
+   "video": "15_physics_gf_step30/outputs_goal/pool2/g1_pool2/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_58.0__seed_2004.mp4",
+   "given": 58.0,
+   "err": 22.0,
+   "meas": 80.0
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "15_physics_gf_step30/outputs_goal/pool4/g1_pool4/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_322.0__seed_2005.mp4",
+   "given": 322.0,
+   "err": 33.6,
+   "meas": 355.6
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "15_physics_gf_step30/outputs_goal/pool4/g2_pool4/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_345.0__seed_2013.mp4",
+   "given": 345.0,
+   "err": 133.1,
+   "meas": 118.1
+  },
+  {
+   "kind": "goal",
+   "scene": "pool1",
+   "video": "15_physics_gf_step30/outputs_goal/pool1/g2_pool1/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_237.0__seed_2014.mp4",
+   "given": 237.0,
+   "err": -23.1,
+   "meas": 213.9
+  },
+  {
+   "kind": "goal",
+   "scene": "pool3",
+   "video": "15_physics_gf_step30/outputs_goal/pool3/g3_pool3/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_359.0__seed_2023.mp4",
+   "given": 359.0,
+   "err": -83.0,
+   "meas": 276.0
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "16_stagewise_gf/outputs/pool4/004_pool4_s1_a1/step-3000_004_pool4_s1_a1__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_351.6__seed_16004.mp4",
+   "given": 351.6,
+   "err": -32.2,
+   "meas": 319.4
+  },
+  {
+   "kind": "goal",
+   "scene": "pool4",
+   "video": "16_stagewise_gf/outputs/pool4/006_pool4_s1_a3/step-3000_006_pool4_s1_a3__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_23.8__delay_16__seed_16006.mp4",
+   "given": 23.8,
+   "err": 4.6,
+   "meas": 28.4
+  },
+  {
+   "kind": "goal",
+   "scene": "pool6b",
+   "video": "16_stagewise_gf/outputs/pool6b/007_pool6b_s1_a1/step-3000_007_pool6b_s1_a1__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_178.2__seed_16007.mp4",
+   "given": 178.2,
+   "err": -20.6,
+   "meas": 157.6
+  },
+  {
+   "kind": "goal",
+   "scene": "pool5",
+   "video": "16_stagewise_gf/outputs/pool5/008_pool5_s1_a1/step-3000_008_pool5_s1_a1__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_164.3__seed_16008.mp4",
+   "given": 164.3,
+   "err": -157.7,
+   "meas": 6.6
+  },
+  {
+   "kind": "goal",
+   "scene": "pool5",
+   "video": "16_stagewise_gf/outputs/pool5/009_pool5_s1_a2/step-3000_009_pool5_s1_a2__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_322.0__seed_16009.mp4",
+   "given": 322.0,
+   "err": -117.8,
+   "meas": 204.2
+  },
+  {
+   "kind": "goal",
+   "scene": "pool2",
+   "video": "16_stagewise_gf/outputs/pool2/012_pool2_s1_a1/step-3000_012_pool2_s1_a1__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_400.0__tgt_indirect_angle_29.0__seed_16012.mp4",
+   "given": 29.0,
+   "err": -35.8,
+   "meas": 353.2
+  },
+  {
+   "kind": "push",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_27.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 27.0,
+   "err": -4.2
+  },
+  {
+   "kind": "coll",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_27.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 27.0,
+   "err": 125.8
+  },
+  {
+   "kind": "push",
+   "scene": "pool7",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 129.5,
+   "err": 3.1
+  },
+  {
+   "kind": "coll",
+   "scene": "pool7",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 129.5,
+   "err": -89.5
+  },
+  {
+   "kind": "push",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_27.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 27.0,
+   "err": -2.0
+  },
+  {
+   "kind": "coll",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_27.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 27.0,
+   "err": 74.2
+  },
+  {
+   "kind": "push",
+   "scene": "pool7",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 129.5,
+   "err": 9.5
+  },
+  {
+   "kind": "coll",
+   "scene": "pool7",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 129.5,
+   "err": -4.0
+  },
+  {
+   "kind": "push",
+   "scene": "pool4",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_27.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 27.0,
+   "err": -4.2
+  },
+  {
+   "kind": "push",
+   "scene": "pool7",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 129.5,
+   "err": 5.1
+  },
+  {
+   "kind": "coll",
+   "scene": "pool7",
+   "video": "07_plan_v2/outputs/B2v2/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_129.5__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 129.5,
+   "err": -48.4
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 96.0,
+   "err": -0.3
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 96.0,
+   "err": 0.8
+  },
+  {
+   "kind": "push",
+   "scene": "pool6b",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 140.0,
+   "err": -5.9
+  },
+  {
+   "kind": "coll",
+   "scene": "pool6b",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 140.0,
+   "err": -73.6
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 96.0,
+   "err": 4.4
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 96.0,
+   "err": 27.5
+  },
+  {
+   "kind": "push",
+   "scene": "pool6b",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 140.0,
+   "err": -9.6
+  },
+  {
+   "kind": "coll",
+   "scene": "pool6b",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 140.0,
+   "err": -6.3
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 96.0,
+   "err": 1.8
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_96.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 96.0,
+   "err": 43.4
+  },
+  {
+   "kind": "push",
+   "scene": "pool6b",
+   "video": "09_alt_goal/outputs/B2alt/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 140.0,
+   "err": -0.8
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 110.0,
+   "err": -3.3
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 110.0,
+   "err": 104.0
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 110.0,
+   "err": -1.4
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1.mp4",
+   "given": 110.0,
+   "err": -0.1
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 110.0,
+   "err": -10.9
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "09_alt_goal/outputs/B2orig/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_110.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_2.mp4",
+   "given": 110.0,
+   "err": -24.9
+  },
+  {
+   "kind": "push",
+   "scene": "pool1",
+   "video": "10_learned_planner/videos/outputs/pool1/L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 220.0,
+   "err": -2.8
+  },
+  {
+   "kind": "coll",
+   "scene": "pool1",
+   "video": "10_learned_planner/videos/outputs/pool1/L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_220.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 220.0,
+   "err": 90.1
+  },
+  {
+   "kind": "push",
+   "scene": "pool1",
+   "video": "10_learned_planner/videos/outputs/pool1/L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_223.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 223.0,
+   "err": -4.0
+  },
+  {
+   "kind": "coll",
+   "scene": "pool1",
+   "video": "10_learned_planner/videos/outputs/pool1/L/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_223.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 223.0,
+   "err": 62.5
+  },
+  {
+   "kind": "push",
+   "scene": "pool2",
+   "video": "10_learned_planner/videos/outputs/pool2/L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_44.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 44.0,
+   "err": 4.4
+  },
+  {
+   "kind": "coll",
+   "scene": "pool2",
+   "video": "10_learned_planner/videos/outputs/pool2/L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_44.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 44.0,
+   "err": 43.8
+  },
+  {
+   "kind": "push",
+   "scene": "pool2",
+   "video": "10_learned_planner/videos/outputs/pool2/L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 46.0,
+   "err": 4.8
+  },
+  {
+   "kind": "coll",
+   "scene": "pool2",
+   "video": "10_learned_planner/videos/outputs/pool2/L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 46.0,
+   "err": 13.4
+  },
+  {
+   "kind": "push",
+   "scene": "pool3",
+   "video": "10_learned_planner/videos/outputs/pool3/L/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_235.1__prj_angle_16.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 16.0,
+   "err": 3.3
+  },
+  {
+   "kind": "coll",
+   "scene": "pool3",
+   "video": "10_learned_planner/videos/outputs/pool3/L/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_235.1__prj_angle_16.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 16.0,
+   "err": -77.9
+  },
+  {
+   "kind": "push",
+   "scene": "pool3",
+   "video": "10_learned_planner/videos/outputs/pool3/L/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_235.1__prj_angle_26.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 26.0,
+   "err": -6.7
+  },
+  {
+   "kind": "coll",
+   "scene": "pool3",
+   "video": "10_learned_planner/videos/outputs/pool3/L/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_235.1__prj_angle_26.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 26.0,
+   "err": -37.6
+  },
+  {
+   "kind": "push",
+   "scene": "pool4",
+   "video": "10_learned_planner/videos/outputs/pool4/L/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_26.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 26.0,
+   "err": -10.0
+  },
+  {
+   "kind": "coll",
+   "scene": "pool4",
+   "video": "10_learned_planner/videos/outputs/pool4/L/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_26.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 26.0,
+   "err": 70.2
+  },
+  {
+   "kind": "push",
+   "scene": "pool4",
+   "video": "10_learned_planner/videos/outputs/pool4/L/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_28.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 28.0,
+   "err": -7.6
+  },
+  {
+   "kind": "coll",
+   "scene": "pool4",
+   "video": "10_learned_planner/videos/outputs/pool4/L/step-3000_pool4__prj_coords_0.40_0.31__tgt_coords_0.75_0.55__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_28.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 28.0,
+   "err": 76.6
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "10_learned_planner/videos/outputs/pool5/L/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_162.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 162.0,
+   "err": -3.8
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "10_learned_planner/videos/outputs/pool5/L/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_211.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 211.0,
+   "err": -8.7
+  },
+  {
+   "kind": "push",
+   "scene": "pool6b",
+   "video": "10_learned_planner/videos/outputs/pool6b/L/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_121.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 121.0,
+   "err": -0.4
+  },
+  {
+   "kind": "coll",
+   "scene": "pool6b",
+   "video": "10_learned_planner/videos/outputs/pool6b/L/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_121.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 121.0,
+   "err": 10.9
+  },
+  {
+   "kind": "push",
+   "scene": "pool6b",
+   "video": "10_learned_planner/videos/outputs/pool6b/L/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_132.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 132.0,
+   "err": -7.0
+  },
+  {
+   "kind": "coll",
+   "scene": "pool6b",
+   "video": "10_learned_planner/videos/outputs/pool6b/L/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_132.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 132.0,
+   "err": 66.7
+  },
+  {
+   "kind": "push",
+   "scene": "pool7",
+   "video": "10_learned_planner/videos/outputs/pool7/L/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_128.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 128.0,
+   "err": 4.6
+  },
+  {
+   "kind": "coll",
+   "scene": "pool7",
+   "video": "10_learned_planner/videos/outputs/pool7/L/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_128.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 128.0,
+   "err": -64.9
+  },
+  {
+   "kind": "push",
+   "scene": "pool7",
+   "video": "10_learned_planner/videos/outputs/pool7/L/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_131.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 131.0,
+   "err": 1.6
+  },
+  {
+   "kind": "coll",
+   "scene": "pool7",
+   "video": "10_learned_planner/videos/outputs/pool7/L/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_131.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 131.0,
+   "err": -16.6
+  },
+  {
+   "kind": "push",
+   "scene": "pool8",
+   "video": "10_learned_planner/videos/outputs/pool8/L/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_15.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 15.0,
+   "err": -33.4
+  },
+  {
+   "kind": "coll",
+   "scene": "pool8",
+   "video": "10_learned_planner/videos/outputs/pool8/L/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_15.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 15.0,
+   "err": -70.3
+  },
+  {
+   "kind": "push",
+   "scene": "pool8",
+   "video": "10_learned_planner/videos/outputs/pool8/L/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_324.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 324.0,
+   "err": -3.1
+  },
+  {
+   "kind": "coll",
+   "scene": "pool8",
+   "video": "10_learned_planner/videos/outputs/pool8/L/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_324.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4",
+   "given": 324.0,
+   "err": 29.8
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "15_physics_gf_step30/outputs/pool5/r1_pool5/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_106.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1000.mp4",
+   "given": 106.0,
+   "err": -1.8
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "15_physics_gf_step30/outputs/pool5/r1_pool5/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_106.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1000.mp4",
+   "given": 106.0,
+   "err": -65.2
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "15_physics_gf_step30/outputs/pool5/r1_pool5x/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_113.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1001.mp4",
+   "given": 113.0,
+   "err": -7.8
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "15_physics_gf_step30/outputs/pool5/r1_pool5x/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_113.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1001.mp4",
+   "given": 113.0,
+   "err": 39.5
+  },
+  {
+   "kind": "push",
+   "scene": "pool5",
+   "video": "15_physics_gf_step30/outputs/pool5/r3_pool5/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_98.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1017.mp4",
+   "given": 98.0,
+   "err": -1.7
+  },
+  {
+   "kind": "coll",
+   "scene": "pool5",
+   "video": "15_physics_gf_step30/outputs/pool5/r3_pool5/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.42_0.71__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_98.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1017.mp4",
+   "given": 98.0,
+   "err": 55.1
+  },
+  {
+   "kind": "push",
+   "scene": "pool6b",
+   "video": "15_physics_gf_step30/outputs/pool6b/r2_pool6b/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1010.mp4",
+   "given": 140.0,
+   "err": -16.1
+  },
+  {
+   "kind": "coll",
+   "scene": "pool6b",
+   "video": "15_physics_gf_step30/outputs/pool6b/r2_pool6b/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1010.mp4",
+   "given": 140.0,
+   "err": 15.7
+  },
+  {
+   "kind": "push",
+   "scene": "pool6b",
+   "video": "15_physics_gf_step30/outputs/pool6b/r3_pool6b/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_131.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1018.mp4",
+   "given": 131.0,
+   "err": -3.1
+  },
+  {
+   "kind": "coll",
+   "scene": "pool6b",
+   "video": "15_physics_gf_step30/outputs/pool6b/r3_pool6b/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_131.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1018.mp4",
+   "given": 131.0,
+   "err": 27.2
+  },
+  {
+   "kind": "push",
+   "scene": "pool7",
+   "video": "15_physics_gf_step30/outputs/pool7/r2_pool7/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_141.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1011.mp4",
+   "given": 141.0,
+   "err": -18.5
+  },
+  {
+   "kind": "coll",
+   "scene": "pool7",
+   "video": "15_physics_gf_step30/outputs/pool7/r2_pool7/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_141.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1011.mp4",
+   "given": 141.0,
+   "err": 96.1
+  },
+  {
+   "kind": "push",
+   "scene": "pool8",
+   "video": "15_physics_gf_step30/outputs/pool8/r1_pool8/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_319.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1004.mp4",
+   "given": 319.0,
+   "err": 12.7
+  },
+  {
+   "kind": "coll",
+   "scene": "pool8",
+   "video": "15_physics_gf_step30/outputs/pool8/r1_pool8/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_319.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1004.mp4",
+   "given": 319.0,
+   "err": 100.8
+  },
+  {
+   "kind": "push",
+   "scene": "pool8",
+   "video": "15_physics_gf_step30/outputs/pool8/r3_pool8/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_326.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1020.mp4",
+   "given": 326.0,
+   "err": 6.6
+  },
+  {
+   "kind": "coll",
+   "scene": "pool8",
+   "video": "15_physics_gf_step30/outputs/pool8/r3_pool8/step-3000_pool8__prj_coords_0.52_0.88__tgt_coords_0.79_0.60__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_326.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1020.mp4",
+   "given": 326.0,
+   "err": 22.0
+  },
+  {
+   "kind": "push",
+   "scene": "pool2",
+   "video": "15_physics_gf_step30/outputs/pool2/r1_pool2/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_55.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1005.mp4",
+   "given": 55.0,
+   "err": -5.8
+  },
+  {
+   "kind": "coll",
+   "scene": "pool2",
+   "video": "15_physics_gf_step30/outputs/pool2/r1_pool2/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_55.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1005.mp4",
+   "given": 55.0,
+   "err": 2.9
+  },
+  {
+   "kind": "push",
+   "scene": "pool1",
+   "video": "15_physics_gf_step30/outputs/pool1/r3_pool1/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_229.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1023.mp4",
+   "given": 229.0,
+   "err": -9.1
+  },
+  {
+   "kind": "coll",
+   "scene": "pool1",
+   "video": "15_physics_gf_step30/outputs/pool1/r3_pool1/step-3000_pool1__prj_coords_0.51_0.67__tgt_coords_0.35_0.42__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_229.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1023.mp4",
+   "given": 229.0,
+   "err": -48.6
+  },
+  {
+   "kind": "push",
+   "scene": "pool3",
+   "video": "15_physics_gf_step30/outputs/pool3/r1_pool3/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_32.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1008.mp4",
+   "given": 32.0,
+   "err": -8.6
+  },
+  {
+   "kind": "coll",
+   "scene": "pool3",
+   "video": "15_physics_gf_step30/outputs/pool3/r1_pool3/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_32.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1008.mp4",
+   "given": 32.0,
+   "err": -91.2
+  },
+  {
+   "kind": "push",
+   "scene": "pool3",
+   "video": "15_physics_gf_step30/outputs/pool3/r3_pool3/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_19.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1024.mp4",
+   "given": 19.0,
+   "err": 3.8
+  },
+  {
+   "kind": "coll",
+   "scene": "pool3",
+   "video": "15_physics_gf_step30/outputs/pool3/r3_pool3/step-3000_pool3__prj_coords_0.65_0.41__tgt_coords_0.89_0.59__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_19.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_1024.mp4",
+   "given": 19.0,
+   "err": -178.4
+  }
+ ],
+ "loso": {
+  "pool7": {
+   "goal": {
+    "n": 21,
+    "bias": 4.6,
+    "sd": 41.5,
+    "rms": 66.8
+   },
+   "push": {
+    "n": 37,
+    "bias": -3.3,
+    "sd": 5.5,
+    "rms": 8.4
+   },
+   "coll": {
+    "n": 33,
+    "bias": 22.0,
+    "sd": 66.3,
+    "rms": 66.7
+   }
+  },
+  "pool4": {
+   "goal": {
+    "n": 11,
+    "bias": -20.6,
+    "sd": 57.1,
+    "rms": 76.0
+   },
+   "push": {
+    "n": 38,
+    "bias": -2.3,
+    "sd": 8.1,
+    "rms": 8.7
+   },
+   "coll": {
+    "n": 35,
+    "bias": 2.9,
+    "sd": 60.6,
+    "rms": 62.9
+   }
+  },
+  "pool6b": {
+   "goal": {
+    "n": 19,
+    "bias": 6.6,
+    "sd": 44.0,
+    "rms": 70.1
+   },
+   "push": {
+    "n": 36,
+    "bias": -2.4,
+    "sd": 8.1,
+    "rms": 8.6
+   },
+   "coll": {
+    "n": 33,
+    "bias": 13.4,
+    "sd": 84.2,
+    "rms": 69.6
+   }
+  },
+  "pool5": {
+   "goal": {
+    "n": 19,
+    "bias": 6.6,
+    "sd": 40.0,
+    "rms": 53.8
+   },
+   "push": {
+    "n": 32,
+    "bias": -3.1,
+    "sd": 8.5,
+    "rms": 9.3
+   },
+   "coll": {
+    "n": 30,
+    "bias": 12.2,
+    "sd": 87.9,
+    "rms": 70.2
+   }
+  },
+  "pool8": {
+   "goal": {
+    "n": 18,
+    "bias": 3.8,
+    "sd": 43.5,
+    "rms": 66.1
+   },
+   "push": {
+    "n": 39,
+    "bias": -3.1,
+    "sd": 7.0,
+    "rms": 6.7
+   },
+   "coll": {
+    "n": 35,
+    "bias": 10.9,
+    "sd": 76.5,
+    "rms": 66.4
+   }
+  },
+  "pool2": {
+   "goal": {
+    "n": 19,
+    "bias": 4.6,
+    "sd": 41.5,
+    "rms": 69.6
+   },
+   "push": {
+    "n": 40,
+    "bias": -3.1,
+    "sd": 7.0,
+    "rms": 8.7
+   },
+   "coll": {
+    "n": 36,
+    "bias": 13.3,
+    "sd": 81.8,
+    "rms": 68.4
+   }
+  },
+  "pool1": {
+   "goal": {
+    "n": 20,
+    "bias": 5.6,
+    "sd": 40.8,
+    "rms": 68.3
+   },
+   "push": {
+    "n": 40,
+    "bias": -2.5,
+    "sd": 7.6,
+    "rms": 8.7
+   },
+   "coll": {
+    "n": 36,
+    "bias": 12.2,
+    "sd": 68.7,
+    "rms": 65.9
+   }
+  },
+  "pool3": {
+   "goal": {
+    "n": 20,
+    "bias": 5.6,
+    "sd": 40.8,
+    "rms": 65.9
+   },
+   "push": {
+    "n": 39,
+    "bias": -3.1,
+    "sd": 7.0,
+    "rms": 8.7
+   },
+   "coll": {
+    "n": 35,
+    "bias": 22.0,
+    "sd": 60.0,
+    "rms": 59.3
+   }
+  }
+ }
+}

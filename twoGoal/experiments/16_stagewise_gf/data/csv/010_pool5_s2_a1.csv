@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption,target_start_frame
+010_pool5_s2_a1.png,-1,-1,390,355,-1,18.9,400.0,439,389,-1,832,480,"The cue ball glances off the brown ball and rolls toward the teal ball, and the teal ball stays still until the cue ball reaches it. The cue ball hits the teal ball, which moves to the right. The camera is static.",0

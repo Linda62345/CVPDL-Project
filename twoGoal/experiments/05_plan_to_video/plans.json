@@ -1,0 +1,315 @@
+[
+ {
+  "scene": "pool1",
+  "user_kind": "carom",
+  "sim_kind": "chain",
+  "goal_A": 221.0,
+  "goal_B": 348.3,
+  "push_angle": 219.5,
+  "push_speed": 1.2,
+  "errA": 7.6,
+  "errB": 3.9,
+  "both_ok": true,
+  "robust_margin": -999.0,
+  "max_cushions": 3,
+  "n_feasible": 2,
+  "n_valid": 959,
+  "dirA": 228.6,
+  "dirB": 344.4,
+  "events": [
+   [
+    0.152,
+    0,
+    1
+   ],
+   [
+    2.332,
+    1,
+    2
+   ],
+   [
+    3.692,
+    1,
+    2
+   ]
+  ],
+  "d_cue_px": 129.9,
+  "d_A_px": 1262.0,
+  "F_direct": 60.7,
+  "F_goalA": 300.0,
+  "r_px": 22.0,
+  "caption": "A cue stick strikes the yellow ball once. The yellow ball hits the red ball first, and the red ball moves to the lower left and hits the white ball, which moves to the right. The camera is static."
+ },
+ {
+  "scene": "pool2",
+  "user_kind": "carom",
+  "sim_kind": "carom",
+  "goal_A": 28.5,
+  "goal_B": 118.7,
+  "push_angle": 290.5,
+  "push_speed": 0.8,
+  "errA": 0.6,
+  "errB": 6.7,
+  "both_ok": true,
+  "robust_margin": -999.0,
+  "max_cushions": 1,
+  "n_feasible": 3,
+  "n_valid": 682,
+  "dirA": 29.1,
+  "dirB": 125.4,
+  "events": [
+   [
+    0.666,
+    0,
+    1
+   ],
+   [
+    1.364,
+    0,
+    2
+   ]
+  ],
+  "d_cue_px": 172.8,
+  "d_A_px": 405.8,
+  "F_direct": 111.6,
+  "F_goalA": 300.0,
+  "r_px": 20.5,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball to the upper right of the cue ball first, and the red ball moves to the upper right. Then the cue ball glances off and hits the green ball, which moves to the upper left. The camera is static."
+ },
+ {
+  "scene": "pool3",
+  "user_kind": "carom",
+  "sim_kind": "chain",
+  "goal_A": 24.0,
+  "goal_B": 216.5,
+  "push_angle": 22.5,
+  "push_speed": 1.2,
+  "errA": 9.5,
+  "errB": 4.2,
+  "both_ok": true,
+  "robust_margin": -165.0,
+  "max_cushions": 2,
+  "n_feasible": 2,
+  "n_valid": 569,
+  "dirA": 33.5,
+  "dirB": 212.3,
+  "events": [
+   [
+    0.284,
+    0,
+    1
+   ],
+   [
+    1.712,
+    1,
+    2
+   ]
+  ],
+  "d_cue_px": 177.6,
+  "d_A_px": 650.0,
+  "F_direct": 117.3,
+  "F_goalA": 300.0,
+  "r_px": 15.8,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the yellow ball first, and the yellow ball moves to the upper right and hits the red ball, which moves to the lower left. The camera is static."
+ },
+ {
+  "scene": "pool4",
+  "user_kind": "carom",
+  "sim_kind": "carom",
+  "goal_A": 352.0,
+  "goal_B": 81.9,
+  "push_angle": 26.5,
+  "push_speed": 1.2,
+  "errA": 2.1,
+  "errB": 0.4,
+  "both_ok": true,
+  "robust_margin": 7.1,
+  "max_cushions": 0,
+  "n_feasible": 37,
+  "n_valid": 595,
+  "dirA": 354.1,
+  "dirB": 82.3,
+  "events": [
+   [
+    0.254,
+    0,
+    1
+   ],
+   [
+    0.364,
+    0,
+    2
+   ],
+   [
+    0.712,
+    0,
+    2
+   ],
+   [
+    3.192,
+    0,
+    1
+   ]
+  ],
+  "d_cue_px": 256.8,
+  "d_A_px": 1519.5,
+  "F_direct": 211.2,
+  "F_goalA": 300.0,
+  "r_px": 25.7,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the blue ball first, and the blue ball moves to the right. Then the cue ball glances off and hits the yellow ball, which moves toward the top of the frame. The camera is static."
+ },
+ {
+  "scene": "pool5",
+  "user_kind": "chain",
+  "sim_kind": "chain",
+  "goal_A": 31.0,
+  "goal_B": 28.3,
+  "push_angle": 110.5,
+  "push_speed": 1.2,
+  "errA": 0.6,
+  "errB": 3.1,
+  "both_ok": true,
+  "robust_margin": -999.0,
+  "max_cushions": 1,
+  "n_feasible": 9,
+  "n_valid": 566,
+  "dirA": 30.4,
+  "dirB": 25.2,
+  "events": [
+   [
+    0.284,
+    0,
+    1
+   ],
+   [
+    0.764,
+    1,
+    2
+   ],
+   [
+    2.326,
+    0,
+    1
+   ],
+   [
+    2.59,
+    1,
+    2
+   ]
+  ],
+  "d_cue_px": 236.1,
+  "d_A_px": 54.6,
+  "F_direct": 186.7,
+  "F_goalA": 60.0,
+  "r_px": 21.0,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the brown ball first, and the brown ball moves to the upper right and hits the teal ball, which moves to the upper right. The camera is static."
+ },
+ {
+  "scene": "pool6b",
+  "user_kind": "chain",
+  "sim_kind": "chain",
+  "goal_A": 177.5,
+  "goal_B": 177.4,
+  "push_angle": 120.0,
+  "push_speed": 0.65,
+  "errA": 0.6,
+  "errB": 3.3,
+  "both_ok": true,
+  "robust_margin": -165.0,
+  "max_cushions": 1,
+  "n_feasible": 11,
+  "n_valid": 835,
+  "dirA": 178.1,
+  "dirB": 174.1,
+  "events": [
+   [
+    0.38,
+    0,
+    1
+   ],
+   [
+    1.39,
+    1,
+    2
+   ]
+  ],
+  "d_cue_px": 184.9,
+  "d_A_px": 184.8,
+  "F_direct": 126.0,
+  "F_goalA": 125.9,
+  "r_px": 22.8,
+  "caption": "Another cue stick strikes the white cue ball once. The cue ball hits the green ball on the left first, and the green ball moves to the left and hits the black ball, which moves to the left. The cue stick lying on the table stays still. The camera is static."
+ },
+ {
+  "scene": "pool7",
+  "user_kind": "chain",
+  "sim_kind": "chain",
+  "goal_A": 159.5,
+  "goal_B": 159.5,
+  "push_angle": 129.5,
+  "push_speed": 0.5,
+  "errA": 0.6,
+  "errB": 0.6,
+  "both_ok": true,
+  "robust_margin": 1.1,
+  "max_cushions": 0,
+  "n_feasible": 21,
+  "n_valid": 419,
+  "dirA": 158.9,
+  "dirB": 160.1,
+  "events": [
+   [
+    0.592,
+    0,
+    1
+   ],
+   [
+    1.03,
+    1,
+    2
+   ]
+  ],
+  "d_cue_px": 138.2,
+  "d_A_px": 71.0,
+  "F_direct": 70.6,
+  "F_goalA": 60.0,
+  "r_px": 14.9,
+  "caption": "A cue stick strikes the white cue ball next to the player's hand once. The cue ball hits the yellow ball first, and the yellow ball moves to the left and hits the red ball, which moves to the left. The camera is static."
+ },
+ {
+  "scene": "pool8",
+  "user_kind": "chain",
+  "sim_kind": "chain",
+  "goal_A": 215.3,
+  "goal_B": 215.3,
+  "push_angle": 16.0,
+  "push_speed": 0.5,
+  "errA": 0.5,
+  "errB": 1.2,
+  "both_ok": true,
+  "robust_margin": -165.0,
+  "max_cushions": 2,
+  "n_feasible": 7,
+  "n_valid": 2012,
+  "dirA": 215.8,
+  "dirB": 214.1,
+  "events": [
+   [
+    0.556,
+    0,
+    1
+   ],
+   [
+    1.298,
+    1,
+    2
+   ]
+  ],
+  "d_cue_px": 313.6,
+  "d_A_px": 305.0,
+  "F_direct": 278.6,
+  "F_goalA": 268.4,
+  "r_px": 47.8,
+  "caption": "A cue stick strikes the white cue ball once. The cue ball hits the red ball first, and the red ball moves to the lower left and hits the yellow ball, which moves to the lower left. The camera is static."
+ }
+]

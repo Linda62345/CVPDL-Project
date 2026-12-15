@@ -1,0 +1,11 @@
+{
+ "csv": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/15_physics_gf_step30/data/csv/b3_pool3.csv",
+ "seed": 3023,
+ "output_dir": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/15_physics_gf_step30/outputs_both/pool3/b3_pool3",
+ "preview_steps": [
+  30
+ ],
+ "mode": "check",
+ "check_cmd": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/goal-force/venv/bin/python /service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/15_physics_gf_step30/check_step30.py {preview} pool3",
+ "finished": "2026-12-10 10:40:52"
+}

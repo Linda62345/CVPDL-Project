@@ -1,0 +1,37 @@
+<section id="gfwm" style="gap:26px;">
+<div class="head">
+<p class="eyebrow">GF WORLD MODEL · 實驗 11（1/2）</p>
+<h2>做一個「模仿 Goal Force」的模擬器</h2>
+</div>
+<div class="card hl in" style="--i:0">
+<p style="color:#16211C;"><b>為什麼：</b>05、07、10 的模擬器演的是<b>真實撞球</b>，但 Goal Force 不照物理演。模擬器說會成功的推法，影片常常失敗（例如 pool4）。所以 11 改成：從 Goal Force <b>自己生成的影片</b>量出它的規則，照這些規則做模擬器。</p>
+</div>
+<div class="flow in" style="--i:1">
+<div class="card">
+<h3>1. 追蹤</h3>
+<p>拿 53 支已經生成好的直接力影片，追蹤每顆球每一幀的位置</p>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card">
+<h3>2. 量規則</h3>
+<p>Goal Force 裡的球實際怎麼動（見下表）</p>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card">
+<h3>3. 模擬</h3>
+<p>輸入「推的方向 ＋ caption」，照規則隨機模擬幾百次，數幾次「先撞 A、B 再被撞」→ 成功機率</p>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card">
+<h3>4. 規劃</h3>
+<p>推的方向每 1° 試一次，caption 寫你的目標方向，選機率最高的交給 Goal Force</p>
+</div>
+</div>
+<table class="t in" style="--i:2; font-size:24px;">
+<tr><th style="width:44%">量到的規則（53 支影片）</th><th style="width:30%">Goal Force</th><th>真實物理</th></tr>
+<tr><td>母球照推的方向走</td><td>誤差中位數 3°</td><td>一樣</td></tr>
+<tr><td>推歪了，母球還是會轉彎去撞 A（「吸附」）</td><td>10 支裡 5 支</td><td>不會</td></tr>
+<tr><td><b>A 被撞後往 caption 寫的方向走</b></td><td><b>74%</b>（45° 以內）</td><td>照撞擊方向只有 53%</td></tr>
+</table>
+<aside>（約 30 秒）前面的規劃器都假設影片模型照真實撞球演，但它不是，所以模擬器說會成功的推法，影片常常失敗。實驗 11 換個想法：把 Goal Force 當成一個物理規則不一樣的世界，從它自己生成的 53 支影片裡追蹤球的位置，量出它的規則。量到最重要的一條是：A 被撞後往哪走，主要跟著 caption 寫的方向，而不是物理的撞擊方向；另外母球推歪了還會轉彎去撞 A。我們把這些規則做成模擬器：給它推的方向和 caption，它隨機模擬幾百次，估成功機率。規劃時每 1 度試一次，選機率最高的推法交給 Goal Force。</aside>
+</section>

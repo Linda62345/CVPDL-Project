@@ -1,0 +1,15 @@
+# ---- 不進 git ----
+# ViewForce 原 repo（同學的 repo，自己 clone：見 README）
+/ViewForce/
+# ViewForce 的 3D 模型檔（照片權利限私人研究交接，不公開）；取得方式見 README
+*.glb
+*.zip
+# 舊版／暫存輸出（已被 glb_fixed/、glb_raw/ 取代）
+runs/replay/share/
+runs/replay/glb/
+runs/replay/orbit/
+runs/replay/multiview/
+# 檢視器用的影片複本（原檔在 twoGoal/experiments/17_learned_alt_plan/outputs）
+runs/replay/viewer/videos/
+# 根目錄 .gitignore 會擋掉所有 models/，這裡放行重播用的 json
+!runs/replay/viewer/models/

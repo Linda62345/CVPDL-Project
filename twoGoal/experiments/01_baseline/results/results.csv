@@ -1,0 +1,33 @@
+scene,arrow,caption,cue_moves_first,A_hit_by_cue,A_dir_ok,B_hit_by_A,B_dir_ok,both_ok,cue_hits_B_directly,artifact,note
+pool1,arrowA,goal,1,0.5,0,0,0,0,0,duplicate+vanish,黃球分裂成兩顆；碰到紅球但紅球幾乎不動；最後三顆球全部消失
+pool1,arrowB,goal,1,0,0,0,0,0,0,vanish,黃球直接往右走、出框消失，紅白都沒動
+pool2,arrowA,goal,1,1,0,0,0,0,0,merge,白球撞紅球後兩顆融合成一顆
+pool2,arrowB,goal,1,0,-,0,0,0,1,,母球跳過紅球直接去撞綠球(B)，綠球幾乎不動
+pool3,arrowA,goal,1,1,1,0,0,0,0,vanish,黃球往右上走對；撞完後母球消失；紅球沒被撞
+pool3,arrowB,goal,1,1,1,0,0,0,0,,黃球往右上走對，母球反彈往左上，但沒碰到紅球
+pool4,arrowA,goal,1,1,1,0,0,0,0,stick,藍球往右(偏右上)；白藍黏在一起移動；黃球沒被撞
+pool4,arrowB,goal,1,0,-,0,0,0,1,duplicate,白球分裂成兩顆；其中一顆直接去撞黃球(B)，黃球幾乎不動
+pool5,arrowA,goal,1,0,0,0,0,0,0,vanish,白球沒碰到咖啡球；藍綠球沒被碰卻自己往右走，最後消失
+pool5,arrowB,goal,1,0,-,0,1,0,1,,母球跳過咖啡球直接撞藍綠球(B)，B 往右沿顆星走(方向大致對)
+pool6b,arrowA,goal,1,1,1,0,0,0,0,stick,綠球被撞往左一點；白綠黏在一起；黑球沒被撞
+pool6b,arrowB,goal,1,0,0,0,0,0,0,duplicate,白球分裂成兩顆往反方向出框，沒有任何碰撞
+pool7,arrowA,goal,0,0,1,1,0.5,0,0,,母球完全沒動；黃球自己往左上走去碰紅球，紅球往左
+pool7,arrowB,goal,0,0,0,0,0,0,0,vanish,母球沒動；黃球自己往左沿顆星走出框；紅球沒動
+pool8,arrowA,goal,0,0,1,0,0,0,0,hallucinated_stick,畫面外憑空出現球桿直接打紅球，紅球往左下(方向對)；母球沒去撞
+pool8,arrowB,goal,1,0,-,0,1,0,1,,母球跳過紅球直接撞黃球(B)，黃球往下出框(方向大致對)
+pool1,arrowA,order,1,1,0,0,0,0,0,,黃球撞到紅球，紅球往左下(錯)，黃球反彈；白球沒被撞
+pool1,arrowB,order,1,0,0,0,0,0,0,vanish,同 goal 版：黃球往右出框，紅白都沒動
+pool2,arrowA,order,1,1,0,0,0,0,0,stick,白紅黏在一起往右漂；綠球沒被撞
+pool2,arrowB,order,1,1,0.5,0.5,0,0,0,,最接近成功：白先撞紅(紅往上一點)，再跑到綠球旁；綠球有沒有被撞看不清楚
+pool3,arrowA,order,1,1,0,0,0,0,0,vanish,黃球被撞但往左上(錯)；母球出框消失
+pool3,arrowB,order,1,0,-,0,0,0,1,,母球先去紅球(B)，順序相反；紅球往上(錯)
+pool4,arrowA,order,1,1,1,0,0,0,0,,藍球往右(對)；白球繼續往右上去撞咖啡球(錯的球)；黃球沒被撞
+pool4,arrowB,order,1,0,-,0,0,0,1,,母球直接撞黃球(B)，黃球幾乎不動
+pool5,arrowA,order,1,0.5,0,0,0,0,0,hallucinated_stick,白球靠近咖啡/藍綠球，接觸不清楚；中途出現多的球桿
+pool5,arrowB,order,1,0.5,0,0.5,0,0,0,hallucinated_stick,白球擦過咖啡球後到藍綠球旁，兩顆目標球都幾乎沒動；出現多的球桿
+pool6b,arrowA,order,1,1,1,0,0,0,0,,綠球被撞往左上(對)，但沒有打中黑球
+pool6b,arrowB,order,1,0,-,0,0,0,1,pass_through,母球穿過/繞過綠球直接停到黑球旁，黑球不動
+pool7,arrowA,order,0,0,1,1,0,0,0,duplicate,母球沒動；黃球自己去碰紅球，之後黃紅重疊、疑似分裂
+pool7,arrowB,order,0,0,0,0,0,0,0,duplicate,母球沒動；黃球分裂成兩顆
+pool8,arrowA,order,1,1,0,0,0,0,0,texture,白球碰到紅球，紅球往右(錯)；白球上冒出數字花紋
+pool8,arrowB,order,1,0,-,0,1,0,1,,母球跳過紅球直接撞黃球(B)，黃球往下出框

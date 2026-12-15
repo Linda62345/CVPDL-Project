@@ -1,0 +1,29 @@
+<section id="plannerflow">
+<div class="head">
+<p class="eyebrow">PLANNER → GOAL FORCE · 實驗 05、07、09、10、11</p>
+<h2>先規劃好怎麼推，再交給模型</h2>
+</div>
+<div class="cols2">
+<div class="card in" style="--i:0">
+<h3>Direction：只給一個力</h3>
+<ul class="pts">
+<li><b>直接力</b>放在母球，角度 = 規劃出的推法（主要做法）</li>
+<li>或<b>目標力</b>放在 A，角度 = 模擬出的 A 方向</li>
+</ul>
+<p class="small">模型看不到 θA、θB，只看到「怎麼推」</p>
+</div>
+<div class="card in" style="--i:1">
+<h3>Prompt：寫模擬出的結果</h3>
+<p><b>開侖</b>：…and A moves {dirA}. Then the cue ball glances off and hits B, which moves {dirB}.</p>
+<p><b>接力</b>：The cue ball hits A first, and A moves {dirA} and hits B, which moves {dirB}.</p>
+</div>
+</div>
+<table class="t in" style="--i:2">
+<tr><th style="width:18%">實驗</th><th>推法從哪來</th></tr>
+<tr><td>05 / 07</td><td>2D 物理模擬器窮舉（07 改成影片的尺度）</td></tr>
+<tr><td>09</td><td>目標做不到時，先在模擬器裡找<b>最近、做得到</b>的一組目標，再用 07 的方法規劃</td></tr>
+<tr><td>10</td><td>學出來的規劃器</td></tr>
+<tr><td>11</td><td>從生成影片量出的「Goal Force 物理」；caption 直接寫我們的目標方向</td></tr>
+</table>
+<aside>（約 25 秒）既然模型不會自己推理，我們就先在電腦裡規劃好怎麼推，再交給 Goal Force。給模型的只有一個力，大多是推母球的直接力，caption 寫模擬出來的打法和方向。05、07 用物理模擬器；09 是當你的目標根本做不到時，先把目標換成最接近、而且做得到的一組，再用同樣的方法規劃，pool5 就是這樣第一次成功；10 用學出來的規劃器，11 改用從生成影片量出來的規則。08 是用同樣的輸入重跑來驗證，所以這裡不另外列。</aside>
+</section>

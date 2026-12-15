@@ -1,0 +1,7 @@
+{
+ "stop": true,
+ "early": true,
+ "early_d": 11.2,
+ "onset_hitter": -1,
+ "onset_target": 12
+}

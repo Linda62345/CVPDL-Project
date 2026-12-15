@@ -1,0 +1,11 @@
+{
+ "csv": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/data/csv/002_pool7_s1_a2.csv",
+ "seed": 16002,
+ "output_dir": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/outputs/pool7/002_pool7_s1_a2",
+ "preview_steps": [
+  30
+ ],
+ "mode": "check",
+ "check_cmd": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/goal-force/venv/bin/python /service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/check16.py {preview} /service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/16_stagewise_gf/outputs/pool7/002_pool7_s1_a2/spec.json",
+ "finished": "2026-12-10 19:18:55"
+}

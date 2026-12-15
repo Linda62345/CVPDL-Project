@@ -1,0 +1,25 @@
+<section id="twodots" style="gap:32px;">
+<div class="head">
+<p class="eyebrow">MERGE TWO ROWS · 實驗 02、03</p>
+<h2>兩列 CSV 怎麼合成一個控制訊號</h2>
+</div>
+<img class="in" style="--i:0; width:1664px; height:317px; object-fit:contain; border-radius:12px;" src="/_blob/6d08552cdfd9f1115d382318b05393d1" alt="pool8 合併後的控制訊號：第 0、40、80 幀，兩個黃色光點分別從紅球和黃球出發，同時往左下移動">
+<p class="small in" style="--i:1">實驗 02 pool8 實際送進模型的控制訊號（黃色＝光點）。第 0 幀兩個光點分別在紅球 A、黃球 B 上，之後同時往左下走。</p>
+<div class="flow in" style="--i:2">
+<div class="card">
+<h3>1. 寫兩列</h3>
+<p>一列 CSV 只有一個 target 座標 → 第 1 列光點在 A、第 2 列在 B</p>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card">
+<h3>2. 各畫一段</h3>
+<p>每列各自畫成 81 幀的光點影片 ①、②（黑底＋一個亮點）</p>
+</div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="card hl">
+<h3>3. 疊起來</h3>
+<p>clamp(① + ②, 0, 1)：逐像素相加，用第 1 列的照片和 caption 生成一支</p>
+</div>
+</div>
+<aside>（約 25 秒）實驗 02 要同時給兩支箭頭。CSV 一列只有一個 target 座標，只能放一個目標光點，所以我們寫兩列：第一列光點在 A，第二列在 B。推論程式先把每一列各自畫成光點影片，都是黑底加一個亮點；再用 merge_rows 逐像素相加，超過 1 的截成 1，就變成一段有兩個光點的影片，用第一列的照片和 caption 生成。上面這張就是 pool8 實際送進模型的訊號：第 0 幀兩個光點在紅球和黃球上，之後一起往左下走。03 一樣這樣合併，只把 caption 換成寫路徑。</aside>
+</section>
