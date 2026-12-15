@@ -437,8 +437,8 @@
   "errB": 54.6,
   "dir45": 0,
   "dir20": 0,
-  "user": "",
-  "final": 1,
+  "user": "fail",
+  "final": 0,
   "file": "01_baseline/outputs/order/step-3000_pool5__prj_coords_0.48_0.19__tgt_coords_0.53_0.81__prj_mass_-1.0__tgt_mass_-1.0__prj_force_-1.0__prj_angle_-1.0__tgt_indirect_force_100.0__tgt_indirect_angle_28.3__seed_0.mp4"
  },
  {
@@ -1219,7 +1219,7 @@
   "errB": null,
   "dir45": 0,
   "dir20": 0,
-  "user": "",
+  "user": "fail",
   "final": 0,
   "file": "05_plan_to_video/outputs/B2/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_126.0__prj_angle_120.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },
@@ -1623,7 +1623,7 @@
   "A_contact": 0,
   "B_hit": 0,
   "B_moved": 0,
-  "errA": 118.0,
+  "errA": 117.6,
   "errB": null,
   "dir45": 0,
   "dir20": 0,
@@ -1865,7 +1865,7 @@
   "errB": null,
   "dir45": 0,
   "dir20": 0,
-  "user": "",
+  "user": "fail",
   "final": 0,
   "file": "09_alt_goal/outputs/B2alt/step-3000_pool6b__prj_coords_0.52_0.32__tgt_coords_0.35_0.66__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_140.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },
@@ -2171,8 +2171,8 @@
   "errB": 24.0,
   "dir45": 1,
   "dir20": 0,
-  "user": "",
-  "final": 1,
+  "user": "fail",
+  "final": 0,
   "file": "10_learned_planner/videos/outputs/pool7/L/step-3000_pool7__prj_coords_0.60_0.60__tgt_coords_0.46_0.85__prj_mass_-1.0__tgt_mass_-1.0__prj_force_391.4__prj_angle_128.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4"
  },
  {
@@ -2202,7 +2202,7 @@
   "B_hit": 1,
   "B_moved": 1,
   "errA": 12.5,
-  "errB": 51.3,
+  "errB": 52.2,
   "dir45": 0,
   "dir20": 0,
   "user": "success",

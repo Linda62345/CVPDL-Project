@@ -94,6 +94,11 @@ def judge(video, C, A, B, thA, thB, r):
     tr = track_multi(video, [C, A, B], r)
     if tr is None:
         return None
+    return judge_tracks(tr, thA, thB, r)
+
+
+def judge_tracks(tr, thA, thB, r):
+    """judge() 的後半：已經有三顆球的軌跡（track_multi 的輸出）時直接判斷，不用再追蹤一次（12 用）。"""
     pc, pa, pb = tr
     oc, oa, ob = onset(pc), onset(pa), onset(pb)
     dA, distA = direction(pa, oa)
