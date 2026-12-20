@@ -33,7 +33,7 @@
     - B 被撞出去的方向。
 - 這些模擬結果就是兩個 network 的標準答案。
 
-**Network 1：neural world model（學「推下去會發生什麼」）**
+**Network 1：forward model（學「推下去會發生什麼」）**
 - **Input**：
   - scene features：三顆球的位置、半徑、兩兩之間的方向和距離；
   - 一種推法：方向相對於「母球 → A」連線的角度，用 48 階 Fourier features 表示，加上絕對方向和力道。
@@ -43,7 +43,7 @@
 - **Training**：每個 batch 1024 筆，一半從有效的推法抽、一半隨機抽（有效的推法很少，這樣才學得到）。AdamW，learning rate 1e-3（one-cycle），60k 步。
 - **Test**：有效與否的 AUC 0.997；A direction error 的 median 2.0°，B 方向 6.9°。
 
-**Network 2：policy network（直接從目標猜推法）**
+**Network 2：inverse model（直接從目標猜推法）**
 - **Input**：scene features + 兩個目標方向 θA、θB。
 - **Architecture**：4 層 MLP（width 1024）。
 - **Output**：3600 種推法的 probability distribution，和「這組目標做得到」的機率。
@@ -59,8 +59,8 @@
   - 取機率最高的前 20 種推法，再交給 simulator 驗證，91% 的查詢找得到正確推法；前 50 種則是 98%。
 
 **在這個實驗怎麼用**
-- policy network 讀「照片上的球位置 + 使用者的 θA、θB」，取機率最高的前 200 種推法。
-- world model 預測 3600 種推法的結果，把它預測「有效、而且不碰邊」的推法也加進來。
+- inverse model 讀「照片上的球位置 + 使用者的 θA、θB」，取機率最高的前 200 種推法。
+- forward model 預測 3600 種推法的結果，把它預測「有效、而且不碰邊」的推法也加進來。
 
 兩份合起來就是候選名單。這一步只是縮小範圍：network 有誤差，而且訓練時允許碰邊 2 次，所以名單裡還是可能有會碰邊的推法，下一步要用幾何重新檢查。
 
@@ -158,13 +158,14 @@ Goal Force 不會完全照給的方向走（見第 3 節），所以每個 θ �
   - 白線 = 規劃的路徑；
   - 橘色箭頭 = 規劃的 B 方向。
 - 結果：`results/summary17.md`、`results/bo17_trials.jsonl`、`results/bo17_dirs.jsonl`。
+- verifier 省下的 GPU 時間：`python timing17.py` → `results/timing17.md`（讀 `outputs/*/*/timings.jsonl`）。
 
 ### 8.1 用到其他實驗的程式
 實驗 17 沒有重寫已經在前面實驗做好、驗證過的部分，直接 import，所以前後實驗的 tracking、caption、模擬器都是同一套，結果可以互相比較。要跑 17，下面這些資料夾都要在。
 
 | 來源 | 用到的東西 | 為什麼用 |
 |---|---|---|
-| `../10_learned_planner/` | `models.py`（`Policy`、`WorldModel`）、`gen_data.py`（2D billiards simulator）、`ckpt/policy.pt`、`ckpt/world.pt` | 2.1 節的兩個 network 就是實驗 10 訓練的；simulator 用來驗證 network 挑出的推法。`ckpt/` 不在 git 裡，要另外拿。 |
+| `../10_learned_planner/` | `models.py`（`Policy` = inverse model、`WorldModel` = forward model）、`gen_data.py`（2D billiards simulator）、`ckpt/policy.pt`、`ckpt/world.pt` | 2.1 節的兩個 network 就是實驗 10 訓練的；simulator 用來驗證 network 挑出的推法。`ckpt/` 不在 git 裡，要另外拿。 |
 | `../16_stagewise_gf/` | `seg.py`（場景座標、tracking、方向、提早動檢查）、`analyze.py`（`b_done`：B 有沒有被撞到） | 8 個場景的球位置和 automatic verifier 的判斷沿用 16，不另寫一份。 |
 | `../15_physics_gf_step30/` | `physics.py`（`caption_for`、`nearest_word`） | 4 節的 prompt 用 15 的 caption 寫法（方向轉成文字）。 |
 | `../08_verify_loop/` | `verifier.py`（`track_multi`、`onset`，由 `seg.py` 呼叫） | 三顆球的 tracking 和「什麼時候開始動」都是 08 的 verifier。 |

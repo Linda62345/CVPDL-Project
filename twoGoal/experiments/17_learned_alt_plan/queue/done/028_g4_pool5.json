@@ -1,0 +1,11 @@
+{
+ "csv": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/17_learned_alt_plan/data/csv/g4_pool5.csv",
+ "seed": 17028,
+ "output_dir": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/17_learned_alt_plan/outputs/pool5/g4_pool5",
+ "preview_steps": [
+  30
+ ],
+ "mode": "check",
+ "check_cmd": "/service/baeir0/linda623458/CVPDL/project/CVPDL-Project/goal-force/venv/bin/python /service/baeir0/linda623458/CVPDL/project/CVPDL-Project/twoGoal/experiments/17_learned_alt_plan/check17.py {preview} pool5",
+ "finished": "2026-12-17 15:32:37"
+}

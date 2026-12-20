@@ -523,12 +523,37 @@
 - 補充：g2_pool8 = 成功（使用者已看）。
 
 ## 2026-12-14 ViewForce（全視角）第 1 步：試我們的照片
-- 使用者要把 twoGoal 和同學的 ViewForce（github.com/XintiWu/ViewForce，clone 到 twoGoalView/ViewForce）結合成「全視角」。
-- 第 1 步：用 ViewForce 的 photo_to_billiards（CPU、無權重）解析 8 張原始照片 → twoGoalView/runs/photo_parse_v1/。
+- 使用者要把 twoGoal 和同學的 ViewForce（github.com/XintiWu/ViewForce，clone 到 twoGoal/twoGoalView/ViewForce）結合成「全視角」。
+- 第 1 步：用 ViewForce 的 photo_to_billiards（CPU、無權重）解析 8 張原始照片 → twoGoal/twoGoalView/runs/photo_parse_v1/。
 - 結果：只有 pool3 的桌面四邊形大致正確；pool2 偵測不到桌布；pool1、pool7 四邊形錯；pool4、5、6b、8 是近拍，桌子四個角不在畫面內，相機無法從桌面形狀估計。
-- 12/14：ViewForce 的 `review/orbit-dual-view-eight` branch 已有我們 8 張照片的 3D 模型（scene_01–08，VGGT + 手標球心校正），但沒有原照片相機的 K、R。使用者選方法 2：用模型球心 ↔ 我們標的 C、A、B 反推相機（twoGoalView/runs/vf_scenes/）。8 張疊圖都對得上（C、A、B 誤差 0.2–7 px）；pool1 的黃球被 ViewForce 移動過，已依照片移回。
+- 12/14：ViewForce 的 `review/orbit-dual-view-eight` branch 已有我們 8 張照片的 3D 模型（scene_01–08，VGGT + 手標球心校正），但沒有原照片相機的 K、R。使用者選方法 2：用模型球心 ↔ 我們標的 C、A、B 反推相機（twoGoal/twoGoalView/runs/vf_scenes/）。8 張疊圖都對得上（C、A、B 誤差 0.2–7 px）；pool1 的黃球被 ViewForce 移動過，已依照片移回。
 - 使用者確認：重播的是 twoGoal（Goal Force）影片的球路，ViewForce 只提供桌子、球的 3D 模型和相機。
-- 12/14：全視角重播 v1（twoGoalView/runs/replay/）：實驗 17 的 5 支影片追蹤 → 原照片座標 → 3D 桌面，ViewForce 檢視器改成可選這 5 支、和原 Goal Force 影片同步播放、有「原照方位」。已知問題：球出畫面後追蹤卡住、g1_pool1 C 追蹤跳動、遠端誤差放大；伺服器沒有瀏覽器，頁面未實測。
-- 12/15：使用者沒辦法開網頁（連結、本機伺服器），改成輸出 2×2 多視角 mp4（twoGoalView/runs/replay/multiview/）：原 Goal Force 影片、原照片相機的 3D（同裁切、可逐點對照）、俯視、側面。球出畫面後改用物理外插。只用 CPU。使用者看過追蹤檢查影片，覺得追蹤得滿好。
-- 12/15：使用者要 3D 環繞影片，兩種都要（邊播邊轉、先轉再播）→ twoGoalView/runs/replay/orbit/，5 支 × 2 種。使用者說有些影片有瑕疵，之後再討論。
-- 12/15：改用 ViewForce 的 GLB 模型重新輸出（無頭 Chromium + CPU 軟體繪圖）→ twoGoalView/runs/replay/glb/（5 支 × 環繞兩種 + 2×2）。
+- 12/14：全視角重播 v1（twoGoal/twoGoalView/runs/replay/）：實驗 17 的 5 支影片追蹤 → 原照片座標 → 3D 桌面，ViewForce 檢視器改成可選這 5 支、和原 Goal Force 影片同步播放、有「原照方位」。已知問題：球出畫面後追蹤卡住、g1_pool1 C 追蹤跳動、遠端誤差放大；伺服器沒有瀏覽器，頁面未實測。
+- 12/15：使用者沒辦法開網頁（連結、本機伺服器），改成輸出 2×2 多視角 mp4（twoGoal/twoGoalView/runs/replay/multiview/）：原 Goal Force 影片、原照片相機的 3D（同裁切、可逐點對照）、俯視、側面。球出畫面後改用物理外插。只用 CPU。使用者看過追蹤檢查影片，覺得追蹤得滿好。
+- 12/15：使用者要 3D 環繞影片，兩種都要（邊播邊轉、先轉再播）→ twoGoal/twoGoalView/runs/replay/orbit/，5 支 × 2 種。使用者說有些影片有瑕疵，之後再討論。
+- 12/15：改用 ViewForce 的 GLB 模型重新輸出（無頭 Chromium + CPU 軟體繪圖）→ twoGoal/twoGoalView/runs/replay/glb/（5 支 × 環繞兩種 + 2×2）。
+- 12/16：使用者回報 3D 重播有偷跑（A/B 在母球碰到前就動）、pool4 球掉出桌外。查證：2D 追蹤沒問題，是低角度相機下 2D 看起來碰到、3D 其實沒碰到（Goal Force 的假碰撞），加上斜角深度誤差。做兩版：忠實版（標出假碰撞的間距，報告用）、修正版（碰撞對齊、留在桌內，展示用）。5 支裡有 6 次假碰撞（g1_pool1 C→A 差 7.2 個半徑最誇張；g2_pool8 兩次都是真碰撞）。
+- 12/16：twoGoalView 推上 GitHub（不含 ViewForce clone 和 .glb 模型），之後移到 twoGoal/twoGoalView/，merge 進 main。
+- 12/16：使用者提出新 baseline（預定實驗 18，尚未跑，等 GPU 空出來、使用者說可以再跑）：實驗 17 的 5 支成功影片（g1_pool1、g2_pool2、g1_pool8、g2_pool8、g1_pool4），原 Goal Force、不規劃，一支 goal force 箭頭（力道 400）放在 A（角度 = 使用者 input θA）或放在 B（角度 = θB），caption 完全照抄成功影片，seed 同成功影片；5 × 2 = 10 支，約 6 小時 GPU。目的：caption 一樣好時，規劃器的角度有沒有差。
+
+## 2026-12-17 10:19 實驗 17 繼續跑（剩 13 支，從 g3_pool5 開始）
+- 目的：跑完 32 支，才能算第 30 步預覽 verifier（提早停止）到底省了多少 GPU 時間。不含新 baseline（實驗 18）。
+- 開跑前 GPU 上同學的程式已自己結束，GPU 空的，只有實驗 17 在跑，計時不受干擾。
+- 前 19 支的計時（bo17_trials.jsonl 的 sec）：第 30 步被停掉的 12 支平均 1383 秒（約 23 分）；跑完整支的 6 支平均 2216 秒（約 37 分）；第 1 支 3350 秒含載入模型，不算。每停掉一支約省 834 秒（約 14 分，38%）。
+- g3_pool5 重新選的是 θ 154°、P4（暫停前選的是 151°、P4）：plan17 的成功機率抽樣用整個程式共用的亂數（seed 17），重新啟動後亂數狀態不同，物理成功機率差一點（0.912 → 0.932），所以角度差 3°。不影響實驗設計。
+
+## 2026-12-17 17:44 實驗 17 跑完（32/32）
+- 今天 13 支：自動成功 g3_pool8、g3_pool1、g4_pool6b（pool6b 第一次）、g4_pool8、g4_pool1；跑完但自動失敗 g3_pool5、g4_pool5、g4_pool2；第 30 步停掉 g3_pool2、g3_pool3、g4_pool7、g4_pool4、g4_pool3。都等使用者標記。
+- 32 支：整支跑完 14、第 30 步停掉 18。verifier 共省 4.09 小時 GPU（沒有 verifier 要 19.74 小時，實際 15.65 小時，省 20.7%；每停一支省 13.7 分、37.6%）。細節：17_learned_alt_plan/results/timing17.md。
+- 停掉的 18 支沒跑完，誤殺率未知；要知道就得挑幾支完整重跑。
+
+## 2026-12-17 兩個網路改名：forward model / inverse model
+- 使用者覺得 world model、policy network 聽起來太大。改名：神經 world model → **forward model**（推法 → 結果），規劃網路 / policy network → **inverse model**（目標 → 推法）。
+- 改了 10、15、17 的 README 和說明、GUIDE、SUCCESS_VIDEOS、presentation、report 講稿。程式裡的類別和檔名（`Policy`、`WorldModel`、`ckpt/policy.pt`、`ckpt/world.pt`）不改，免得舊程式壞掉。
+- 實驗 11 的 GF-WM（Goal Force 校正版 world model）和計劃書、discussion_log 裡的 world model 是別的東西或歷史紀錄，不改。
+
+## 2026-12-20 釐清：模擬器推母球，Goal Force 只收到 A 的 goal force
+- 使用者問：為什麼模擬器對母球施力，Goal Force 卻對 A 施力？查證屬實：17 的 CSV 母球力、角度、質量都是 −1；Goal Force 遇到力 = −1 會關掉直接力那層（unified_dataset.py:784），質量 −1 不畫母球位置，控制訊號只有 A 的 goal force 光點。母球先動只靠 Goal Force 的訓練（goal force = 被撞才動）和 prompt。
+- 32 支中 11 支 A 先動（母球離 A 5–15 個半徑）；P2（寫「母球馬上滾」）8 支裡 4 支 A 先動。
+- 更正我之前的說法：程式上可以同時給 direct force 和 goal force；但 repo 的訓練腳本遮掉兩者的機率各 0.5（總和 1），兩個力都有的訓練樣本一定會被遮掉一個，模型沒看過兩個一起給（假設權重是照這個設定訓練的）。
+- 使用者決定先不做「同時給兩個力」的實驗；說明加進 report/talk_exp17_2min.md 第 4 節開頭和 Q&A。

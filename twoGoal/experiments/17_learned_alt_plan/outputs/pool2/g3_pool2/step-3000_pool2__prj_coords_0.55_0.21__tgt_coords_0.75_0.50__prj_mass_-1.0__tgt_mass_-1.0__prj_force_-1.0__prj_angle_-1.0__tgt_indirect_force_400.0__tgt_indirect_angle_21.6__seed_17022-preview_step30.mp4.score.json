@@ -1,0 +1,9 @@
+{
+ "stop": true,
+ "score": -1.0,
+ "seq_ok": false,
+ "early_A": false,
+ "early_A_d": null,
+ "early_B": false,
+ "B_hit_d": null
+}
