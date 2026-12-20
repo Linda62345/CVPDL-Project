@@ -5,5 +5,14 @@
   "r3_pool3": 1,
   "g1_pool6b": 1,
   "g1_pool8": 1,
-  "g1_pool2": 1
+  "g1_pool2": 1,
+  "g2_pool1": 0,
+  "b3_pool1": 0,
+  "g2_pool4": 0,
+  "b1_pool5": 0,
+  "b1_pool6b": 1,
+  "b2_pool7": 0,
+  "b2_pool8": 1,
+  "b3_pool2": 0,
+  "b3_pool4": 0
 }

@@ -1,5 +1,7 @@
 # 成功影片紀錄（2026-12-04，使用者親自看過、判為成功）
 
+> 本檔只收 01–11 的成功影片（到 12/07）。15、16、17 的使用者判斷各自記在 `15_physics_gf_step30/results/user_labels.json`、`16_stagewise_gf/results/user_labels.json`、`17_learned_alt_plan/results/user_labels.json`。
+
 **成功的定義**（使用者訂的）：順序對（母球先碰 A，之後 B 被撞）、兩顆球都有撞到、看起來合理。**不要求方向。**
 共 **19 支**成功（5 個場景），另外有 1 支「差一點」。
 - S1–S10 是第一輪看的（12/04 凌晨）。

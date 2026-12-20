@@ -9,5 +9,14 @@
 | g1_pool6b | 成功 | |
 | g1_pool8 | 成功 | |
 | g1_pool2 | 成功 | 「算成功」 |
+| g2_pool1 | 失敗 | 12/20 |
+| b3_pool1 | 失敗 | 12/20 |
+| g2_pool4 | 失敗 | 12/20 |
+| b1_pool5 | 失敗 | 12/20 |
+| b1_pool6b | 成功 | 12/20 |
+| b2_pool7 | 失敗 | 12/20 |
+| b2_pool8 | 成功 | 12/20 |
+| b3_pool2 | 失敗 | 12/20 |
+| b3_pool4 | 失敗 | 12/20 |
 
-還沒看（驗證器自動判成功）：r3_pool8、g2_pool8、g2_pool4、g2_pool1、g3_pool8、b1_pool5、b1_pool6b、b2_pool7、b2_pool8、b3_pool6b、b3_pool8、b3_pool2、b3_pool4、b3_pool1。
+還沒看（驗證器自動判成功）：r3_pool8、g2_pool8、g3_pool8、b3_pool6b、b3_pool8（都在已經成功過的場景，不影響場景數）。
