@@ -27,13 +27,13 @@ def main():
     actual = sum(r["sec"] for r in rows); cf = actual + n_stop * (f - s); load = sum(MODEL_LOAD)
     h = lambda x: f"{x / 3600:.2f}"
     L = ["# 實驗 17：第 30 步 verifier（提早停止）省下的 GPU 時間（timing17.py 產生）\n",
-         "資料：outputs/*/*/timings.jsonl 的純 GPU 時間（RTX 4090，每支 50 步，第 30 步看預覽）。\n",
+         "資料：outputs/*/*/timings.jsonl 的純 GPU 時間（RTX 4090，每支 50 步，第 30 步看預覽）。下面的百分比都是**生成時間**，不含載入模型。\n",
          "| | 支數 | 平均每支（不含暖機的第 1 支） |", "|---|---|---|",
          f"| 整支跑完 | {n_full} | {f:.0f} 秒（{f / 60:.1f} 分） |",
          f"| 第 30 步停掉 | {n_stop} | {s:.0f} 秒（{s / 60:.1f} 分） |", "",
          f"- 每停掉一支省 {f - s:.0f} 秒（{(f - s) / 60:.1f} 分），那支少花 {(f - s) / f * 100:.1f}%。",
          f"- 32 支實際花 {h(actual)} 小時；如果每支都跑完要 {h(cf)} 小時。",
-         f"- **共省 {h(cf - actual)} 小時，佔沒有 verifier 時的 {(cf - actual) / cf * 100:.1f}%。**",
+         f"- **共省 {h(cf - actual)} 小時，佔沒有 verifier 時的 {(cf - actual) / cf * 100:.1f}%（只算生成時間，不含載入模型）。**",
          f"- 載入模型 2 次共 {h(load)} 小時，有沒有 verifier 都一樣；算進去的話是 {h(actual + load)} vs {h(cf + load)} 小時（省 {(cf - actual) / (cf + load) * 100:.1f}%）。",
          f"- 暖機的第 1 支（{'、'.join(sorted(WARMUP))}）算在總時間裡，但不算平均。",
          f"- 停掉的 {n_stop} 支沒有跑完，不知道其中有沒有其實會成功的（誤殺率未知）。"]
