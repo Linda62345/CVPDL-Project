@@ -1,5 +1,5 @@
 """
-學習式規劃器的訓練資料（research_plan_v5 延伸：learned world model + amortized planner）。
+學習式規劃器的訓練資料（research_plan_v5 延伸：learned forward model + inverse model）。
 用 04 的 2D 模擬器（物理和 07 規劃器 v2 相同：影片尺度減速度 50.8 px/s²、畫面邊框當桌邊、影片 5.4 秒）
 在隨機場景上模擬所有推法，存下每個推法的結果。
 

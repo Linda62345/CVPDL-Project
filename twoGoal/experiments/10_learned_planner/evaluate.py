@@ -3,9 +3,9 @@
 
 方法
   search   ：模擬 3600 種推法，挑好推法（07 的做法；在模擬器裡是標準答案）
-  policy@1 ：規劃網路機率最高的推法（不跑模擬器）
-  world    ：在神經 world model 上評估 3600 種推法，挑預測最好的（不跑模擬器）
-  hybrid@k ：規劃網路提出前 k 個推法 → 只用模擬器驗證這 k 個，選對的那個（k = 20）
+  policy@1 ：inverse model 機率最高的推法（不跑模擬器）
+  world    ：在 forward model 上評估 3600 種推法，挑預測最好的（不跑模擬器）
+  hybrid@k ：inverse model 提出前 k 個推法 → 只用模擬器驗證這 k 個，選對的那個（k = 20）
 指標
   可行判斷：做不做得到的判斷準確率、AUC（search 是標準答案）
   成功率  ：做得到的查詢中，選出的推法在真的模擬器裡 A、B 都在 15° 以內（碰邊 ≤ 2）
@@ -67,7 +67,7 @@ def main():
     wm.load_state_dict(torch.load(os.path.join(HERE, "ckpt", "world.pt"))); pol.load_state_dict(torch.load(os.path.join(HERE, "ckpt", "policy.pt")))
     wm.eval(); pol.eval()
     D = load("test"); S = D["scenes"]; n_sc = min(len(S), 300)
-    # ---- world model 本身的準確度（每個推法）
+    # ---- forward model 本身的準確度（每個推法）
     pv_all, lab_all, errA_all, errB_all = [], [], [], []
     t_world = []
     tabs = {}
@@ -150,13 +150,13 @@ def main():
     L = [f"測試：{n_sc} 個沒看過的隨機場景、{len(Q)} 個查詢（{summ['feasible_rate']*100:.0f}% 做得到）", "",
          "| 方法 | 成功率（做得到的查詢） | 可行判斷準確率 | 可行判斷 AUC | 每個查詢的時間 |", "|---|---|---|---|---|",
          f"| 窮舉搜尋（07） | 1.0（定義） | 1.0 | — | {summ['search']['sec']:.2f} s |"]
-    names = {"policy": "規劃網路 top-1", "world": "神經 world model 上規劃", "hybrid": f"規劃網路前 {K_HYB} 個 + 模擬器驗證"}
+    names = {"policy": "inverse model top-1", "world": "forward model 上規劃", "hybrid": f"inverse model 前 {K_HYB} 個 + 模擬器驗證"}
     for m in ("policy", "world", "hybrid"):
         r = summ[m]; L.append(f"| {names[m]} | {r['success']} | {r['feas_acc']} | {r['feas_auc'] if r['feas_auc'] is not None else '—'} | {r['sec']*1000:.1f} ms |")
-    L += ["", "混合方法：規劃網路前 k 個推法 + 模擬器驗證的成功率：" + "、".join(f"k={k}：{v}" for k, v in summ["hybrid_k_sweep"].items())]
+    L += ["", "混合方法：inverse model 前 k 個推法 + 模擬器驗證的成功率：" + "、".join(f"k={k}：{v}" for k, v in summ["hybrid_k_sweep"].items())]
     w = summ["world_model"]
-    L += ["", f"神經 world model（每個推法）：可行與否 AUC {w['valid_auc']}；A、B 方向誤差中位數 {w['dirA_err_median']}°、{w['dirB_err_median']}°（15° 以內：{w['dirA_within15']}、{w['dirB_within15']}）",
-          "", "| 真實場景 | 07 規劃可行 | 窮舉可行（同規則） | 網路判斷可行機率 | 網路 top-1 對 | 混合對 | world model 規劃對 |", "|---|---|---|---|---|---|---|"]
+    L += ["", f"forward model（每個推法）：可行與否 AUC {w['valid_auc']}；A、B 方向誤差中位數 {w['dirA_err_median']}°、{w['dirB_err_median']}°（15° 以內：{w['dirA_within15']}、{w['dirB_within15']}）",
+          "", "| 真實場景 | 07 規劃可行 | 窮舉可行（同規則） | 網路判斷可行機率 | 網路 top-1 對 | 混合對 | forward model 規劃對 |", "|---|---|---|---|---|---|---|"]
     for r in real:
         L.append(f"| {r['scene']} | {int(r['plan07_both_ok'])} | {int(r['search_feasible'])} | {r['policy_feas_prob']} | {int(r['policy_top1_ok'])} | {int(r['hybrid_ok'])} | {int(r['world_ok'])} |")
     open(os.path.join(HERE, "results", "eval.md"), "w").write("\n".join(L) + "\n"); print("\n".join(L))
