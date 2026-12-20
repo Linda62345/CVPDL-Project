@@ -3,3 +3,11 @@
 {"kind": "goal", "scene": "pool4", "tid": "g2_pool4", "err": 30.7}
 {"kind": "goal", "scene": "pool8", "tid": "g2_pool8", "err": 17.3}
 {"kind": "goal", "scene": "pool2", "tid": "g2_pool2", "err": 20.3}
+{"kind": "goal", "scene": "pool5", "tid": "g3_pool5", "err": 8.8}
+{"kind": "goal", "scene": "pool8", "tid": "g3_pool8", "err": 10.0}
+{"kind": "goal", "scene": "pool1", "tid": "g3_pool1", "err": 18.9}
+{"kind": "goal", "scene": "pool6b", "tid": "g4_pool6b", "err": -6.1}
+{"kind": "goal", "scene": "pool5", "tid": "g4_pool5", "err": -105.3}
+{"kind": "goal", "scene": "pool8", "tid": "g4_pool8", "err": 6.7}
+{"kind": "goal", "scene": "pool2", "tid": "g4_pool2", "err": 52.0}
+{"kind": "goal", "scene": "pool1", "tid": "g4_pool1", "err": 4.6}

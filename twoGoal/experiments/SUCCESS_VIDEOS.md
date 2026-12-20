@@ -314,7 +314,7 @@
 ### S10　10 學習式規劃器 L0 pool2 seed 0
 - 檔案：`10_learned_planner/videos/outputs/pool2/L/step-3000_pool2__prj_coords_0.55_0.21__tgt_coords_0.75_0.50__prj_mass_-1.0__tgt_mass_-1.0__prj_force_400.0__prj_angle_46.0__tgt_indirect_force_-1.0__tgt_indirect_angle_-1.0__seed_0.mp4`
   - 你看的是第 20 步的預覽（同名 `-preview_step20.mp4`）。
-- 給模型的：直接力推白球，角度 46°，力道 400。這是學習式規劃器（規劃網路 + world model 提出、模擬器驗證）選的推法，模擬裡要碰 1 次邊。
+- 給模型的：直接力推白球，角度 46°，力道 400。這是學習式規劃器（inverse model + forward model 提出、模擬器驗證）選的推法，模擬裡要碰 1 次邊。
 - caption：和 S9 相同（沿用 07）。
 - 畫面裡發生什麼：和 S9 很像。白球往右上撞紅球（約第 20 幀），再往上撞綠球（約第 50 幀）。
 - 驗證器（最後的影片）：順序成功 ✓；A 誤差 9.6°、B 誤差 4.5°，方向也對。

@@ -1,9 +1,9 @@
 """
 學習式規劃器 → Goal Force 影片（2026-12-04，使用者：「每個場景都跑」→ 8 個場景 × 2 個推法 = 16 支）。
 每個場景：
-  1. 提案（學習式）：規劃網路（ckpt/policy.pt）前 200 個推法 ∪ 神經 world model（ckpt/world.pt）預測有效、
+  1. 提案（學習式）：inverse model（ckpt/policy.pt）前 200 個推法 ∪ forward model（ckpt/world.pt）預測有效、
      依「預測方向誤差 + 15° × 預期碰邊次數」排序的前 200 個推法。
-     （規劃網路是對「最少碰邊」的好推法集合訓練的；world model 的 MPC 式提案補足其他區域）
+     （inverse model 是對「最少碰邊」的好推法集合訓練的；forward model 的 MPC 式提案補足其他區域）
   2. 驗證：只用模擬器檢查這些提案（有效、碰邊 ≤ 2）。
   3. 排序：max(errA, errB) + 15° × 碰邊次數（偏好不碰邊，因為 07 補跑發現模型不會照碰邊的規劃演）。
   4. 選 2 個推的方向至少差 2° 的推法，並避開之前跑過的方向（差 < 1° 的不選）：07 B2v2、B2naive、09 B2alt、B2orig。

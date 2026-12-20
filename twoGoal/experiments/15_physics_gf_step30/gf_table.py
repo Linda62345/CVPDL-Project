@@ -1,7 +1,7 @@
 """
 15 第 1 步（只用 CPU）：01–11 的直接推力影片（05、07、09、10、11）→ 一支影片一列的資料表。
 只用：影片本身、同名的 -text.json（caption）、檔名裡的推的角度 / 力道、08 的驗證器（追蹤）、08 的使用者判斷、
-01 / 07 的場景位置和半徑、10 的 world model（交叉檢查）。不用 12–14 的任何東西。
+01 / 07 的場景位置和半徑、10 的 forward model（交叉檢查）。不用 12–14 的任何東西。
 
 每一列：
 - 設定：場景、實驗、條件、seed、推的角度、力道、caption 寫的 A / B 方向詞
@@ -31,7 +31,7 @@ WM = M10.WorldModel(); WM.load_state_dict(torch.load(os.path.join(EXP, "10_learn
 
 
 def wm10_dirA(S, phi, dist=652.0):
-    """10 的 world model：物理上 A 往哪走（10 用 y 向上的座標）。dist = 力道 400 時母球走的距離（06 校準）。"""
+    """10 的 forward model：物理上 A 往哪走（10 用 y 向上的座標）。dist = 力道 400 時母球走的距離（06 校準）。"""
     C, A, B = S["C"], S["A"], S["B"]
     sv = np.array([[C[0], PH.H - C[1], A[0], PH.H - A[1], B[0], PH.H - B[1], S["r"]]], np.float32)
     with torch.no_grad():
