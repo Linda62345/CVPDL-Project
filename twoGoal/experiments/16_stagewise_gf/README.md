@@ -1,5 +1,7 @@
 # 實驗 16：以實驗 07 的規劃器為主 ＋ 分段生成、每段檢查（參考 SPIRAL）
 
+> 期末報告裡的名稱：**stage-wise variant (SPIRAL-style)**。
+
 狀態：**12/11 01:11 停止（使用者：「跑得更差了」）**。12/10 17:39 開始，有效生成 12 次（pool2 第 2 次生成到一半中止）。結果和結論見下方「結果（停止時）」。程式：`plan16.py`、`seg.py`、`analyze.py`、`check16.py`、`run16.py`、`gpu_server.sh`；紀錄：`results/summary16.md`、`results/runs16.jsonl`。
 - v1：只有分段，規劃用 15 的 BO。
 - v2：規劃用 07 + 10。
