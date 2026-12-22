@@ -1,5 +1,7 @@
 # 10 學習式規劃器（learned planner）
 
+> 期末報告裡：這裡訓練的 **forward model / inverse model** 用在 Ours（實驗 17）的規劃第 1 步。
+
 目的：把 07 的「窮舉搜尋規劃器」換成學出來的模型，讓規劃變快，而且可以直接回答「這組目標做不做得到」。
 只用 CPU，PyTorch 已在 goal-force 的 venv 裡，沒有安裝新套件。
 

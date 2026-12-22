@@ -1,5 +1,7 @@
 # 實驗 17：goal force + prompt 一起規劃，邊跑邊學
 
+> 期末報告裡的名稱：**Ours / twoGoal**（the full method）。
+
 **目標**：給一張撞球照片和使用者想要的兩個方向，讓 Goal Force 生成「母球撞 A、A（或母球）再撞 B」的影片，而且 A、B 大致往使用者要的方向走。
 
 **做法概要**：只給 Goal Force 一支 goal force 箭頭，加在 A 上，再配一句 prompt。程式分兩部分：
@@ -14,8 +16,8 @@
   - 加在 A 上的 goal force 方向 θ（力道固定 400）。母球和 B 都不給力。
   - prompt：P1–P4 其中一種（見第 4 節）。
 - **場景類型**：
-  - **接力（combination）**：母球 → A → B（pool7、pool4、pool6b、pool8、pool2、pool1）。
-  - **開侖（carom）**：母球撞 A 之後偏開，再撞 B（pool5）。
+  - **接力（chain）**：母球 → A → B，A 去撞 B（pool7、pool6b、pool8）。
+  - **開侖（carom）**：母球撞 A 之後偏開，母球自己再撞 B（pool1、pool2、pool4、pool5）。
   - **撞邊（bank shot）**：A 碰一次桌邊再撞 B（pool3）。
 
 ## 2. 規劃（`plan17.py`，生成前算一次）

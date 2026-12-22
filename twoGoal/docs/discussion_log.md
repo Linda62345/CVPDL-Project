@@ -575,3 +575,11 @@
 - 補充（12/20）：15 使用者標記 g2_pool4 失敗、b1_pool5 失敗、b1_pool6b 成功、b2_pool7 失敗、b2_pool8 成功、b3_pool2 失敗、b3_pool4 失敗；17 的 g2_pool4 也失敗。15 三組合計 8/73 支、5/8 個場景（兩者都給 2/8）；剩 5 支自動成功沒看（都在已成功場景）。
 - 使用者：SUCCESS_VIDEOS 為準。查 discussion_log，12/07 之後沒有新的 01–11 確認；15–17 的確認記在各自 user_labels.json，SUCCESS_VIDEOS 開頭加了說明。
 - 使用者要把 17 寫成最好：理由是只規劃目標力（角度 + prompt、力道固定）、每場景 4 支；其他實驗靠多種力、多角度、多支數。公平對照（只給 A goal force、每場景 3 支）：17 前 3 輪 4/8 場景、7/24 支 vs 15 目標力組 3/8、3/24。只差 1 個場景，不寫「顯著」。
+
+## 2026-12-22 期末報告（Overleaf）對照與修正
+- 修改 Overleaf 匯出的 `group_16.tex` 的 twoGoal 部分（本機 `docs/overleaf/`，不進 repo）：數字照 report.md 第 3 節、forward/inverse model、加 SPIRAL（NeurIPS 2026，arXiv:2603.08403）與比較表、不寫實驗編號。
+- 發現 17 的 README 和 report.md 把 pool1、pool2、pool4 寫成接力；程式（`plan17.py`）是開侖。已改正：接力 pool6b、pool7、pool8；開侖 pool1、pool2、pool4、pool5；撞邊 pool3。論文原本寫 pool1「紅球偏開撞白球」也改成黃球（母球）偏開撞白球。
+- 論文 Fig 5(a) 原本畫的是規劃後的方向，改成使用者目標（221°／348°）。
+- 01 baseline 自動判成功的 pool5 arrowB_order，使用者看過判失敗，baseline 維持 0/32。
+- 使用者決定論文不寫「只差在規劃的 baseline 還沒跑」，改成只陳述 baseline 的力道和 caption 不同。
+- 論文名稱對照表加在 twoGoal/README.md。

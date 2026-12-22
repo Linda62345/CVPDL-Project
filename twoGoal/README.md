@@ -19,6 +19,31 @@
 - 成功影片紀錄與分析：[`experiments/SUCCESS_VIDEOS.md`](experiments/SUCCESS_VIDEOS.md)；實驗說明：[`experiments/GUIDE.md`](experiments/GUIDE.md)
 - 實驗之間的相依：`01_baseline/make_inputs.py` 定義了所有場景（球的位置、裁切），後面的實驗都會 import 它；實驗 17 用到哪些其他實驗的程式，見 [17 的 README 第 8.1 節](experiments/17_learned_alt_plan/README.md)
 
+## 期末報告（論文）對照
+
+期末報告（Overleaf，`group_16.tex` 的 twoGoal 部分）不寫實驗編號，用下面的名稱。寫報告或回頭查資料時照這張表對照。
+
+| 論文裡的名稱 | 實驗 | 資料夾 | 論文用到的數字 | 數字的來源 |
+|---|---|---|---|---|
+| **Ours / twoGoal**（the full method） | 17 | [`17_learned_alt_plan`](experiments/17_learned_alt_plan/README.md) | 4/8 個場景、9/32 支影片；前 3 輪 4/8、7/24 | `17_learned_alt_plan/results/user_labels.json`、`summary17.md` |
+| **Unplanned baseline** | 01 | `01_baseline` | 0/8 個場景、0/32 支影片（力道 100） | `08_verify_loop/results/rescore_all.md` ＋ 使用者判斷（pool5 arrowB_order 判失敗） |
+| **Physics-prior planner** | 15 的目標力組 | [`15_physics_gf_step30`](experiments/15_physics_gf_step30/README.md) | 3/8 個場景、3/24 支影片 | `15_physics_gf_step30/results/user_labels.json` |
+| **Stage-wise variant (SPIRAL-style)** | 16 | [`16_stagewise_gf`](experiments/16_stagewise_gf/README.md) | 1/6 個場景、1/12 支影片（中途停止） | `16_stagewise_gf/results/user_labels.json` |
+| **forward model / inverse model** | 10 訓練，17 使用 | [`10_learned_planner`](experiments/10_learned_planner/README.md) | 約 36k 個模擬場景 | `10_learned_planner/README.md` |
+| **automatic verifier**、early termination | 17 | `17_learned_alt_plan`（`check17.py`、`preview17.py`） | 判成功 10 支、確認 9 支、誤判 1 支；生成時間省 21%（15.7 h vs 19.7 h） | `results/user_labels.json`、`results/timing17.md` |
+
+論文的圖表：
+
+| 論文 | 內容 | 來源 |
+|---|---|---|
+| Fig. 5（`fig:tg_task`） | (a) 使用者目標 A 221°、B 348°；(b) 規劃的目標力 255°；(c)(d) 誤差扇形 | (a) `experiments/compilation/report/make_input_pool1.py` 的 `input_pool1_two_arrows.png`；(b) 17 g1_pool1 的輸入 |
+| Fig. 6（`fig:tg_result`） | pool1：baseline（353°，力道 100）vs Ours（255°，力道 400） | 01 的 pool1 影片、17 的 g1_pool1；`compilation/report/make_compare17.py` |
+| Fig. 7（`fig:tg_fail`） | pool7 三次失敗（180°、153°、161°），都在第 30 步停掉 | 17 的 g1–g3_pool7 預覽；`compilation/report/make_fail17.py` |
+| Fig. 8（`fig:tg_replay`） | pool1、pool2、pool8 的 3D 重播 | `compilation/report/view3d_*.mp4` |
+| Table（`tab:tg_compare`） | 只用目標力的四種方法比較 | 上面第一張表 |
+
+注意：論文裡的場景類型照實驗 17 的程式：接力（A 去撞 B）pool6b、pool7、pool8；開侖（母球自己去撞 B）pool1、pool2、pool4、pool5；撞邊 pool3。
+
 ## 結果總表
 
 | 實驗 | 設定 | 以場景算（每個場景支數） | 以影片算 | 說明 |

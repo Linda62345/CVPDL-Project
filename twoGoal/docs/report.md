@@ -6,10 +6,10 @@
 - 影片模型：Goal Force（Wan2.2-I2V-A14B + ControlNet），有兩種力的輸入：
   - **direct force**：直接推某顆球；
   - **goal force**：在某顆球上畫一個「希望它往這裡走」的箭頭（光點），由模型自己決定怎麼讓它動起來。
-- 8 個場景（pool1–pool8、pool6b）。類型有三種：
-  - 接力（combination）：C → A → B；
-  - 開侖（carom）：pool5；
-  - 撞邊（bank shot）：pool3。
+- 8 個場景（pool1–pool5、pool6b、pool7、pool8）。實驗 17 的類型有三種（早期實驗的分法不同，例如 11 是 pool1–4 開侖、pool5–8 接力）：
+  - 接力（chain）：C 撞 A，A 再去撞 B（pool6b、pool7、pool8）；
+  - 開侖（carom）：C 撞 A 之後偏開，C 自己再撞 B（pool1、pool2、pool4、pool5）；
+  - 撞邊（bank shot）：A 碰一次桌邊再撞 B（pool3）。
 - **成功的定義**（使用者判斷）：順序對（C 先撞 A，之後 B 才被撞），兩顆球都有撞到，看起來合理；**不要求方向**。
 
 ## 2. 實驗脈絡和結果
@@ -66,7 +66,7 @@
 
 ### 3.1 輸入、輸出，以及 Goal Force 實際收到什麼
 - **使用者給的**：照片上三顆球（母球 C、A、B）的位置，以及 A、B 各自要走的方向 θA、θB（照片平面，0° = 右、90° = 上，逆時針）。
-- **場景類型**：接力（C → A → B：pool7、pool4、pool6b、pool8、pool2、pool1）、開侖（C 撞 A 後偏開撞 B：pool5）、撞邊（A 碰一次邊再撞 B：pool3）。
+- **場景類型**：接力（C → A → B，A 去撞 B：pool7、pool6b、pool8）、開侖（C 撞 A 後偏開，C 自己再撞 B：pool1、pool2、pool4、pool5）、撞邊（A 碰一次邊再撞 B：pool3）。
 - **每支影片給 Goal Force 的只有兩樣**：
   1. A 上的一支 goal force：角度 θ（規劃出來的），力道固定 400；
   2. 一句 prompt（P1–P4）。
@@ -202,6 +202,7 @@
 - verifier 誤判 1 支；被停掉的 18 支沒跑完，誤殺率未知。
 
 ### 3.10 寫報告時的固定寫法（不要寫錯）
+- **不寫實驗編號**：論文用名稱。17 = Ours / twoGoal、01 = unplanned baseline、15 目標力組 = physics-prior planner、16 = stage-wise variant (SPIRAL-style)。完整對照表在 [`../README.md`](../README.md) 的「期末報告（論文）對照」。
 - **省時間**：一律寫「生成時間節省 21%」（不含載入模型 2 次共 0.88 小時；算進去是 19.9%）。舊的「成功 4/19（21%）」已過時。不能寫「verifier 沒有誤殺」或「沒有誤判」。
 - **成功率**：主要寫以場景算的 4/8，寫清楚「每個場景試 4 支，至少 1 支成功」；同時附以影片算的 9/32。跨實驗比較時支數要相同（見 3.9 論點 2）。
 - **「17 最好」**：寫成「同樣只用目標力、同樣支數下最好，而且需要的控制和嘗試最少」，不寫「顯著」。
