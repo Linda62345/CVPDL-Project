@@ -2,7 +2,7 @@
 
 **Team 16 · CVPDL Final Project, Fall 2026 · National Taiwan University**
 
-[Final report (PDF)](report/group_16.pdf) · [Demo video](demo/ViewForce_demo.mp4) · [Setup](#setup) · [Contributing](CONTRIBUTING.md)
+[Final report (PDF)](report/group_16.pdf) · [Demo video](https://canva.link/bfi4ohvs4pshvzs) · [Setup](#setup) · [Contributing](CONTRIBUTING.md)
 
 [Goal Force](https://github.com/brown-palm/goal-force) (CVPR 2026) lets a user say where an object should be pushed, and a video diffusion model generates the action that causes it. The model is limited to one fixed view, one goal and one round of interaction, and it does not guarantee valid physics.
 
