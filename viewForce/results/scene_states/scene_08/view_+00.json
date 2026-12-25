@@ -1,0 +1,41 @@
+{
+  "angle": 0.0,
+  "zoom": 1.0,
+  "window": [
+    0,
+    97,
+    716,
+    510
+  ],
+  "size": [
+    832,
+    480
+  ],
+  "scale": 1.1620111731843576,
+  "flags": [
+    "balls+paths do not fit one window; centred on them"
+  ],
+  "hole_fraction": 0.0,
+  "canvas_hole_fraction": 0.006305040812712315,
+  "moving": [
+    11
+  ],
+  "source_comparison": {
+    "zoom": 1.0,
+    "mean_abs": 2.2111306190490723,
+    "frac_gt8": 0.0350514696930756,
+    "frac_gt24": 0.015772315933285538,
+    "compared_px": 295708
+  },
+  "pocketed": {},
+  "pockets_uv": [
+    [
+      581.0055865921788,
+      -22.078212290502744
+    ],
+    [
+      799.463687150838,
+      145.25139664804473
+    ]
+  ]
+}

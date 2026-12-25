@@ -1,0 +1,28 @@
+{
+  "angle": 36.0,
+  "zoom": 0.9368731382965297,
+  "window": [
+    69,
+    0,
+    974,
+    1567
+  ],
+  "size": [
+    480,
+    832
+  ],
+  "scale": 0.5303867403314917,
+  "flags": [
+    "balls+paths do not fit one window; centred on them",
+    "no window with holes <= 10%; least-hole window used"
+  ],
+  "hole_fraction": 0.38548177083333335,
+  "canvas_hole_fraction": 0.40877032766322646,
+  "moving": [
+    1,
+    2
+  ],
+  "source_comparison": null,
+  "pocketed": {},
+  "pockets_uv": []
+}

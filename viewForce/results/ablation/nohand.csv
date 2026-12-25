@@ -1,0 +1,49 @@
+scene,angle,canvas_black_percent,generated_percent,kept_black_percent,removed_objects_seen,fill_seed,fill_check,video_check,physics,overall,categories,fill_reasons,video_reasons,flags
+scene_01,0,0.11,0.0,0.0,,,pass,pass,pass,pass,,,,
+scene_01,12,11.9,6.85,0.0,,0,pass,pass,pass,pass,,,,
+scene_01,24,22.92,13.35,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_01,36,33.49,27.39,0.0,person x1,1,pass,pass,pass,fail,removed-object-visible,,,no window with holes <= 10%; least-hole window used
+scene_01,-12,9.85,6.66,0.0,cue x1,0,pass,pass,pass,fail,removed-object-visible,,,
+scene_01,-24,17.76,13.17,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_02,0,0.42,0.0,0.0,cue x1,,pass,pass,pass,fail,removed-object-visible,,,
+scene_02,12,9.7,9.62,0.0,,1,fail,fail,pass,fail,geometry:ball,"extra ball at (775,29)","frame 0: 10 balls, expected 9-9; frame 1: 10 balls, expected 9-9; frame 2: 10 balls, expected 9-9; frame 3: 10 balls, expected 9-9; frame 4: 10 balls, expected 9-9; frame 5: 10 balls, expected 9-9; fr",
+scene_02,24,15.18,13.65,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_02,36,16.57,15.55,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_02,-12,16.43,10.21,0.0,,0,pass,pass,pass,pass,,,,
+scene_02,-24,28.69,17.09,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_03,0,0.0,0.0,0.0,cue x1,,pass,pass,pass,fail,removed-object-visible,,,
+scene_03,12,11.29,6.23,0.0,,0,pass,pass,pass,pass,,,,
+scene_03,24,18.65,10.15,0.0,,0,pass,pass,pass,pass,,,,
+scene_03,36,23.31,10.14,0.0,,0,pass,pass,pass,pass,,,,
+scene_03,-12,7.26,6.14,0.0,,0,pass,pass,pass,pass,,,,
+scene_03,-24,11.26,9.97,0.0,,0,pass,pass,pass,pass,,,,
+scene_04,0,0.34,0.0,0.0,,,pass,pass,pass,pass,,,,
+scene_04,12,14.99,9.0,0.0,,0,pass,pass,pass,pass,,,,
+scene_04,24,26.45,10.16,0.0,,1,pass,pass,pass,pass,,,,
+scene_04,36,39.02,21.18,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_04,-12,16.26,9.94,0.0,,0,pass,pass,pass,pass,,,,
+scene_04,-24,28.66,10.03,0.0,,2,pass,pass,pass,pass,,,,
+scene_05,0,0.18,0.0,0.0,person x2,,fail,fail,pass,fail,geometry:ball; removed-object-visible,"extra ball at (1,104)","frame 0: 20 balls, expected 17-19; frame 1: 20 balls, expected 17-19; frame 2: 20 balls, expected 17-19; frame 3: 20 balls, expected 17-19; frame 4: 20 balls, expected 17-19; frame 5: 20 balls, expect",
+scene_05,12,41.6,24.08,0.0,cue x4; person x1,0,fail,fail,pass,fail,geometry:ball; removed-object-visible,"extra ball at (-1,3)","frame 0: 19 balls, expected 15-18; frame 1: 19 balls, expected 15-18; frame 2: 19 balls, expected 15-18; frame 3: 19 balls, expected 15-18; frame 4: 19 balls, expected 15-18; frame 5: 19 balls, expect",no window with holes <= 10%; least-hole window used
+scene_05,24,65.46,54.65,0.0,,0,fail,fail,pass,fail,geometry:ball; out-of-range,"extra ball at (4,2)","frame 0: 19 balls, expected 17-18; frame 1: 19 balls, expected 17-18; frame 2: 19 balls, expected 17-18; frame 3: 19 balls, expected 17-18; frame 4: 19 balls, expected 17-18; frame 5: 19 balls, expect",no window with holes <= 10%; least-hole window used
+scene_05,36,76.05,68.89,0.0,,0,pass,pass,pass,pass,out-of-range,,,no window with holes <= 10%; least-hole window used
+scene_05,-12,18.03,13.85,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_05,-24,31.11,25.24,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_06,0,0.19,0.0,0.0,cue x1; person x1,,pass,pass,pass,fail,removed-object-visible,,,
+scene_06,12,15.07,10.48,0.0,person x1,0,pass,pass,pass,fail,removed-object-visible,,,
+scene_06,24,22.34,10.21,0.0,person x1,0,pass,pass,pass,fail,removed-object-visible,,,
+scene_06,36,26.23,10.12,0.0,person x1,0,pass,pass,pass,fail,removed-object-visible,,,
+scene_06,-12,20.57,10.0,0.0,cue x1; person x1,0,fail,pass,pass,fail,fill:person-continued; removed-object-visible,person/limb in generated region (3080px),,
+scene_06,-24,28.13,10.17,0.0,cue x1; person x1,0,pass,pass,pass,fail,removed-object-visible,,,
+scene_07,0,0.03,0.0,0.0,,,pass,pass,pass,pass,,,,
+scene_07,12,17.98,10.1,0.0,,1,pass,pass,pass,pass,,,,
+scene_07,24,34.36,20.14,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_07,36,50.17,42.59,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_07,-12,19.3,10.13,0.0,,1,pass,pass,pass,pass,,,,
+scene_07,-24,35.77,22.88,0.0,person x1,0,pass,pass,pass,fail,removed-object-visible,,,no window with holes <= 10%; least-hole window used
+scene_08,0,0.64,0.0,0.0,,,fail,fail,pass,fail,geometry:ball,"extra ball at (619,175)","frame 0: 16 balls, expected 13-15; frame 1: 16 balls, expected 13-15; frame 2: 16 balls, expected 13-15; frame 3: 16 balls, expected 13-15; frame 4: 16 balls, expected 13-15; frame 5: 16 balls, expect",balls+paths do not fit one window; centred on them
+scene_08,12,28.92,14.7,0.0,,0,pass,pass,pass,pass,,,,balls+paths do not fit one window; centred on them; no window with holes <= 10%; least-hole window used
+scene_08,24,43.49,23.55,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_08,36,51.22,28.07,0.0,person x1,0,pass,pass,pass,fail,removed-object-visible,,,no window with holes <= 10%; least-hole window used
+scene_08,-12,17.01,7.51,0.0,,0,pass,pass,pass,pass,,,,balls+paths do not fit one window; centred on them
+scene_08,-24,30.61,13.28,0.0,,0,pass,pass,pass,pass,,,,balls+paths do not fit one window; centred on them; no window with holes <= 10%; least-hole window used

@@ -1,0 +1,947 @@
+[
+ {
+  "method": "GoalForce",
+  "scene": "scene_01",
+  "view": "+12",
+  "video": "videos/goal_force/scene_01_seed0.mp4",
+  "target": [
+   629.8634420276949,
+   214.3740280717071
+  ],
+  "radius": 48.85577178862792,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_01",
+  "view": "+12",
+  "video": "videos/goal_force/scene_01_seed1.mp4",
+  "target": [
+   629.8634420276949,
+   214.3740280717071
+  ],
+  "radius": 48.85577178862792,
+  "seed": 1
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_01",
+  "view": "+12",
+  "video": "videos/goal_force/scene_01_seed2.mp4",
+  "target": [
+   629.8634420276949,
+   214.3740280717071
+  ],
+  "radius": 48.85577178862792,
+  "seed": 2
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_02",
+  "view": "+12",
+  "video": "videos/goal_force/scene_02_seed0.mp4",
+  "target": [
+   225.93523221710606,
+   316.6259449607666
+  ],
+  "radius": 22.092278100661325,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_02",
+  "view": "+12",
+  "video": "videos/goal_force/scene_02_seed1.mp4",
+  "target": [
+   225.93523221710606,
+   316.6259449607666
+  ],
+  "radius": 22.092278100661325,
+  "seed": 1
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_02",
+  "view": "+12",
+  "video": "videos/goal_force/scene_02_seed2.mp4",
+  "target": [
+   225.93523221710606,
+   316.6259449607666
+  ],
+  "radius": 22.092278100661325,
+  "seed": 2
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_03",
+  "view": "+12",
+  "video": "videos/goal_force/scene_03_seed0.mp4",
+  "target": [
+   615.6434017262442,
+   347.3034429076418
+  ],
+  "radius": 23.19552984341488,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_04",
+  "view": "+12",
+  "video": "videos/goal_force/scene_04_seed0.mp4",
+  "target": [
+   370.5446365231973,
+   185.22418031608063
+  ],
+  "radius": 16.394908287131624,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_05",
+  "view": "+12",
+  "video": "videos/goal_force/scene_05_seed0.mp4",
+  "target": [
+   485.25612283197245,
+   286.10183286779335
+  ],
+  "radius": 21.931004572950947,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_05",
+  "view": "+12",
+  "video": "videos/goal_force/scene_05_seed1.mp4",
+  "target": [
+   485.25612283197245,
+   286.10183286779335
+  ],
+  "radius": 21.931004572950947,
+  "seed": 1
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_05",
+  "view": "+12",
+  "video": "videos/goal_force/scene_05_seed2.mp4",
+  "target": [
+   485.25612283197245,
+   286.10183286779335
+  ],
+  "radius": 21.931004572950947,
+  "seed": 2
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_06",
+  "view": "+12",
+  "video": "videos/goal_force/scene_06_seed0.mp4",
+  "target": [
+   289.55056782726405,
+   185.95284353903023
+  ],
+  "radius": 15.652850745694282,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_07",
+  "view": "+12",
+  "video": "videos/goal_force/scene_07_seed0.mp4",
+  "target": [
+   193.4853948808266,
+   360.65156280521666
+  ],
+  "radius": 23.697367408936035,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce",
+  "scene": "scene_08",
+  "view": "+12",
+  "video": "videos/goal_force/scene_08_seed0.mp4",
+  "target": [
+   408.9485034398255,
+   168.9824147803057
+  ],
+  "radius": 15.611668348918675,
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_01",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_01_seed0.mp4",
+  "target": [
+   521.9811688458425,
+   261.6008228414279
+  ],
+  "radius": 18.34938987768048,
+  "moving_uv": [
+   [
+    362.9121627376995,
+    334.1286584175251
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_01",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_01_seed1.mp4",
+  "target": [
+   521.9811688458425,
+   261.6008228414279
+  ],
+  "radius": 18.34938987768048,
+  "moving_uv": [
+   [
+    362.9121627376995,
+    334.1286584175251
+   ]
+  ],
+  "seed": 1
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_01",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_01_seed2.mp4",
+  "target": [
+   521.9811688458425,
+   261.6008228414279
+  ],
+  "radius": 18.34938987768048,
+  "moving_uv": [
+   [
+    362.9121627376995,
+    334.1286584175251
+   ]
+  ],
+  "seed": 2
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_02",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_02_seed0.mp4",
+  "target": [
+   206.3372377034633,
+   307.4108457409267
+  ],
+  "radius": 21.18997701677982,
+  "moving_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_02",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_02_seed1.mp4",
+  "target": [
+   206.3372377034633,
+   307.4108457409267
+  ],
+  "radius": 21.18997701677982,
+  "moving_uv": [],
+  "seed": 1
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_02",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_02_seed2.mp4",
+  "target": [
+   206.3372377034633,
+   307.4108457409267
+  ],
+  "radius": 21.18997701677982,
+  "moving_uv": [],
+  "seed": 2
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_03",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_03_seed0.mp4",
+  "target": [
+   637.8109878780555,
+   347.3034429076418
+  ],
+  "radius": 23.19552984341488,
+  "moving_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_04",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_04_seed0.mp4",
+  "target": [
+   437.92817784334994,
+   155.90533265410818
+  ],
+  "radius": 7.096512619075745,
+  "moving_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_05",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_05_seed0.mp4",
+  "target": [
+   485.5458002565073,
+   285.8628171344033
+  ],
+  "radius": 21.912682931703706,
+  "moving_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_05",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_05_seed1.mp4",
+  "target": [
+   485.5458002565073,
+   285.8628171344033
+  ],
+  "radius": 21.912682931703706,
+  "moving_uv": [],
+  "seed": 1
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_05",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_05_seed2.mp4",
+  "target": [
+   485.5458002565073,
+   285.8628171344033
+  ],
+  "radius": 21.912682931703706,
+  "moving_uv": [],
+  "seed": 2
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_06",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_06_seed0.mp4",
+  "target": [
+   291.7336987420445,
+   190.74869940350467
+  ],
+  "radius": 15.469008538949552,
+  "moving_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_07",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_07_seed0.mp4",
+  "target": [
+   437.8593984589227,
+   162.58072013140634
+  ],
+  "radius": 23.83905570435568,
+  "moving_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "GoalForce+physics",
+  "scene": "scene_08",
+  "view": "+12",
+  "video": "videos/goal_force_physics_guided/scene_08_seed0.mp4",
+  "target": [
+   408.94850343982546,
+   168.9824147803057
+  ],
+  "radius": 15.611668348918677,
+  "moving_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_01",
+  "view": "+12",
+  "video": "videos/viewforce/scene_01/view_+12.mp4",
+  "target": [
+   423.70069266612694,
+   453.4414262584749
+  ],
+  "radius": 31.805609121312834,
+  "moving_uv": [
+   [
+    147.9810820786791,
+    579.1563412570436
+   ]
+  ],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_02",
+  "view": "+12",
+  "video": "videos/viewforce/scene_02/view_+12.mp4",
+  "target": [
+   206.3372377034633,
+   307.4108457409267
+  ],
+  "radius": 21.18997701677982,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    820.5956752163154,
+    152.7531516574727
+   ],
+   [
+    40.62893788041928,
+    313.44810726632517
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_03",
+  "view": "+12",
+  "video": "videos/viewforce/scene_03/view_+12.mp4",
+  "target": [
+   637.8109878780555,
+   347.3034429076418
+  ],
+  "radius": 23.19552984341488,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_04",
+  "view": "+12",
+  "video": "videos/viewforce/scene_04/view_+12.mp4",
+  "target": [
+   278.0088415951399,
+   270.23590993378747
+  ],
+  "radius": 12.300621873064626,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    296.9375115470695,
+    171.54240102673538
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_05",
+  "view": "+12",
+  "video": "videos/viewforce/scene_05/view_+12.mp4",
+  "target": [
+   485.5458002565073,
+   285.8628171344033
+  ],
+  "radius": 21.912682931703706,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    476.4732810312131,
+    39.992451493116846
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_06",
+  "view": "+12",
+  "video": "videos/viewforce/scene_06/view_+12.mp4",
+  "target": [
+   291.7336987420445,
+   190.74869940350467
+  ],
+  "radius": 15.469008538949552,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_07",
+  "view": "+12",
+  "video": "videos/viewforce/scene_07/view_+12.mp4",
+  "target": [
+   437.8593984589227,
+   162.58072013140634
+  ],
+  "radius": 23.83905570435568,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_08",
+  "view": "+12",
+  "video": "videos/viewforce/scene_08/view_+12.mp4",
+  "target": [
+   408.94850343982546,
+   168.9824147803057
+  ],
+  "radius": 15.611668348918677,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    699.8518848370467,
+    24.496768659510487
+   ],
+   [
+    816.137086788247,
+    187.5221872076231
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_01",
+  "view": "-24",
+  "video": "videos/viewforce/scene_01/view_-24.mp4",
+  "target": [
+   330.7506018717039,
+   462.5608415614956
+  ],
+  "radius": 34.63936276401788,
+  "moving_uv": [
+   [
+    262.6952702833615,
+    663.9116218977135
+   ]
+  ],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_01",
+  "view": "+00",
+  "video": "videos/viewforce/scene_01/view_+00.mp4",
+  "target": [
+   384.05015749639364,
+   451.9268157232637
+  ],
+  "radius": 32.09681575012543,
+  "moving_uv": [
+   [
+    165.73818622948954,
+    606.4494560497914
+   ]
+  ],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_01",
+  "view": "+36",
+  "video": "videos/viewforce/scene_01/view_+36.mp4",
+  "target": [
+   465.80018952081724,
+   456.33349673631074
+  ],
+  "radius": 31.246888186493685,
+  "moving_uv": [
+   [
+    127.68295187333398,
+    512.836604878084
+   ]
+  ],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_02",
+  "view": "-24",
+  "video": "videos/viewforce/scene_02/view_-24.mp4",
+  "target": [
+   481.33891762517595,
+   340.6055634703799
+  ],
+  "radius": 21.88083063854258,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    675.4567996267793,
+    65.3255196289737
+   ],
+   [
+    359.124546858659,
+    409.49129605524024
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_02",
+  "view": "+00",
+  "video": "videos/viewforce/scene_02/view_+00.mp4",
+  "target": [
+   207.05020457138684,
+   327.08539176981907
+  ],
+  "radius": 21.46466442957352,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    690.2361199744734,
+    118.62559071789575
+   ],
+   [
+    39.821314613911944,
+    354.89872409377324
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_02",
+  "view": "+36",
+  "video": "videos/viewforce/scene_02/view_+36.mp4",
+  "target": [
+   189.00802321117808,
+   241.02131218024203
+  ],
+  "radius": 19.388084754869272,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    950.1419208718569,
+    237.13888307852247
+   ],
+   [
+    70.77855670179288,
+    214.3806931928495
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_03",
+  "view": "-24",
+  "video": "videos/viewforce/scene_03/view_-24.mp4",
+  "target": [
+   715.3349872209444,
+   257.8621499823068
+  ],
+  "radius": 21.428425791649932,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_03",
+  "view": "+00",
+  "video": "videos/viewforce/scene_03/view_+00.mp4",
+  "target": [
+   669.815112490394,
+   322.71380826826623
+  ],
+  "radius": 22.72588299698951,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_03",
+  "view": "+36",
+  "video": "videos/viewforce/scene_03/view_+36.mp4",
+  "target": [
+   510.95205841585664,
+   387.27929416374565
+  ],
+  "radius": 25.41467182158862,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_04",
+  "view": "-24",
+  "video": "videos/viewforce/scene_04/view_-24.mp4",
+  "target": [
+   196.2826275524481,
+   344.6201699952086
+  ],
+  "radius": 15.684142619844849,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    40.54815776185222,
+    230.48509047807096
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_04",
+  "view": "+00",
+  "video": "videos/viewforce/scene_04/view_+00.mp4",
+  "target": [
+   265.0376914358058,
+   272.7854708197277
+  ],
+  "radius": 12.416640708291798,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    237.74647887323948,
+    173.52112676056336
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_04",
+  "view": "+36",
+  "video": "videos/viewforce/scene_04/view_+36.mp4",
+  "target": [
+   301.3161042604002,
+   292.00069845815483
+  ],
+  "radius": 16.04969307994841,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    448.8232308709468,
+    163.8807284539686
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_05",
+  "view": "-24",
+  "video": "videos/viewforce/scene_05/view_-24.mp4",
+  "target": [
+   666.5539712769211,
+   287.1256602193291
+  ],
+  "radius": 27.152523741010814,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    -266.062542840693,
+    19.71761062316043
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_05",
+  "view": "+00",
+  "video": "videos/viewforce/scene_05/view_+00.mp4",
+  "target": [
+   649.7965604483256,
+   308.8416939812851
+  ],
+  "radius": 27.608490368470026,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    325.9488829617913,
+    3.466666666666667
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_05",
+  "view": "+36",
+  "video": "videos/viewforce/scene_05/view_+36.mp4",
+  "target": [
+   339.71846071567575,
+   183.34758538507185
+  ],
+  "radius": 13.772273326997396,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    652.8621050594155,
+    36.56160173073195
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_06",
+  "view": "-24",
+  "video": "videos/viewforce/scene_06/view_-24.mp4",
+  "target": [
+   410.2563145222005,
+   240.5303608117171
+  ],
+  "radius": 16.220541203413582,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_06",
+  "view": "+00",
+  "video": "videos/viewforce/scene_06/view_+00.mp4",
+  "target": [
+   325.0293275395544,
+   238.8466601827616
+  ],
+  "radius": 15.066365551801626,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_06",
+  "view": "+36",
+  "video": "videos/viewforce/scene_06/view_+36.mp4",
+  "target": [
+   334.1137152353987,
+   245.86857968642073
+  ],
+  "radius": 19.794636853480956,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_07",
+  "view": "-24",
+  "video": "videos/viewforce/scene_07/view_-24.mp4",
+  "target": [
+   249.49733531784887,
+   233.33496245548153
+  ],
+  "radius": 26.840224760454596,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_07",
+  "view": "+00",
+  "video": "videos/viewforce/scene_07/view_+00.mp4",
+  "target": [
+   291.6942448265848,
+   272.9287937179825
+  ],
+  "radius": 21.963039966793815,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_07",
+  "view": "+36",
+  "video": "videos/viewforce/scene_07/view_+36.mp4",
+  "target": [
+   434.09351946848835,
+   216.14743854090474
+  ],
+  "radius": 14.348506861830634,
+  "moving_uv": [],
+  "pockets_uv": [],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_08",
+  "view": "-24",
+  "video": "videos/viewforce/scene_08/view_-24.mp4",
+  "target": [
+   376.7961116872861,
+   160.280338224874
+  ],
+  "radius": 18.07639726123303,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    387.3251215527185,
+    -32.096169311852975
+   ],
+   [
+    738.9627827300608,
+    91.1290481674635
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_08",
+  "view": "+00",
+  "video": "videos/viewforce/scene_08/view_+00.mp4",
+  "target": [
+   353.75678214334795,
+   158.23980270159447
+  ],
+  "radius": 17.971517060997186,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    581.0055865921788,
+    -22.078212290502744
+   ],
+   [
+    799.463687150838,
+    145.25139664804473
+   ]
+  ],
+  "seed": 0
+ },
+ {
+  "method": "ViewForce",
+  "scene": "scene_08",
+  "view": "+36",
+  "video": "videos/viewforce/scene_08/view_+36.mp4",
+  "target": [
+   486.0441688519061,
+   165.09914784475376
+  ],
+  "radius": 14.239707813528984,
+  "moving_uv": [],
+  "pockets_uv": [
+   [
+    920.3724636061036,
+    71.48960439208018
+   ],
+   [
+    847.8592582777318,
+    243.77873041303923
+   ]
+  ],
+  "seed": 0
+ }
+]

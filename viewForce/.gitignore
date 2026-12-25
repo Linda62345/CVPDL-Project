@@ -1,0 +1,4 @@
+env.sh
+*.so
+__pycache__/
+/out*/

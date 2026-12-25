@@ -1,0 +1,17 @@
+scene,angle,canvas_black_percent,generated_percent,kept_black_percent,removed_objects_seen,fill_seed,fill_check,video_check,physics,overall,categories,fill_reasons,video_reasons,flags
+scene_01,12,12.15,6.85,0.0,,0,pass,pass,pass,pass,,,,
+scene_01,-24,17.75,13.18,0.0,,4,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_02,12,9.7,9.62,0.0,,1,fail,fail,pass,fail,geometry:ball,"extra ball at (775,29)","frame 0: 10 balls, expected 9-9; frame 1: 10 balls, expected 9-9; frame 2: 10 balls, expected 9-9; frame 3: 10 balls, expected 9-9; frame 4: 10 balls, expected 9-9; frame 5: 10 balls, expected 9-9; fr",
+scene_02,-24,28.19,16.5,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_03,12,11.29,6.23,0.0,,0,pass,pass,pass,pass,,,,
+scene_03,-24,11.26,9.97,0.0,,0,pass,pass,pass,pass,,,,
+scene_04,12,14.63,8.94,0.0,,0,pass,pass,pass,pass,,,,
+scene_04,-24,28.61,10.03,0.0,,0,pass,pass,pass,pass,,,,
+scene_05,12,40.58,22.78,0.0,,0,fail,fail,pass,fail,geometry:ball,"extra ball at (-1,4)","frame 0: 19 balls, expected 15-18; frame 1: 19 balls, expected 15-18; frame 2: 19 balls, expected 15-18; frame 3: 19 balls, expected 15-18; frame 4: 19 balls, expected 15-18; frame 5: 19 balls, expect",no window with holes <= 10%; least-hole window used
+scene_05,-24,31.11,25.24,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_06,12,15.05,10.48,0.0,,0,pass,pass,pass,pass,,,,
+scene_06,-24,26.9,10.13,0.0,,0,pass,pass,pass,pass,,,,
+scene_07,12,17.8,10.17,0.0,,1,pass,pass,pass,pass,,,,
+scene_07,-24,35.51,22.88,0.0,,0,pass,pass,pass,pass,,,,no window with holes <= 10%; least-hole window used
+scene_08,12,28.97,14.7,0.0,,0,pass,pass,pass,pass,,,,balls+paths do not fit one window; centred on them; no window with holes <= 10%; least-hole window used
+scene_08,-24,30.82,13.28,0.0,,0,pass,pass,pass,pass,,,,balls+paths do not fit one window; centred on them; no window with holes <= 10%; least-hole window used

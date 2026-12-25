@@ -1,0 +1,850 @@
+% CVPDL 2026 Final Project Report -- Team 16
+% Compile with XeLaTeX (needed only for the CJK author names):  xelatex group_16 ; bibtex not required
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{fig/}}
+
+\definecolor{frozen}{HTML}{E6E6E6}
+\definecolor{ours}{HTML}{F3E6CF}
+\definecolor{oursdark}{HTML}{8A6A2F}
+\definecolor{verify}{HTML}{C0392B} 
+
+\newcommand{\fr}[2]{\includegraphics[width=#1]{#2}}
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{6}
+\begin{document}
+
+\title{Goal Force+: Multi-View, Dual-Target, and Multi-Round Extensions of Physics-Conditioned Video Generation}
+
+\author{
+\IEEEauthorblockN{Team 16}
+\IEEEauthorblockA{
+林采穎 \quad 吳昕醍 \quad 黃聖凱 \quad 李慈琳\\
+National Taiwan University, CVPDL Final Project, Fall 2026}
+}
+
+\maketitle
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!50,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt},
+  lim/.style={box,fill=red!8,text width=3.3cm},
+  ext/.style={box,fill=ours,text width=4.6cm},
+  arr/.style={-{Latex[length=2mm]},thick,black!60}]
+\node[box,fill=frozen,text width=3.6cm,minimum height=2.9cm] (gf) {\textbf{Goal Force} (CVPR 2026)\\[2pt] input: one image + one goal force (position, direction, magnitude)\\[2pt] model: Wan2.2-I2V-A14B + ControlNet, 81 frames\\[2pt] the model generates \emph{who} pushes the object};
+\node[lim,right=0.6cm of gf,yshift=1.05cm] (l1) {\textbf{single view}: no 3D state, view cannot change};
+\node[lim,right=0.6cm of gf] (l2) {\textbf{single goal}: no look-ahead, two targets fail};
+\node[lim,right=0.6cm of gf,yshift=-1.05cm] (l3) {\textbf{single round}: chained clips accumulate errors};
+\node[ext,right=0.6cm of l1] (e1) {\textbf{\textcircled{1} ViewForce}: shared 3D table state and physics; the same trajectory seen consistently from many views};
+\node[ext,right=0.6cm of l2] (e2) {\textbf{\textcircled{2} twoGoal}: plan one goal force so that C hits A and A then hits B, robust to the model's direction error};
+\node[ext,right=0.6cm of l3] (e3) {\textbf{\textcircled{3} Multi-round memory}: remember the original image and its objects; no accumulation over rounds};
+\foreach \a/\b in {gf/l1,gf/l2,gf/l3,l1/e1,l2/e2,l3/e3} \draw[arr] (\a.east) -- (\b.west);
+\end{tikzpicture}
+\caption{Overview. Goal Force+ keeps three kinds of state outside the frozen Goal Force model, one for each limitation. None of the extensions retrains Goal Force.}
+\label{fig:overview}
+\end{figure*}
+
+\begin{abstract}
+Goal Force (CVPR 2026) lets a user specify a \emph{goal force}, i.e., where an object should be pushed and how hard, and a video diffusion model then generates the cause (a cue, a ball, a hand) that produces that effect. The model, however, is limited to a single fixed viewpoint, a single goal, and a single round of interaction, and its outputs carry no guarantee that the generated motion is physically valid. We present \textbf{Goal Force+}, three extensions that share one principle: \emph{we never retrain Goal Force; instead we keep, outside the model, the state that the model lacks}, namely 3D geometry, physics, planning, and memory. (1) \textbf{ViewForce} lifts a single billiards photograph to a shared 3D table state, simulates ball dynamics, and renders the same event from multiple viewpoints, using original-photo pixels wherever possible and a video inpainting model (Wan2.1-VACE) only for disoccluded holes; a SAM~3-based per-frame verifier accepts or rejects every clip. Under the same verifier on eight scenes, only 1/8 Goal Force clips pass all physical checks, against 8/8 for ViewForce, and the same physical trajectory, rendered as a Gaussian control signal for the unmodified Goal Force model, raises Goal Force to 3/8. Across four viewpoints, 31/32 ViewForce clips pass, at about 55~s per clip versus about 35~min for one Goal Force clip. A second branch compiles a photograph into an interactive, browser-based physical world that can be viewed from any angle and pushed an unlimited number of times; an automatic test of silhouette agreement, depth order and physical plausibility accepts 6 of 13 unseen photographs run once with the frozen method. (2) \textbf{twoGoal} plans a single goal force that makes a cue ball hit ball~A and then A hit ball~B; it explicitly models Goal Force's direction error ($\sigma\approx41^\circ$) with Monte~Carlo simulation and learns online with a Gaussian process and Thompson sampling, succeeding in 4/8 scenes (9/32 videos, four generations per scene) against 0/8 for an unplanned baseline, while early termination by an automatic verifier reduces generation time by 21\%. (3) \textbf{Multi-round object memory} repairs the starting frame between rounds of chained generation; after eight rounds the residual in moved regions is 8.3 versus 34.7 for naive chaining.
+\end{abstract}
+
+\begin{IEEEkeywords}
+physics-conditioned video generation, novel view synthesis, video inpainting, planning under uncertainty, Thompson sampling, autoregressive drift
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Large image-to-video diffusion models such as Wan~\cite{wan2025} produce photorealistic motion, yet they ``draw'' motion rather than simulate it. Goal Force~\cite{goalforce2026} makes this motion controllable through physics: the user marks a target object and a desired force (position, direction, magnitude), and a ControlNet-conditioned~\cite{controlnet2023} Wan2.2-I2V-A14B model generates an 81-frame clip in which \emph{something} applies that force. This is an attractive interface, but three structural limits remain (Fig.~\ref{fig:overview}):
+
+\begin{itemize}
+\item \textbf{Single view.} The model has no 3D state, so the same event cannot be watched from another angle. Re-generating from a rotated photo yields a different, unrelated event.
+\item \textbf{Single goal.} The model was trained on one goal per clip and does not reason ahead, so a task such as ``hit A so that A then hits B'' usually fails.
+\item \textbf{Single round.} Chaining clips by re-using the last frame accumulates blur, colour shift, and noise; by the fifth round the scene is visibly corrupted.
+\end{itemize}
+
+In addition, even in the single-view, single-goal case the generated motion is not guaranteed to be physical: on our billiards scenes we observe balls splitting in two, disappearing, teleporting, and rolling off the table without slowing down (Fig.~\ref{fig:gf_vs_ours}).
+
+Retraining a 14B-parameter video model for each of these limits is out of reach for a course project and would discard what Goal Force already does well. We therefore pursue a different strategy, summarised as \emph{keep the state outside the model}. Each extension stores the missing information (3D scene and physics; a plan and a model of the generator's error; a memory of the original image and its objects) in an explicit external representation and either renders from it directly or uses it to steer or repair the frozen generator.
+
+Our contributions are:
+\begin{enumerate}
+\item \textbf{ViewForce, real-scene branch:} a single-photo pipeline that calibrates the table plane, recovers 3D ball centres, simulates ball dynamics with friction and restitution, and renders a shared 3D state to multiple viewpoints with original-photo pixels and VACE~\cite{vace2025} hole-filling, together with a SAM~3~\cite{sam3_2025} per-frame verifier. We also show that the physical trajectory, drawn as a per-frame Gaussian control map, steers the \emph{unmodified} Goal Force model.
+\item \textbf{ViewForce, interactive branch:} a ``world compiler'' that turns imperfect perception (SAM~3, Depth Anything~V2~\cite{dav2_2024}, SAM~3D~\cite{sam3d2025}, Qwen3-VL~\cite{qwen3vl2025}) into an explicit, executable rigid-body world that can be viewed from any camera and manipulated without limit in a web browser, with render-and-compare fitting and an automatic geometric and physical acceptance test.
+\item \textbf{twoGoal:} an error-aware planner that chooses the goal-force direction maximising the probability of a dual collision \emph{under the generator's own direction noise}, plus online learning with a Gaussian process and Thompson sampling driven only by an automatic verifier.
+\item \textbf{Multi-round object memory:} training-free inter-round repair (static-region restoration and moved-region patch correction) that stops error accumulation over up to eight rounds.
+\end{enumerate}
+
+%=====================================================================
+\section{Related Work}
+%=====================================================================
+\textbf{Physics-conditioned video generation.} Image-to-video models~\cite{svd2023,wan2025} learn appearance and plausible motion from data but frequently violate conservation laws and object permanence~\cite{physicsiq2025}. PhysGen~\cite{physgen2024} and PhysDreamer~\cite{physdreamer2024} pair an explicit simulator with a generative renderer; Goal Force~\cite{goalforce2026}, the paper we extend, instead conditions a video model on a goal force and trains it on synthetic causal primitives (collisions, dominoes) so that it generalises zero-shot to real scenes. Our ViewForce branch is closer in spirit to PhysGen (simulate, then render) but renders from the original photograph plus inpainting, and we additionally feed the simulated trajectory back into Goal Force as a control signal.
+
+\textbf{Novel views from a single image.} Camera-controlled video models~\cite{motionctrl2024} and reconstruction-then-generation methods such as ViewCrafter~\cite{viewcrafter2024} synthesise new views, but each view is generated independently and is not guaranteed to show the same dynamic event. Feed-forward 3D networks such as VGGT~\cite{vggt2025} and monocular depth models~\cite{dav2_2024} provide geometry from one image; we use them only as perception and enforce consistency with an explicit shared state.
+
+\textbf{Segmentation, inpainting and 3D assets.} We rely on SAM~2~\cite{sam2_2024} and SAM~3~\cite{sam3_2025} for masks and tracking, on VACE~\cite{vace2025} (built on Wan2.1) for video inpainting, on SAM~3D~\cite{sam3d2025} for object meshes, and on Qwen3-VL~\cite{qwen3vl2025} for object categories. DINOv2~\cite{dinov2_2024} features were tested for deformation detection.
+
+\textbf{Planning under model uncertainty.} Our twoGoal planner treats the generator as a noisy actuator and uses Monte~Carlo estimates of success, Gaussian-process~\cite{gpml2006} surrogates, and Thompson sampling~\cite{thompson1933,russo2018tutorial}, the standard tools of Bayesian optimisation. SPIRAL~\cite{spiral2026} splits long action-conditioned generation into stages, scores each stage with a critic, and regenerates or replans on failure. We attempted to combine this reflect-and-retry strategy with our physics planner; it did not work for tight physical collisions, and we report this negative result in Sec.~\ref{sec:tg_results}.
+
+\textbf{Error accumulation in chained generation.} Autoregressive extension of video models is known to drift. Our multi-round memory is a training-free alternative that repairs only the conditioning frame between rounds.
+
+%=====================================================================
+\section{Preliminaries: Goal Force}
+%=====================================================================
+Goal Force~\cite{goalforce2026} takes an image $I$ and a control video $c_{1:T}$ that encodes the goal force as a Gaussian blob moving from the target object's position along the desired direction, with magnitude encoded in the blob's trajectory. A ControlNet branch injects $c_{1:T}$ into Wan2.2-I2V-A14B, which outputs $T{=}81$ frames at 15~fps. The model can also accept a \emph{direct force} applied to the actor (e.g., the cue ball). Throughout this work we use the released checkpoint (step~3000) with frozen weights.
+
+%=====================================================================
+\section{Extension 1: ViewForce}
+%=====================================================================
+\subsection{Real-scene multi-view rendering}
+\label{sec:vf}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3mm,
+  fz/.style={draw=black!45,fill=frozen,rounded corners=2pt,font=\scriptsize,align=center,minimum width=1.55cm,minimum height=0.62cm},
+  ev/.style={draw=black!35,fill=white,rounded corners=2pt,font=\scriptsize,align=center,text width=2.0cm,minimum height=0.62cm},
+  ou/.style={draw=oursdark,fill=ours,rounded corners=2pt,font=\scriptsize,align=center,text width=2.7cm,minimum height=0.66cm},
+  ve/.style={draw=verify,dashed,fill=white,rounded corners=2pt,font=\scriptsize,align=center,text width=2.6cm,minimum height=0.62cm},
+  arr/.style={-{Latex[length=1.6mm]},black!60},
+  grp/.style={draw=black!35,dashed,rounded corners=3pt,inner sep=4pt}]
+% input
+\node[inner sep=0] (img) {\includegraphics[width=1.9cm]{vs_03_gf_0.jpg}};
+\node[font=\scriptsize,align=center,below=1pt of img] (imgl) {input $I$: one photo\\+ cue-ball force $F$};
+% perception
+\node[fz,right=7mm of img,yshift=7mm] (sam) {SAM 3};
+\node[fz,below=of sam] (vggt) {VGGT};
+\node[fz,below=of vggt] (det) {SAM 3 detect};
+\node[ev,right=2mm of sam] (m) {instance masks $M$\\ ball / table / person / cue};
+\node[ev,right=2mm of vggt] (d) {depth $D$, camera $K$};
+\node[ev,right=2mm of det] (c2) {2D ball centre, radius};
+\begin{scope}[on background layer]\node[grp,fit=(sam)(m)(det)(c2),label={[font=\scriptsize\bfseries]above:(a) perception (frozen)}] (ga) {};\end{scope}
+% ours
+\node[ou,right=8mm of m] (cal) {table calibration\\plane fit, focal length, cushions};
+\node[ou,below=of cal] (b3d) {3D ball centres\\ray--plane intersection};
+\node[ou,below=of b3d] (phy) {table physics: friction,\\ cushion $e{=}0.75$, ball $e{=}0.95$};
+\node[ou,below=of phy] (rule) {consistency rules: hide person\\before fill; photo edge $\neq$ cushion};
+\begin{scope}[on background layer]\node[grp,fit=(cal)(rule),label={[font=\scriptsize\bfseries]above:(b) scene \& physics (ours)}] (gb) {};\end{scope}
+% state
+\node[draw=oursdark,thick,fill=ours!60,rounded corners=3pt,font=\scriptsize,align=center,text width=1.6cm,right=6mm of b3d,yshift=-4mm] (S) {\textbf{shared 3D state} $\mathcal S$\\[1pt] $p_i(t)$, plane $H$, $K$, depth mesh};
+% render
+\node[ou,right=6mm of S,yshift=12mm] (proj) {multi-view projection\\ pixels from photo, $\theta\!\in\![-24^\circ,36^\circ]$};
+\node[fz,below=of proj,minimum width=2.7cm] (vace) {Wan2.1-VACE: fill only\\ holes unseen in the photo};
+\node[ve,below=of vace] (ver) {per-frame verifier (SAM 3):\\ count, target, pass-through, drift, speed};
+\begin{scope}[on background layer]\node[grp,fit=(proj)(ver),label={[font=\scriptsize\bfseries]above:(c) render \& verify}] (gc) {};\end{scope}
+\node[ou,below=7mm of S,text width=1.9cm,xshift=2mm] (guide) {(d) guide Goal Force: trajectory $\to$ Gaussian control};
+\draw[arr] (img.east) -- (ga.west);
+\draw[arr] (ga.east) -- (gb.west);
+\draw[arr] (gb.east) -- (S.west);
+\draw[arr] (S.east) -- (gc.west);
+\draw[arr] (S.south) -- (guide.north);
+\end{tikzpicture}
+\caption{ViewForce real-scene pipeline. (a) Frozen foundation models extract masks, depth/camera, and ball detections from one photo. (b) Our code converts this evidence into table coordinates and simulates every ball. (c) The single shared state $\mathcal S$ is projected to each view; only pixels never seen in the photo are inpainted by VACE, and every frame is verified. (d) The same trajectory can also steer Goal Force. Grey: frozen pre-trained models; beige: our implementation; dashed red: acceptance test (a failed clip is reported as a failure, never cherry-picked away).}
+\label{fig:vf_pipeline}
+\end{figure*}
+
+Fig.~\ref{fig:vf_pipeline} summarises the pipeline. Its input is one photograph $I$ and a force $F$ (start point and direction) applied to the cue ball.
+
+\textbf{Perception (frozen).} SAM~3~\cite{sam3_2025} gives instance masks for balls, cloth, people and cues. VGGT~\cite{vggt2025} gives per-pixel depth $D$ and intrinsics $K$, hence a 3D point for every pixel. A SAM~3 ball detector gives each ball's 2D centre $u_i$ and radius.
+
+\textbf{Table calibration and 3D ball centres.} We fit the table plane $H=\{X: n^\top X+d=0\}$ robustly to the depth points inside the cloth mask, refine the focal length so that the cushions are mutually orthogonal, and detect cushion lines. Each ball centre is recovered by intersecting the back-projected ray with the plane and lifting by the ball radius $r$:
+\begin{equation}
+X_i=\lambda_i K^{-1}\tilde u_i,\quad \lambda_i=\frac{-d}{n^\top K^{-1}\tilde u_i},\quad P_i=X_i+r\,n .
+\end{equation}
+Because a ball's silhouette centre is not exactly the projection of its 3D centre, we refine $u_i$ before lifting; Table~\ref{tab:refine} reports the effect against manually clicked centres.
+
+\textbf{Table physics.} Ball positions $p_i(t)$ on the plane evolve with rolling friction (constant deceleration), cushion reflection with restitution $e_c{=}0.75$, and ball--ball impulses with $e_b{=}0.95$:
+\begin{align}
+v &\leftarrow v-\mu g\,\Delta t\,\hat v,\\
+v' &= v-(1+e_c)(v\cdot n_c)\,n_c \quad\text{(cushion)},\\
+\Delta v_{1,2} &= \mp\tfrac{1+e_b}{2}\big((v_1-v_2)\cdot \hat n_{12}\big)\hat n_{12}\quad\text{(balls)}.
+\end{align}
+Pockets are given as input points on the photo, like the force arrow; a moving ball whose centre comes within $2.1r$ of a pocket (derived from standard snooker pocket and ball sizes) drops in and is removed. The initial speed is set so that the struck ball travels $30r$, including cushion rebounds. The simulator is checked automatically for every scene: centres never leave the playing surface, reflection angle equals incidence angle to within $1^\circ$, momentum error in collisions is below $10^{-6}$, and speed never increases without an event.
+
+\textbf{Rendering from one shared state.} For each target view we rotate the camera about the vertical axis through the table centre by $\theta\in\{-24^\circ,-12^\circ,0^\circ,+12^\circ,+24^\circ,+36^\circ\}$ and re-project the depth mesh of the photograph, so that every visible pixel comes from the original photo; experiments use $-24^\circ$, $0^\circ$, $+12^\circ$ and $+36^\circ$. Moving balls are removed from their original location (together with their contact shadow) and re-inserted at $\pi_\theta(p_i(t))$ with a dynamic shadow. Regions not observed in the photo (disocclusions, outside the original frame) are filled by Wan2.1-VACE~\cite{vace2025}; its first frame is blended with the trusted projection into a static plate (Fig.~\ref{fig:stages}). Since every view projects the same $p_i(t)$, cross-view consistency holds by construction.
+
+\textbf{Consistency rules.} Two rules proved necessary: (i) people, hands and cues are masked out \emph{before} the plate is inpainted, and the cloth beneath hand and cue is completed first, otherwise VACE extends the person into the table; (ii) the image border is never treated as a cushion, so balls do not ``bounce'' off the photo edge.
+
+\textbf{Per-frame verifier.} Every output frame is re-segmented by SAM~3 and the balls are tracked. A clip passes only if (i) the ball count never changes (a ball entering a pocket is not an error), (ii) the target ball is never lost inside the frame, (iii) no ball passes through a cushion (centre more than $1r$ beyond the table edge for two consecutive frames; evaluated on clips that reach a cushion), (iv) balls that were not hit stay still (drift $\le0.1r$), and (v) the target never speeds up without a collision. The same verifier scores all methods.
+
+\textbf{Physics-guided Goal Force.} The simulated centres of the struck and the hit balls, projected into the $+12^\circ$ view, are drawn as Gaussian blobs (radius 20~px), one channel per ball:
+\begin{equation}
+c_t^{(k)}(x)=\exp\!\Big(-\tfrac{\|x-\pi(p_k(t))\|^2}{2\sigma^2}\Big),\quad k\in\{\text{striker},\text{hit}\}.
+\end{equation}
+This replaces the hand-drawn control map of Goal Force without changing any weights; the initial direction equals the simulated initial velocity and the force magnitude is 180.
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{cc}
+\fr{0.49\linewidth}{st_projection.png} & \fr{0.49\linewidth}{st_valid.png}\\[-1pt]
+\scriptsize (a) photo pixels projected to $+12^\circ$ & \scriptsize (b) valid-projection mask\\
+\fr{0.49\linewidth}{st_vaceinput.png} & \fr{0.49\linewidth}{st_vaceraw.png}\\[-1pt]
+\scriptsize (c) VACE input (grey = to fill) & \scriptsize (d) VACE output\\
+\fr{0.49\linewidth}{st_plate.png} & \fr{0.49\linewidth}{st_final.png}\\[-1pt]
+\scriptsize (e) static plate (target ball removed) & \scriptsize (f) final frame 16 (ball re-inserted)\\
+\end{tabular}
+\caption{Intermediate results of the $+12^\circ$ rendering for scene~03. Only pixels outside the valid mask (b) are generated; the plate (e) is a blend of trusted projection and the VACE first frame, and the moving red ball is re-inserted from the shared 3D trajectory (f).}
+\label{fig:stages}
+\end{figure}
+
+\subsection{Interactive physical world from one photo}
+\label{sec:world}
+A rendered video is still a fixed recording. The second ViewForce branch replaces ``generate a video'' with ``generate a world'' (Fig.~\ref{fig:world_pipeline}): one photograph is compiled into an explicit rigid-body world file $W$ (object IDs, shapes, poses, colliders, joints, mass, friction, camera) that a physics engine executes and any number of cameras observe. No per-photo parameter, manual mask or manual position is used; every rule below is shared by all photos.
+
+\textbf{Perception (frozen).} SAM~3~\cite{sam3_2025} is queried with a fixed vocabulary of 81 concept prompts (balls, blocks, dominoes, chess pieces, cars, supports such as table, floor or grass, and agents such as hands and cues), and Depth Anything~V2~\cite{dav2_2024} gives relative depth. For the hand-tuned showcase scenes we additionally used Qwen3-VL~\cite{qwen3vl2025} to name occluded chess pieces and SAM~3D~\cite{sam3d2025} meshes for toy cars; the automatic pipeline evaluated below does not use them.
+
+\textbf{World compiler (ours).} Perception is incomplete and contradictory, so the compiler turns it into a physically consistent world in five rule-based stages:
+\begin{enumerate}
+\item \emph{Evidence cleaning:} remove duplicates, reflections, agents (hands, cues) and distant specks; merge a group mask with its members; fall back to generic everyday-object prompts only when the specific concepts find no confident object.
+\item \emph{Support and camera:} estimate focal length and the ground plane from depth, choose the support each object stands on from its contact points, and fix the metric scale from a standard-size object (a pool ball is 57.15~mm) when one is present.
+\item \emph{Shape:} spheres (with a circle fit that ignores image-border pixels for truncated balls), boxes, and rotationally symmetric ``lathe'' solids whose profile is read from the mask; structural priors recognise the $8{\times}8$ chessboard lattice, upright domino rows and stacks.
+\item \emph{Render-and-compare fitting:} each box and lathe is projected back into the photo and its ground position, yaw and size are optimised so that its visible silhouette matches its own mask, with its base kept on its original support and pixels hidden by nearer objects not counted as errors. This resolves most of the near-small/far-large ambiguity of a single view.
+\item \emph{Physical properties and start state:} class priors for mass, friction and restitution, exact inertia for lathes, rolling resistance chosen from the support material (about $0.01g$ on cloth or hard floors, $0.06g$ on grass, sand or carpet, applied only while a ball touches its support), and separation of initially interpenetrating bodies.
+\end{enumerate}
+The world is simulated with Cannon-es~\cite{cannones} at a fixed internal step of $\Delta t=1/1920$~s and rendered with Three.js~\cite{threejs}. User actions (drag to push, grab, aim, reset) act directly on $W$; no video model is called during interaction, so the loop runs in real time in a laptop browser.
+
+\textbf{Automatic acceptance test.} We found that our earlier check (``the world is stable, a push moves something, and a contact happens'') accepted 19 of 20 development photos although only 7--9 looked right, because it is blind to geometry. The test used below (V21) therefore also checks:
+\begin{itemize}
+\item \emph{Silhouette agreement:} every body is projected with its full 3D shape, far to near so that nearer bodies occlude; the median and the area-weighted IoU with its own mask must both be $\ge 0.5$, and at most 40\% of any body's silhouette may fall on background.
+\item \emph{Depth order:} for object pairs that the depth network clearly orders ($>15\%$ difference), the world must agree; pairs at nearly equal depth must not be placed more than $1.8\times$ apart. At most 25\% of pairs may contradict.
+\item \emph{Physical plausibility under a gentle push} (0.4 of the earlier push speed): total energy never increases by more than 10\% of the injected kinetic energy, no passive body moves faster than $2.2\times$ the push, nothing is launched, interpenetration stays below 10\% of the smaller body, no body moves before a chain of contacts reaches it, and nothing sinks or floats in the first second.
+\end{itemize}
+Whether any push can make two bodies interact, and confident detections that were not built, are reported but not scored: two cars a street apart are correctly non-interacting.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  mdl/.style={fill=frozen,rounded corners=2pt,align=center,text width=1.9cm,minimum height=0.8cm,font=\footnotesize\bfseries},
+  outb/.style={draw=black!25,fill=white,rounded corners=2pt,align=center,text width=2.1cm,minimum height=0.8cm},
+  stg/.style={draw=oursdark,fill=white,rounded corners=3pt,align=center,text width=4.4cm,minimum height=1.05cm},
+  sim/.style={fill=frozen,rounded corners=2pt,align=center,text width=3.6cm,minimum height=0.8cm},
+  arr/.style={-{Latex[length=1.8mm]},black!55},
+  panel/.style={rounded corners=4pt,inner sep=7pt}]
+% ---- input
+\node (in) {\includegraphics[width=2.9cm,trim=0 732 1292 406,clip]{vf_cases.jpg}};
+\node[below=1mm of in,align=center,font=\footnotesize\bfseries] (inl) {input $I$\\single RGB photo};
+% ---- (a) perception
+\node[mdl,right=1.2cm of in,yshift=2.55cm] (sam) {SAM 3};
+\node[outb,right=4mm of sam,inner sep=1pt] (samo) {\includegraphics[width=2.1cm,trim=646 732 646 406,clip]{vf_cases.jpg}};
+\node[font=\scriptsize,below=0mm of samo] (samol) {instance masks $M$ (81 concepts)};
+\node[mdl,below=0.75cm of sam] (dep) {Depth\\Anything V2};
+\node[outb,right=4mm of dep] {relative depth $D$};
+\node[mdl,below=0.55cm of dep] (qw) {Qwen3-VL$^\dagger$};
+\node[outb,right=4mm of qw] {piece class $c$};
+\node[mdl,below=0.55cm of qw] (s3d) {SAM~3D$^\dagger$};
+\node[outb,right=4mm of s3d] (s3do) {object mesh $S$};
+\foreach \x in {sam,dep,qw,s3d}{\draw[arr] (\x.east) -- ++(4mm,0);}
+\begin{scope}[on background layer]
+\node[panel,draw=black!35,dashed,fit=(sam)(samo)(samol)(s3do),label={[anchor=south west,font=\footnotesize\bfseries,text=black!70]north west:(a) perception (frozen models)}] (pa) {};
+\end{scope}
+% ---- (b) world compiler
+\node[stg,right=1.3cm of samo,yshift=-0.15cm] (b1) {\textbf{\color{oursdark}evidence cleaning}\\{\scriptsize reflections, agents, duplicates, group masks}};
+\node[stg,below=3mm of b1] (b2) {\textbf{\color{oursdark}support, camera, metric scale}\\{\scriptsize contacts, ground plane, focal length, standard sizes}};
+\node[stg,below=3mm of b2] (b3) {\textbf{\color{oursdark}shapes \& structural priors}\\{\scriptsize sphere / box / lathe, board lattice, domino rows, stacks}};
+\node[stg,below=3mm of b3] (b4) {\textbf{\color{oursdark}render-and-compare fitting}\\{\scriptsize silhouette vs.\ own mask, occlusion-aware}};
+\node[stg,below=3mm of b4] (b5) {\textbf{\color{oursdark}physical properties \& start state}\\{\scriptsize mass, friction, inertia, rolling resistance, separation}};
+\foreach \x/\y in {b1/b2,b2/b3,b3/b4,b4/b5}{\draw[arr,oursdark] (\x.south) -- (\y.north);}
+\begin{scope}[on background layer]
+\node[panel,draw=oursdark,thick,fill=ours,fit=(b1)(b5),label={[anchor=south west,font=\footnotesize\bfseries,text=oursdark]north west:(b) world compiler (ours)}] (pb) {};
+\end{scope}
+% ---- world W
+\node[draw=oursdark,thick,fill=white,minimum width=2.3cm,minimum height=3.6cm,right=1.1cm of b3,xshift=0.1cm] (w) {};
+\node[draw=oursdark,fill=white,minimum width=2.3cm,minimum height=3.6cm] at ($(w)+(0.12,0.12)$) {};
+\node[draw=oursdark,thick,fill=white,minimum width=2.3cm,minimum height=3.6cm,align=center] (w) at (w) {{\Huge\bfseries\color{oursdark}W}\\[3mm]object IDs, poses\\colliders, joints\\mass, friction\\camera};
+\node[below=1mm of w,align=center,font=\footnotesize\bfseries] (wl) {shared world $W$\\world.json};
+% ---- acceptance
+\node[draw=verify,dashed,rounded corners=3pt,fill=white,align=center,text width=3.4cm,below=0.5cm of wl] (acc) {\textbf{\color{verify}automatic acceptance}\\{\scriptsize silhouette IoU, depth order, gentle-push physics}};
+\draw[arr,verify,dashed] (wl.south) -- (acc.north);
+% ---- (c) simulation & views
+\node[sim,right=1.4cm of w,yshift=2.9cm] (cn) {\textbf{Cannon-es}\\$\Delta t=1/1920$\,s $\to W_t$};
+\node[sim,below=4mm of cn] (tj) {\textbf{Three.js}, any number of cameras};
+\node[below=3mm of tj.south west,anchor=north west,inner sep=0] (v1) {\includegraphics[width=1.95cm]{chess_1.jpg}};
+\node[below=3mm of tj.south east,anchor=north east,inner sep=0] (v2) {\includegraphics[width=1.95cm]{chess_9.jpg}};
+\node[font=\scriptsize,below=0.5mm of v1] (v1l) {view 1};
+\node[font=\scriptsize,below=0.5mm of v2] (v2l) {view 2};
+\node[draw=verify,thick,rounded corners=3pt,fill=white,align=center,text width=3.4cm,minimum height=0.9cm,below=4mm of v1l.south west,anchor=north west] (ua) {\textbf{\color{verify}user action $a_t$}\\{\scriptsize grab, push, aim, reset}};
+\draw[arr] (cn) -- (tj);
+\begin{scope}[on background layer]
+\node[panel,draw=black!35,dashed,fit=(cn)(ua)(v2),label={[anchor=south west,font=\footnotesize\bfseries,text=black!70]north west:(c) simulation \& multi-view display}] (pc) {};
+\end{scope}
+% ---- flow arrows
+\draw[arr,thick] (in.east) -- (pa.west|-in.east);
+\draw[arr,thick] (pa.east|-b3) -- (pb.west|-b3);
+\draw[arr,thick] (pb.east|-w) -- (w.west);
+\draw[arr,thick] (w.east) -- (pc.west|-w);
+\draw[arr,verify,dashed,thick] (ua.west) -- ++(-0.5,0) |- ($(w.east)+(0,-1.2)$);
+\end{tikzpicture}}
+\caption{Architecture of the interactive branch. (a) Frozen pretrained models extract incomplete evidence from one RGB photo. (b) Our world compiler turns it into an explicit, savable shared world $W$, which (dashed red, bottom) is accepted or rejected automatically. (c) One physics computation; any camera observes the same $W_t$, and user actions act directly on $W$. Grey: off-the-shelf models, no network trained; beige: this work. $^\dagger$Used only for the hand-tuned showcase scenes, not by the automatic pipeline.}
+\label{fig:world_pipeline}
+\end{figure*}
+
+%=====================================================================
+\section{Extension 2: twoGoal, Dual-Target Planning}
+%=====================================================================
+\textbf{Task.} Given a photo with a cue ball C, a first target A, a second target B, and user-drawn desired directions for A and B (Fig.~\ref{fig:tg_task}a), produce \emph{one} Goal Force video in which C strikes A and then A (or C) strikes B. Only one goal-force arrow is placed, on A (magnitude 400), together with a text prompt; neither C nor B receives a force. Goal Force was trained on single goals, so this is a test of planning around a model that cannot plan.
+
+\textbf{Pre-generation planning.} The action space is 3600 pushes (360 directions $\times$ 10 magnitudes). An inverse model (goal $\to$ push) and a forward model (push $\to$ outcome), two MLPs trained on about 36k simulated 2D billiards scenes, propose candidates: the inverse model inverts the desired outcome, and the forward model predicts each push and adds valid, cushion-free candidates. A geometric check keeps only shots in which C reaches A directly and the ball that must hit B has a straight line to B.
+
+\textbf{Error-aware direction selection.} Goal Force does not follow the requested direction exactly. Measured on \emph{other} scenes (to avoid peeking at the test scene), A's realised direction is
+\begin{equation}
+\phi=\theta+b+\varepsilon,\qquad \varepsilon\sim\mathcal N(0,41^{\circ 2}),
+\end{equation}
+where $\theta$ is the requested direction and $b$ a scene-specific bias. For each candidate $\theta$ we draw $N{=}400$ samples and estimate
+\begin{equation}
+\hat P(\theta)=\frac1N\sum_{k=1}^{N}\mathbb 1\big[\text{B is hit}\mid \phi_k=\theta+\hat b+\varepsilon_k\big].
+\end{equation}
+The planner therefore prefers directions that still hit B when the model deviates, rather than the geometrically optimal one: a small, distant B covers only a thin slice of the error fan, whereas a B near A's path covers most of it (Fig.~\ref{fig:tg_task}b,c). Prompts are planned jointly (four templates P1--P4, e.g., ``A stays still until C hits it'').
+
+\textbf{Online learning.} After each generation an automatic verifier tracks the three balls and decides whether the order C$\to$A$\to$B occurred. A Gaussian process~\cite{gpml2006} over (direction, prompt) models the per-scene success probability, and Thompson sampling~\cite{thompson1933,russo2018tutorial} chooses the next pair. The bias $b$ is updated with Bayesian shrinkage, because most of the deviation is random: a single observed deviation moves $\hat b$ by only about 12\% of its size. Prompt effects are shared across scenes. No human labels are used inside the loop.
+
+\textbf{Early termination.} The verifier runs on the partial video at 60\% of the denoising schedule (step~30). Generation is stopped if A starts moving before C reaches it, if B moves before it is hit, or if the collision order is clearly wrong.
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{cc}
+\fr{0.49\linewidth}{tg_input.jpg} & \fr{0.49\linewidth}{tg_planned.jpg}\\[-1pt]
+\scriptsize (a) user goals: A $\to$ 221$^\circ$, B $\to$ 348$^\circ$ & \scriptsize (b) planned goal force on A only (255$^\circ$)\\
+\fr{0.49\linewidth}{tg_fan_low.png} & \fr{0.49\linewidth}{tg_fan_high.png}\\[-1pt]
+\scriptsize (c) small, far B: low $\hat P(\theta)$ & \scriptsize (d) B near A's path: high $\hat P(\theta)$\\
+\end{tabular}
+\caption{twoGoal. (a) The user specifies where A and B should go; (b) the planner outputs a single goal force on A. (c, d) Error fans: the shaded wedge is A's realised direction under direction noise ($\sigma\approx41^\circ$); the highlighted part hits B.}
+\label{fig:tg_task}
+\end{figure}
+
+%=====================================================================
+\section{Extension 3: Multi-Round Object Memory}
+\label{sec:mr}
+%=====================================================================
+To issue a sequence of commands to the same scene, the naive approach starts round $k{+}1$ from the last frame $L_k$ of round $k$. Every round adds blur, colour shift and noise, and the errors compound (Fig.~\ref{fig:mr_problem}). We keep the original image $I_0$ and an object list as memory and repair the starting frame between rounds, without touching the model.
+
+\textbf{Layer 1: restore unchanged regions.} From the round-$k$ video we compute a static mask $M_k$ of pixels whose change over the clip stays below a threshold, and set
+\begin{equation}
+S_{k+1}=M_k\odot I_0+(1-M_k)\odot L_k .
+\end{equation}
+
+\textbf{Patch correction: clear residue in moved regions.} Layer~1 keeps generated pixels wherever anything moved, so trails left by rolling balls and falling dominoes still accumulate. Inside $1-M_k$ we first inpaint an object-free background $\hat B$ from its surroundings and compare: pixels with $|L_k-\hat B|$ above a threshold are kept as objects, the rest are replaced by $\hat B$.
+
+\textbf{Object list (preliminary).} SAM~2~\cite{sam2_2024} builds an object list from $I_0$ and tracks it through each round; objects that appear from nowhere are removed before the next round. After each round SAM~2 also verifies that the commanded object actually moved.
+
+Two alternatives were tried and abandoned: locking objects during generation (balls split) and detecting deformation with DINOv2~\cite{dinov2_2024} features (too many false positives).
+
+\textbf{Metrics.} \emph{Static drift} is the mean absolute grey-level difference between the round's last frame and $I_0$ over the static region. \emph{Moved-region residual} is the median absolute grey-level difference over pixels that moved during the interaction and contain no object in $I_0$. Both are lower-is-better and comparable only within a scene.
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{cc}
+\fr{0.49\linewidth}{mr_orig.jpg} & \fr{0.49\linewidth}{mr_naive5.jpg}\\[-1pt]
+\scriptsize (a) original image & \scriptsize (b) naive chaining, end of round 5
+\end{tabular}
+\caption{Error accumulation in naive multi-round Goal Force: after five rounds the background is covered in noise and the melon and board are deformed.}
+\label{fig:mr_problem}
+\end{figure}
+
+%=====================================================================
+\section{Experiments}
+%=====================================================================
+\subsection{Setup}
+\textbf{ViewForce.} Eight billiards photographs (scenes 01--08; 3 to 19 balls, pool and snooker, with and without people, cues, and racks), all processed with one configuration file and no per-scene branches. The baselines are the original Goal Force and Goal Force guided by our trajectory, given the same photo and force direction in the $+12^\circ$ view. The main comparison uses seed~0 for every method; three scenes (01, 02, 05) were additionally run with seeds 1 and 2. Timing is measured on an RTX~4090.
+
+\textbf{twoGoal.} Eight billiards scenes (pool1--pool5, pool6b, pool7, pool8). Each scene receives four generations; a scene counts as a success if at least one of them is confirmed by manual inspection, and we also report the per-video rate. The \emph{unplanned baseline} places the user's arrow directly as one goal force (on A or on B) with a caption describing the goals or the collision order, four generations per scene. We also compare against two earlier planners that use the same control (one goal force on A, no direct force on C). The \emph{physics-prior planner} also uses Bayesian optimisation and online learning, but lacks three components of ours: the learned candidates, the error-aware success probability, and joint prompt planning. The \emph{stage-wise variant} is our attempt to combine the planner with SPIRAL~\cite{spiral2026}, generating and checking the two collisions as separate stages.
+
+\textbf{Multi-round.} Four development scenes (billiards + dominoes, chess, tennis, melon) with three seeds, plus six unseen scenes with the same settings.
+
+\subsection{ViewForce: physical validity against Goal Force}
+\label{sec:exp_vf_first}
+Table~\ref{tab:gf_vs_ours} compares the three methods in the $+12^\circ$ view. The original Goal Force passes every check in only 1 of 8 scenes: balls appear or vanish in five scenes and bystander balls move in four (up to $11r$). Guiding it with our trajectory raises this to 3/8, mainly by keeping bystanders still (7/8) and reducing spurious balls (5/8), although it adds self-acceleration in some scenes. ViewForce passes all checks in 8/8 scenes, with a largest bystander drift of $0.007r$. Allowing three seeds lifts Goal Force to 2/3 and its guided version to 3/3 on the selected scenes, at three times the cost: one Goal Force clip takes about 35~min, versus about 55~s for ViewForce, and one ViewForce simulation serves every viewpoint.
+
+Key frames in Fig.~\ref{fig:gf_vs_ours} show the typical failure modes of the original model: teleporting (03), splitting (02, 08), disappearing together with the hand and cue (05), and rolling off the table without deceleration (07).
+
+\begin{table}[t]
+\centering
+\caption{Physical validity in the $+12^\circ$ view (8 scenes, seed 0), same verifier. Pass-through is evaluated on clips that reach a cushion.}
+\label{tab:gf_vs_ours}
+\setlength{\tabcolsep}{3pt}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+Check (clips passing) & GF~\cite{goalforce2026} & GF + our physics & Ours\\
+\midrule
+Ball count never changes & 3/8 & 5/8 & \textbf{8/8}\\
+Target not lost in frame & 8/8 & 7/8 & \textbf{8/8}\\
+No cushion pass-through & 3/5 & 4/4 & \textbf{5/5}\\
+Bystander balls still ($\le0.1r$) & 4/8 & 7/8 & \textbf{8/8}\\
+No self-acceleration & 7/8 & 5/8 & \textbf{8/8}\\
+\midrule
+\textbf{All checks passed} & 1/8 & 3/8 & \textbf{8/8}\\
+Best of seeds 0--2 (01, 02, 05) & 2/3 & 3/3 & 3/3 (seed 0)\\
+Max.\ bystander drift & $11.0r$ & $15.7r$ & $\mathbf{0.007r}$\\
+GPU time per clip & $\approx$35 min & $\approx$35 min & $\approx$\textbf{55 s}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{0.6}
+\begin{tabular}{r cc @{\hspace{4pt}} cc @{\hspace{4pt}} cc}
+& \multicolumn{2}{c}{\footnotesize frame 0 (input)} & \multicolumn{2}{c}{\footnotesize frame 40} & \multicolumn{2}{c}{\footnotesize frame 80}\\
+& \scriptsize Goal Force & \scriptsize Ours & \scriptsize Goal Force & \scriptsize Ours & \scriptsize Goal Force & \scriptsize Ours\\
+\rotatebox{90}{\scriptsize\, 03} &
+\fr{0.158\linewidth}{vs_03_gf_0.jpg}&\fr{0.158\linewidth}{vs_03_ours_0.jpg}&\fr{0.158\linewidth}{vs_03_gf_40.jpg}&\fr{0.158\linewidth}{vs_03_ours_40.jpg}&\fr{0.158\linewidth}{vs_03_gf_79.jpg}&\fr{0.158\linewidth}{vs_03_ours_79.jpg}\\
+\rotatebox{90}{\scriptsize\, 02} &
+\fr{0.158\linewidth}{vs_02_gf_0.jpg}&\fr{0.158\linewidth}{vs_02_ours_0.jpg}&\fr{0.158\linewidth}{vs_02_gf_40.jpg}&\fr{0.158\linewidth}{vs_02_ours_40.jpg}&\fr{0.158\linewidth}{vs_02_gf_79.jpg}&\fr{0.158\linewidth}{vs_02_ours_79.jpg}\\
+\rotatebox{90}{\scriptsize\, 08} &
+\fr{0.158\linewidth}{vs_08_gf_0.jpg}&\fr{0.158\linewidth}{vs_08_ours_0.jpg}&\fr{0.158\linewidth}{vs_08_gf_40.jpg}&\fr{0.158\linewidth}{vs_08_ours_40.jpg}&\fr{0.158\linewidth}{vs_08_gf_79.jpg}&\fr{0.158\linewidth}{vs_08_ours_79.jpg}\\
+\rotatebox{90}{\scriptsize\, 05} &
+\fr{0.158\linewidth}{vs_05_gf_0.jpg}&\fr{0.158\linewidth}{vs_05_ours_0.jpg}&\fr{0.158\linewidth}{vs_05_gf_40.jpg}&\fr{0.158\linewidth}{vs_05_ours_40.jpg}&\fr{0.158\linewidth}{vs_05_gf_79.jpg}&\fr{0.158\linewidth}{vs_05_ours_79.jpg}\\
+\rotatebox{90}{\scriptsize\, 07} &
+\fr{0.158\linewidth}{vs_07_gf_0.jpg}&\fr{0.158\linewidth}{vs_07_ours_0.jpg}&\fr{0.158\linewidth}{vs_07_gf_40.jpg}&\fr{0.158\linewidth}{vs_07_ours_40.jpg}&\fr{0.158\linewidth}{vs_07_gf_79.jpg}&\fr{0.158\linewidth}{vs_07_ours_79.jpg}\\
+\end{tabular}
+\caption{Key frames of Goal Force and ViewForce for the same photo, the same force and the same $+12^\circ$ view (the yellow arrow in some frames marks the applied force). Scene 03: Goal Force's red ball does not roll right but teleports next to the rack, leaving ghosting and an extra cue; ours decelerates along the force and stops before the cushion while the other nine balls stay put. 02: the red ball splits into two and a dark shadow appears. 08: the blue ball splits and disappears. 05: the target red ball vanishes together with the hand and cue. 07: the red ball never slows down and leaves the table; ours stops at the cushion.}
+\label{fig:gf_vs_ours}
+\end{figure*}
+
+\subsection{ViewForce: multi-view consistency}
+All views are projections of one set of 3D ball centres, so ball positions agree across views in every frame by construction (Fig.~\ref{fig:longtraj}). Table~\ref{tab:multiview} reports the verifier over 8 scenes $\times$ 4 views: 31 of 32 clips pass. The generated (inpainted) area grows with the viewing angle (Fig.~\ref{fig:angle}), from a median of 0\% at $0^\circ$ to 25\% at $+36^\circ$; the pass rate does not drop at wide angles.
+
+\begin{table}[t]
+\centering
+\caption{Multi-view results, 8 scenes $\times$ 4 views (clips passing all checks) and median inpainted area.}
+\label{tab:multiview}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+ & $-24^\circ$ & $0^\circ$ & $+12^\circ$ & $+36^\circ$ & Total\\
+\midrule
+Pass & 8/8 & 7/8 & 8/8 & 8/8 & \textbf{31/32}\\
+Inpainted area & 13\% & 0\% & 10\% & 25\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{0.6}
+\begin{tabular}{r cccc @{\hspace{5pt}} cccc}
+& \multicolumn{4}{c}{\footnotesize Scene 07} & \multicolumn{4}{c}{\footnotesize Scene 08}\\
+& \scriptsize $-24^\circ$ & \scriptsize $0^\circ$ & \scriptsize $+12^\circ$ & \scriptsize $+36^\circ$ & \scriptsize $-24^\circ$ & \scriptsize $0^\circ$ & \scriptsize $+12^\circ$ & \scriptsize $+36^\circ$\\
+\rotatebox{90}{\scriptsize\ \ start} &
+\fr{0.117\linewidth}{lt_07_m24_2.jpg}&\fr{0.117\linewidth}{lt_07_0_2.jpg}&\fr{0.117\linewidth}{lt_07_p12_2.jpg}&\fr{0.117\linewidth}{lt_07_p36_2.jpg}&
+\fr{0.117\linewidth}{lt_08_m24_2.jpg}&\fr{0.117\linewidth}{lt_08_0_2.jpg}&\fr{0.117\linewidth}{lt_08_p12_2.jpg}&\fr{0.117\linewidth}{lt_08_p36_2.jpg}\\
+\rotatebox{90}{\scriptsize\ \ middle} &
+\fr{0.117\linewidth}{lt_07_m24_45.jpg}&\fr{0.117\linewidth}{lt_07_0_45.jpg}&\fr{0.117\linewidth}{lt_07_p12_45.jpg}&\fr{0.117\linewidth}{lt_07_p36_45.jpg}&
+\fr{0.117\linewidth}{lt_08_m24_45.jpg}&\fr{0.117\linewidth}{lt_08_0_45.jpg}&\fr{0.117\linewidth}{lt_08_p12_45.jpg}&\fr{0.117\linewidth}{lt_08_p36_45.jpg}\\
+\rotatebox{90}{\scriptsize\ \ \ end} &
+\fr{0.117\linewidth}{lt_07_m24_95.jpg}&\fr{0.117\linewidth}{lt_07_0_95.jpg}&\fr{0.117\linewidth}{lt_07_p12_95.jpg}&\fr{0.117\linewidth}{lt_07_p36_95.jpg}&
+\fr{0.117\linewidth}{lt_08_m24_95.jpg}&\fr{0.117\linewidth}{lt_08_0_95.jpg}&\fr{0.117\linewidth}{lt_08_p12_95.jpg}&\fr{0.117\linewidth}{lt_08_p36_95.jpg}\\
+\end{tabular}
+\caption{Long (30$r$) trajectories with cushion rebounds rendered in four views at three time steps. All views are projections of the same 3D ball centres, so the struck ball is at the same table position in every column of a row. Regions outside the white boundary in wide views are inpainted by VACE.}
+\label{fig:longtraj}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{chart_angle_area.pdf}
+\caption{Inpainted area per clip versus viewing angle (bar: median). Only pixels never seen in the photo are generated.}
+\label{fig:angle}
+\end{figure}
+
+
+\subsection{ViewForce: ablation and robustness}
+Table~\ref{tab:ablation} ablates the rendering components on 16 clips ($+12^\circ$ and $-24^\circ$ for all scenes). Removing hands from the photo before projection and using a video inpainting model instead of an image inpainter (LaMa) matter most: each drops the pass count from 14/16 to 11/16, because removed objects remain visible or the filled region continues a hand or person. Hiding people before filling also helps (13/16 without it).
+
+\begin{table}[t]
+\centering
+\caption{Ablation on 16 clips ($+12^\circ$, $-24^\circ$ $\times$ 8 scenes).}
+\label{tab:ablation}
+\setlength{\tabcolsep}{4pt}\small
+\begin{tabular}{lc}
+\toprule
+Setting & Pass\\
+\midrule
+Full pipeline & \textbf{14/16}\\
+Without hiding people before filling & 13/16\\
+Without removing hands & 11/16\\
+VACE replaced by LaMa & 11/16\\
+Other single components removed & 13--14/16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ball-centre refinement.} Table~\ref{tab:refine} compares detected 2D ball centres with manually clicked centres before and after refinement; on fully visible balls the mean error drops from 1.45 to 0.98~px (scene~03) and from 2.03 to 1.53~px (scene~05, 19 balls in a dense cluster).
+
+\begin{table}[t]
+\centering
+\caption{Mean 2D ball-centre error on fully visible balls against manual clicks (px, and \% of ball radius), before $\to$ after refinement.}
+\label{tab:refine}
+\begin{tabular}{lccc}
+\toprule
+Scene & $n$ & Error (px) & Error (\% radius)\\
+\midrule
+03 & 7 & 1.45 $\to$ \textbf{0.98} & 3.7 $\to$ \textbf{2.5}\\
+05 & 11 & 2.03 $\to$ \textbf{1.53} & 5.6 $\to$ \textbf{4.0}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ViewForce: physics-guided Goal Force}
+\label{sec:exp_pg}
+Fig.~\ref{fig:physguide} compares the original Goal Force, Goal Force driven by our physical trajectory, and our own rendering. With weights unchanged and only the control map replaced, the struck ball follows the physical path in scenes 04, 07 and 08 without splitting or disappearing, while keeping Goal Force's natural motion and lighting. Quantitatively (Table~\ref{tab:gf_vs_ours}), guidance raises the all-checks pass rate of Goal Force from 1/8 to 3/8 at seed~0 and from 2/3 to 3/3 with three seeds, showing that an explicit physical trajectory is a useful control signal for a frozen video model.
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{0.6}
+\begin{tabular}{r cc @{\hspace{5pt}} cc}
+& \multicolumn{2}{c}{\footnotesize Scene 07} & \multicolumn{2}{c}{\footnotesize Scene 08}\\
+& \scriptsize frame 20 & \scriptsize frame 80 & \scriptsize frame 20 & \scriptsize frame 80\\
+\rotatebox{90}{\scriptsize\ \ \ Goal Force} &
+\fr{0.235\linewidth}{pg_07_gf_20.jpg}&\fr{0.235\linewidth}{pg_07_gf_79.jpg}&\fr{0.235\linewidth}{pg_08_gf_20.jpg}&\fr{0.235\linewidth}{pg_08_gf_79.jpg}\\
+\rotatebox{90}{\scriptsize\ \ \ GF + our physics} &
+\fr{0.235\linewidth}{pg_07_pg_20.jpg}&\fr{0.235\linewidth}{pg_07_pg_79.jpg}&\fr{0.235\linewidth}{pg_08_pg_20.jpg}&\fr{0.235\linewidth}{pg_08_pg_79.jpg}\\
+\rotatebox{90}{\scriptsize\ \ \ ViewForce (ours)} &
+\fr{0.235\linewidth}{pg_07_ours_20.jpg}&\fr{0.235\linewidth}{pg_07_ours_79.jpg}&\fr{0.235\linewidth}{pg_08_ours_20.jpg}&\fr{0.235\linewidth}{pg_08_ours_79.jpg}\\
+\end{tabular}
+\caption{Physics-guided Goal Force (seed 0). Top: original Goal Force; in scene 07 the red ball leaves the table and in scene 08 the blue ball splits. Middle: the same frozen model driven by our simulated trajectory (yellow circle: physical target position for that frame); the ball follows the physical path and the other balls stay still. Bottom: our own long-trajectory rendering in the $+12^\circ$ view.}
+\label{fig:physguide}
+\end{figure*}
+
+\subsection{Interactive world}
+\label{sec:world_exp}
+\textbf{Data and protocol.} We use three photo sets. \emph{Originals}: the 24 in-scope photos of the project (billiards, chess, dominoes, golf, pendulum and others; three hanging or floating objects are out of scope). \emph{Dev-20}: 13 first frames of DAVIS~2017 videos and 7 lab photos. Both sets were looked at while developing, so their numbers are development results. \emph{Unseen}: 13 Wikimedia Commons photos (6 billiards, 2 dominoes, 4 chess, 1 bowling) selected by written rules from category listings; seven further candidates were excluded on photo content before download, object counts were annotated before running, and the frozen method (\texttt{freeze\_r22}, code hash checked before and after) was run exactly once. The unseen set contains only categories the method was designed for, so it measures new photos of known categories, not arbitrary photos.
+
+\textbf{Is the test valid?} Applied to the worlds built before any V21 method change, the V21 test accepts 17/24 originals and 6/20 dev photos, consistent with our visual judgment (about 19 and 7--9), whereas the earlier test accepted 23/24 and 19/20.
+
+\begin{table}[t]
+\centering
+\caption{Interactive world, V21 automatic acceptance. ``Before'': worlds built before the V21 method changes; ``after'': frozen V21 method. IoU: median silhouette IoU over all bodies.}
+\label{tab:world_acc}
+\setlength{\tabcolsep}{3pt}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Set & $n$ & Built & Geometry ok & Physics ok & \textbf{Accepted}\\
+\midrule
+Originals, before (IoU .70) & 24 & 23 & 17 & 23 & 17\\
+Originals, after (IoU .77) & 24 & 23 & 22 & 23 & \textbf{22}\\
+Dev-20, before (IoU .45) & 20 & 20 & 7 & 18 & 6\\
+Dev-20, after (IoU .75) & 20 & 20 & 18 & 19 & \textbf{18}\\
+\midrule
+Unseen, frozen V21, run once & 13 & 12 & 8 & 8 & \textbf{6}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Results.} Table~\ref{tab:world_acc} summarises the acceptance test. On the development sets the V21 changes raise acceptance from 17 to 22 of 24 originals and from 6 to 18 of 20 dev photos, and the median silhouette IoU on dev photos from 0.45 to 0.75. On the unseen set, run once with the frozen method, 6 of 13 worlds are accepted (median IoU 0.77); by visual inspection 5 are correct and 1 is partly correct (one of three balls missing, which the test reports but does not score). The diameter of the built pool balls is within 2.7\% (median, 4 photos) of the standard 57.15~mm, but the exact object count matches the annotation in only 2 of 8 countable photos. The remaining failures are concrete: densely touching balls overlap at the start and push each other apart before any action (2 photos); a ball rack is built as a solid block; pieces in one close-up become flat discs because the camera is estimated 1.7~m away; a structured-domino code path raised an error on one photo (fixed after the run; the formal number is unchanged); and wooden lane planks are built as dozens of blocks. Fig.~\ref{fig:world_unseen} shows one push on four unseen worlds, re-projected onto the photo.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{vf_unseen_push.jpg}
+\caption{Unseen worlds, one gentle push each, drawn back onto the original photo through the world camera (left to right: as built, 0.5~s and 4~s after the push). Orange: pushed body; blue: bodies set in motion; white outline: initial pose. (a)--(c) plausible; (d) a failure: the reflective lane is built as blocks, and the pushed pin is launched.}
+\label{fig:world_unseen}
+\end{figure}
+
+\textbf{Ablation.} Table~\ref{tab:world_ablation} switches off one rule at a time and rebuilds both development sets. Render-and-compare fitting is the main contribution (dev acceptance 17$\to$6 without it); initial separation and the concept-coverage gate each affect 3--6 photos; the other rules each fix one or two specific photos without side effects elsewhere. The earlier bottom-edge footprint fit turned out to be redundant once fitting was added (switching it off gains one photo), so it is now off by default.
+
+\begin{table}[t]
+\centering
+\caption{Ablation on the development sets (one rule off at a time; V21 acceptance; reference: all rules on, 22/24 and 17/20 at the time of the ablation).}
+\label{tab:world_ablation}
+\setlength{\tabcolsep}{3pt}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lcc}
+\toprule
+Rule switched off & Originals /24 & Dev-20 /20\\
+\midrule
+none (all on) & 22 & 17\\
+render-and-compare fitting & 19 & \textbf{6}\\
+initial separation of bodies & 20 & 14\\
+concept-coverage gate & 20 & 15\\
+stacking / group mask & 21 & 17\\
+truncated-ball circle fit & 21 & 17\\
+support from contacts / lathe fallback / far specks & 22 & 16\\
+metric scale / support material & 22 & 17\\
+bottom-edge footprint fit (V20) & 22 & 18\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Physics against closed-form solutions.} With the physical settings stored in the compiled worlds, the engine reproduces free fall (0.321~s vs.\ 0.319~s for 0.5~m), the pendulum period (1.101~s vs.\ 1.102~s), box sliding distance (0.111~m vs.\ 0.113~m) and momentum at collision (ratio 1.00); a ball rolling from 1~m/s stops after 5.4~m on cloth and 0.76~m on grass. The effective ball--ball restitution, however, varies between about 0.47 and 0.95 with spin instead of the configured 0.65, so the strength of billiards chain collisions is not reliable. A first version of the grass prior used linear damping, which also slowed free fall by 12\%; it was replaced by a contact-only rolling resistance.
+
+\textbf{Showcase scenes.} Fig.~\ref{fig:world_cases} shows the five scenes we presented, each from one input photo, Table~\ref{tab:world} lists earlier measured improvements, and Fig.~\ref{fig:world_demo} shows key frames of real mouse interaction. These scenes were tuned per scene for the demonstration (e.g., Qwen3-VL piece names, SAM~3D car meshes, hand-checked pendulum and domino layouts) and are not counted as results of the automatic pipeline. Compared with Goal Force, the viewpoint becomes free, interaction becomes unlimited, and all views share one state. Structural priors turn 42 unstable domino objects into 34 stable ones, the fixed small time step removes all 5 cases of ``false toppling'', and manipulation no longer lifts objects (2.96 $\to$ 0.03 body heights). The chessboard photo is compiled into 29 objects (pieces and two cars).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{vf_cases.jpg}
+\caption{Showcase scenes of the interactive branch, each built from the single input photo (green arrow: the action annotated on the photo) and then operated freely in the browser. (a) Cue ball, red ball and 29 dominoes, with a domino tower in the background that is hard to separate; the push sets off a chain collision and the user can act again during the motion. (b) Chessboard photo: SAM~3 masks plus Qwen3-VL piece names give 27 pieces and 2 cars, and the board and camera are estimated by the same procedure; a car is pushed into the pieces. (c) Rubber ducks on water: one duck pushed into the other two, with a simplified four-point buoyancy model. (d) Pendulum on a string $\to$ red block $\to$ dominoes. (e) Billiards: the cue ball hits the yellow ball, and every ball can be moved and shot again. These scenes were tuned per scene and are not results of the automatic pipeline.}
+\label{fig:world_cases}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Interactive world: measured changes. Top: Goal Force $\to$ ours. Bottom: our previous version $\to$ current version.}
+\label{tab:world}
+\setlength{\tabcolsep}{3pt}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lcc}
+\toprule
+Property & Before & After\\
+\midrule
+Viewpoints & 1 fixed & any\\
+Interactions per scene & 1 & unlimited\\
+Cross-view consistency & independent gen. & one shared state\\
+\midrule
+Domino objects stable & 42 unstable & 34 stable\\
+False toppling (step audit) & 5 & 0\\
+Lift during manipulation (body heights) & 2.96 & 0.03\\
+Pendulum period (theory 1.300 s) & -- & 1.304 s\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{cc}
+\fr{0.49\linewidth}{pend_2.jpg} & \fr{0.49\linewidth}{pend_7.jpg}\\
+\fr{0.49\linewidth}{pend_12.jpg} & \fr{0.49\linewidth}{pend_17.jpg}\\
+\fr{0.49\linewidth}{chess_1.jpg} & \fr{0.49\linewidth}{chess_5.jpg}\\
+\fr{0.49\linewidth}{chess_9.jpg} & \fr{0.49\linewidth}{chess_12.5.jpg}\\
+\end{tabular}
+\caption{Interactive world, key frames of live browser sessions. Top two rows: pendulum $\to$ red block $\to$ 15 dominoes (hand-built scene); the user grabs and releases the ball, rotates the camera during the collision, and resets. Bottom two rows: chess world compiled automatically from a photo (29 objects); a car is pushed into the pieces and the board is viewed from above. No video model is called during interaction.}
+\label{fig:world_demo}
+\end{figure}
+
+\subsection{twoGoal results}
+\label{sec:tg_results}
+The full method achieves a dual collision in \textbf{4 of 8 scenes} (pool1, pool2, pool4, pool8) and in 9 of 32 videos (28\%), whereas the unplanned baseline succeeds in 0/8 scenes (0/32 videos). pool1 had never succeeded in any earlier variant, and the geometric check had judged a direct C$\to$A shot unable to reach B there; the error-aware planner still chose a direction that succeeded on the first try (3 of 4 videos overall), and pool8 succeeded in 4 of 4. The planner and its settings are identical for all scenes; only the planned direction and prompt differ. Fig.~\ref{fig:tg_result} shows pool1: without planning, the red ball moves the wrong way and the white ball is never hit; with planning, yellow (C) hits red (A), sending it toward the bottom of the frame, and then glances off and hits white (B). pool1 and pool2 are carom shots, in which C itself goes on to hit B after striking A; in pool8, a relay shot, white hits red, which rolls on to hit yellow. For the baseline, the run with the arrow on A and an order-describing caption is shown; all four baseline runs in each of these scenes failed. The baseline also uses a smaller force magnitude (100) and different captions.
+
+\textbf{Comparison with other planners.} Table~\ref{tab:tg_compare} compares methods that use the same control signal (one goal force on A). With the same budget of three generations per scene, the physics-prior planner succeeds in 3/8 scenes (3/24 videos) and ours in 4/8 (7/24). The difference is one scene, so we do not claim it is significant, but ours doubles the number of successful videos. We also attempted to combine our planner with SPIRAL~\cite{spiral2026}: the dual collision was split into two stages (C$\to$A, then A$\to$B), each generated clip was checked, and a failed stage was regenerated with feedback, correcting the second stage by the first stage's observed direction error. This combination performed worse than single-shot planning, and we stopped it after 12 generations (1/6 scenes, 1/12 videos). Two reasons explain the failure: most of Goal Force's direction error is random, so compensating for one stage's deviation chases noise (e.g., a $-32^\circ$ error was over-corrected to $+37^\circ$); and a collision is a tight physical event that does not split cleanly into independently generated segments. SPIRAL's authors likewise note that it targets semantic steps rather than physical interactions.
+
+\begin{table}[t]
+\centering
+\caption{twoGoal methods that use only a goal force on A. Scenes: at least one confirmed success among the generations for that scene.}
+\label{tab:tg_compare}
+\setlength{\tabcolsep}{3pt}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+Method & Gen./scene & Scenes & Videos\\
+\midrule
+Unplanned baseline & 4 & 0/8 & 0/32 (0\%)\\
+Stage-wise (SPIRAL-style~\cite{spiral2026}) & 1--3 & 1/6 & 1/12 (8\%)\\
+Physics-prior planner & 3 & 3/8 & 3/24 (13\%)\\
+Ours, first 3 rounds & 3 & \textbf{4/8} & \textbf{7/24 (29\%)}\\
+Ours, all 4 rounds & 4 & \textbf{4/8} & \textbf{9/32 (28\%)}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The automatic verifier labelled 10 videos as successes; manual inspection confirmed 9 (one false positive), so the learning loop runs without human annotation. Early termination at step~30 stopped 18 of the 32 videos and reduced total generation time by 21\% (15.7~h instead of 19.7~h, model loading excluded). The miss rate of early termination is unknown, because stopped videos were never completed.
+
+\textbf{Failure analysis.} Scenes pool7 and pool6b fail for the same reason (Fig.~\ref{fig:tg_fail}): A starts moving on its own before C arrives (the verifier measured C still 5--15 ball radii away); this happened in 11 of the 32 videos overall. A goal force only says where A should go, and the model takes the shortcut of moving A directly, which is more likely when A is far from C. Changing the direction (180$^\circ$, 153$^\circ$, 161$^\circ$) or adding ``A stays still until it is hit'' to the prompt did not reduce this failure in our runs. With a goal force alone the cue ball is not controlled; pool7 does succeed when a direct force is applied to C instead, so such scenes call for a direct force or a combination of both.
+
+\textbf{3D replay.} Successful videos can be replayed in 3D: we track the three balls in every frame, recover the original camera from the ViewForce table reconstruction, and map positions onto the 3D table (Fig.~\ref{fig:tg_replay}). The motion in this replay comes from the Goal Force video, not from our simulator.
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{cc}
+\scriptsize Baseline (no planning) & \scriptsize Ours (twoGoal)\\
+\fr{0.49\linewidth}{tg_base_e1.jpg} & \fr{0.49\linewidth}{tg_ours_e1.jpg}\\[-1pt]
+\scriptsize (a) 1.9 s: C hits A & \scriptsize (d) 1.2 s: C hits A\\
+\fr{0.49\linewidth}{tg_base_e2.jpg} & \fr{0.49\linewidth}{tg_ours_e2.jpg}\\[-1pt]
+\scriptsize (b) 3.7 s: A rolls away from B & \scriptsize (e) 3.8 s: C glances off and hits B\\
+\fr{0.49\linewidth}{tg_base_e3.jpg} & \fr{0.49\linewidth}{tg_ours_e3.jpg}\\[-1pt]
+\scriptsize (c) 5.3 s: C stops 5.5$r$ short; B never moves & \scriptsize (f) 5.3 s: end\\
+\end{tabular}
+\caption{twoGoal, scene pool1, at key moments. Lines show each ball's tracked path up to that frame (white: cue ball C, red: A, yellow: B); green circles mark collisions; $r$ is the ball radius. Baseline: one goal force on A (353$^\circ$, magnitude 100) with an order caption. Ours: planned goal force on A (255$^\circ$, magnitude 400) and planned prompt; C hits A, then glances off and hits B (first success on this scene).}
+\label{fig:tg_result}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{rccc}
+& \scriptsize try 1: 180$^\circ$ & \scriptsize try 2: 153$^\circ$, wait prompt & \scriptsize try 3: 161$^\circ$\\
+\rotatebox{90}{\scriptsize\ \ start} & \fr{0.31\linewidth}{p7_try1_0.3.jpg} & \fr{0.31\linewidth}{p7_try2_0.3.jpg} & \fr{0.31\linewidth}{p7_try3_0.3.jpg}\\
+\rotatebox{90}{\scriptsize\ \ \ \ end} & \fr{0.31\linewidth}{p7_try1_7.5.jpg} & \fr{0.31\linewidth}{p7_try2_7.5.jpg} & \fr{0.31\linewidth}{p7_try3_7.5.jpg}\\
+\end{tabular}
+\caption{Failure case pool7. In all three tries ball A starts moving on its own before the cue ball reaches it. All three were stopped by the verifier at step 30, so the frames are low-quality previews.}
+\label{fig:tg_fail}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{replay_a.jpg}
+\caption{3D replay of the successful twoGoal videos for pool1, pool2 and pool8 (left to right). Ball tracks from the Goal Force video (inset: original frame) are mapped onto the table reconstructed by ViewForce; tracks are coloured by role (white: cue ball C, red: A, yellow: B), not by ball colour.}
+\label{fig:tg_replay}
+\end{figure*}
+
+\subsection{Multi-round object memory results}
+\label{sec:exp_mr}
+\textbf{Static drift.} Over four development scenes, three seeds and rounds 3 and 4, Layer~1 has lower static drift than naive chaining in \textbf{24/24} cases. Fig.~\ref{fig:drift} shows seed-0 curves: on the melon scene, drift after round 5 is 14.0 for naive chaining versus 2.1 with Layer~1, and on billiards + dominoes 13.6 versus 5.1. On the tennis scene, whose sand court has a fine texture, the two are similar (11.7 vs.\ 11.6), because almost the whole image is classified as ``moved''.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{chart_drift.pdf}
+\caption{Static-region drift (mean grey-level difference to the original image) over five rounds, seed 0. Round 1 is identical for both. Intermediate points are read from the plotted results; end values are the reported numbers.}
+\label{fig:drift}
+\end{figure*}
+
+\textbf{Generalisation.} Without changing any setting, Layer~1 improves 4 of 6 unseen scenes at the end of round~2 (Table~\ref{tab:mr_unseen}).
+
+\begin{table}[t]
+\centering
+\caption{Static drift at the end of round 2 on unseen scenes (seed 0). Values are comparable only within a row.}
+\label{tab:mr_unseen}
+\setlength{\tabcolsep}{3pt}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccl}
+\toprule
+Scene & Naive & Layer 1 & Note\\
+\midrule
+Pendulum & 7.23 & \textbf{2.52} & largest gain\\
+Cat paw hits red ball & 6.97 & \textbf{3.82} & improved\\
+Kicking a football & 11.68 & \textbf{9.66} & improved\\
+Toy car & 6.85 & \textbf{5.72} & small gain, fine map texture\\
+Dog paw hits blue ball & 16.39 & 15.95 & almost no change\\
+Hanging light bulb & \textbf{1.84} & 2.05 & clean background already\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Moved regions.} Layer~1 alone barely helps where things moved (Fig.~\ref{fig:moved}): on billiards + dominoes at round 8 it scores 34.3 against 34.7 for naive chaining. Adding patch correction keeps the residual flat from round 3 onward (8.3 at round 8); on the melon scene round 5 drops from 23.0 to 4.3. Re-running round 5 with a different seed gives nearly identical values (naive / Layer 1 / ours: 20.0 / 19.3 / 8.7 for billiards, 23.7 / 20.0 / 4.7 for melon). Fig.~\ref{fig:mr_patch} shows the three variants after round 5 with identical commands and seeds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{chart_moved.pdf}
+\caption{Moved-region residual (median grey-level difference over moved, originally object-free pixels), seed 0, one video per round.}
+\label{fig:moved}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{ccc}
+\fr{0.325\linewidth}{mr_p_naive.jpg} & \fr{0.325\linewidth}{mr_p_l1.jpg} & \fr{0.325\linewidth}{mr_p_ours.jpg}\\
+\scriptsize (a) naive & \scriptsize (b) Layer 1 only & \scriptsize (c) Layer 1 + patch
+\end{tabular}
+\caption{End of round 5, same commands and seed. (a) The whole cloth is noisy. (b) Static areas are clean but blotches remain where balls rolled. (c) The cloth is clean. In all three the dominoes fall as commanded.}
+\label{fig:mr_patch}
+\end{figure}
+
+\textbf{Eight-round demonstration.} Fig.~\ref{fig:mr_rounds} shows eight consecutive commands on one scene: the ball knocks down the first domino segment; the cue pushes the white ball right; the red ball rolls left; the white ball rolls left; the remaining dominoes are pushed over; then red right, white right, and the arch is knocked down. SAM~2 confirms that the commanded object moved in every round. At round 8, naive chaining is covered in noise (moved-region residual 34.7, static drift 15.7), whereas ours remains clean (8.3 and 4.7).
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{ccccc}
+\fr{0.195\linewidth}{mr_round1.jpg}&\fr{0.195\linewidth}{mr_round2.jpg}&\fr{0.195\linewidth}{mr_round3.jpg}&\fr{0.195\linewidth}{mr_round4.jpg}&\fr{0.195\linewidth}{mr_round5.jpg}\\
+\scriptsize R1: ball hits first dominoes & \scriptsize R2: cue pushes white right & \scriptsize R3: red rolls left & \scriptsize R4: white rolls left & \scriptsize R5: push remaining dominoes\\[2pt]
+\end{tabular}
+\begin{tabular}{cc}
+\fr{0.40\linewidth}{mr_r8_naive.jpg}&\fr{0.40\linewidth}{mr_r8_ours.jpg}\\
+\scriptsize R8, naive chaining & \scriptsize R8, ours (Layer 1 + patch correction)
+\end{tabular}
+\caption{Multi-round object memory. Top: last frame of rounds 1--5 with our method, one seed throughout. Bottom: end of round 8 (after red right, white right, arch knocked down) for naive chaining and for ours.}
+\label{fig:mr_rounds}
+\end{figure*}
+
+%=====================================================================
+\section{Discussion and Limitations}
+%=====================================================================
+\textbf{ViewForce.} The guarantees (ball count, static balls, on-table, cross-view identity) come from the explicit state, so they hold for what the state models: a planar table, rigid balls and annotated pockets. Cues and hands are static in our renderings, and wider views require more inpainting. Combining physics guidance with multi-view rendering, so that Goal Force's appearance and our physics are obtained in every view, is the natural next step.
+
+\textbf{Interactive world.} The acceptance test measures geometry and basic physics, not whether a built object is relevant (background clutter that fits its mask passes) or whether the motion matches a real video; there is no ground-truth motion. Masses, friction and restitution are class priors; without a standard-size object the scale is a nominal guess, so the time scale of motion is not trustworthy; ball--ball restitution is unstable in the engine. A single view leaves box orientation and size partly ambiguous. Table cushions and pockets, car wheels and articulated parts are not modelled, objects outside the 81-concept vocabulary (e.g., a tractor) are not built, and appearance is less realistic than Goal Force. The development numbers were obtained on photos we had seen; the only frozen, run-once result is the unseen set (6/13), and it covers only the designed categories.
+
+\textbf{twoGoal.} Success is 4/8 scenes with eight scenes in total, so differences of one scene are not significant. It depends on whether the goal force alone can cause a chain; scenes where A is far from C need a direct force. The verifier produced one false positive, and its miss rate under early termination is unknown.
+
+\textbf{Multi-round memory.} The method repairs the image, not the objects: deformation or interpenetration produced by Goal Force itself is not fixed, fine-texture backgrounds benefit little, and the eight-round result uses a single seed and scene.
+
+%=====================================================================
+\begin{table*}[t]
+\centering
+\caption{Own implementation versus reused components.}
+\label{tab:contrib}
+\begin{tabularx}{\linewidth}{p{3.0cm}XX}
+\toprule
+Part & Reused (pre-trained models / open-source repositories) & Our own implementation\\
+\midrule
+Real-scene multi-view (ViewForce) & Goal Force code and checkpoint~\cite{goalforce2026}; SAM~3~\cite{sam3_2025}; VGGT~\cite{vggt2025}; Wan2.1-VACE~\cite{vace2025} & table calibration and 3D ball centres; ball-centre refinement; table physics simulator and its automatic checks; photo-based multi-view projection with hole-only inpainting, static plate, ball re-insertion and dynamic shadows; pocket rule; consistency rules; SAM~3 per-frame verifier; physics-guided Goal Force control maps; comparison, ablation and cost evaluation\\
+Interactive world (ViewForce) & SAM~3; Depth Anything~V2~\cite{dav2_2024}; SAM~3D~\cite{sam3d2025}; Qwen3-VL~\cite{qwen3vl2025}; Cannon-es~\cite{cannones}; Three.js~\cite{threejs} & world compiler (evidence cleaning, support/camera/metric scale, shapes and structural priors, render-and-compare fitting, physical properties and start state); world format; fixed-step physics integration and step audit; V21 acceptance test (silhouette, depth order, physical plausibility) and closed-form engine tests; rule ablation switches; frozen evaluation protocol and the unseen run; browser interaction (grab, pull, push, aim, reset); push re-projection visualisation\\
+twoGoal & Goal Force (not retrained) & 2D billiards simulator and data; forward and inverse models (trained by us on simulated data); geometric check; error-aware Monte Carlo planner; GP + Thompson-sampling online learner with Bayesian shrinkage and cross-scene prompt sharing; three-ball tracking verifier with early termination; 3D replay\\
+Multi-round memory & Goal Force; SAM~2~\cite{sam2_2024} & inter-round memory: Layer 1 static-region restoration, patch correction, object list; drift and residual metrics; evaluation over scenes and seeds\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Conclusion}
+%=====================================================================
+Goal Force+ extends a frozen physics-conditioned video model in three directions by storing, outside the model, the state it lacks. An explicit 3D table state gives physically valid, view-consistent renderings and can even steer Goal Force; a compiled world gives unlimited interaction from any viewpoint; an error-aware planner with online learning achieves dual collisions that the unplanned baseline never produced (4/8 scenes versus 0/8); and an image-and-object memory stops degradation across rounds. In short: twoGoal makes each interaction smarter, multi-round memory lets interaction continue, and ViewForce lets the result be seen from any angle.
+
+\FloatBarrier
+%=====================================================================
+\begin{thebibliography}{00}
+\bibitem{goalforce2026} N. Gillman, Y. Zhou, Z. Tang, E. Luo, A. Chakravarthy, D. Aggarwal, M. Freeman, C. Herrmann, and C. Sun, ``Goal Force: Teaching video models to accomplish physics-conditioned goals,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2026. arXiv:2601.05848.
+\bibitem{wan2025} Wan Team, ``Wan: Open and advanced large-scale video generative models,'' arXiv:2503.20314, 2025.
+\bibitem{vace2025} Z. Jiang, Z. Han, C. Mao, J. Zhang, Y. Pan, and Y. Liu, ``VACE: All-in-one video creation and editing,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2025.
+\bibitem{controlnet2023} L. Zhang, A. Rao, and M. Agrawala, ``Adding conditional control to text-to-image diffusion models,'' in \emph{Proc. ICCV}, 2023.
+\bibitem{sam3_2025} N. Carion, L. Gustafson, Y.-T. Hu, S. Debnath, R. Hu, \emph{et al.}, ``SAM 3: Segment anything with concepts,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2026. arXiv:2511.16719.
+\bibitem{sam2_2024} N. Ravi \emph{et al.}, ``SAM 2: Segment anything in images and videos,'' in \emph{Proc. ICLR}, 2025.
+\bibitem{vggt2025} J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, and D. Novotny, ``VGGT: Visual geometry grounded transformer,'' in \emph{Proc. CVPR}, 2025.
+\bibitem{dav2_2024} L. Yang, B. Kang, Z. Huang, Z. Zhao, X. Xu, J. Feng, and H. Zhao, ``Depth Anything V2,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2024.
+\bibitem{sam3d2025} SAM 3D Team, ``SAM 3D: 3Dfy anything in images,'' arXiv:2511.16624, 2025.
+\bibitem{qwen3vl2025} Qwen Team, ``Qwen3-VL technical report,'' arXiv:2511.21631, 2025.
+\bibitem{dinov2_2024} M. Oquab \emph{et al.}, ``DINOv2: Learning robust visual features without supervision,'' \emph{Trans. Mach. Learn. Res.}, 2024.
+\bibitem{svd2023} A. Blattmann \emph{et al.}, ``Stable video diffusion: Scaling latent video diffusion models to large datasets,'' arXiv:2311.15127, 2023.
+\bibitem{physicsiq2025} S. Motamed, L. Culp, K. Swersky, P. Jaini, and R. Geirhos, ``Do generative video models understand physical principles?'' arXiv:2501.09038, 2025.
+\bibitem{physgen2024} S. Liu, Z. Ren, S. Gupta, and S. Wang, ``PhysGen: Rigid-body physics-grounded image-to-video generation,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2024.
+\bibitem{physdreamer2024} T. Zhang \emph{et al.}, ``PhysDreamer: Physics-based interaction with 3D objects via video generation,'' in \emph{Proc. ECCV}, 2024.
+\bibitem{motionctrl2024} Z. Wang \emph{et al.}, ``MotionCtrl: A unified and flexible motion controller for video generation,'' in \emph{Proc. ACM SIGGRAPH}, 2024.
+\bibitem{viewcrafter2024} W. Yu \emph{et al.}, ``ViewCrafter: Taming video diffusion models for high-fidelity novel view synthesis,'' arXiv:2409.02048, 2024.
+\bibitem{spiral2026} Y. Yang, Y. Liao, J. Mei, B. Wang, X. Yang, L. Wen, J. Zhang, X. Li, L. Lv, H. Chen, B. Shi, Y. Liu, S. Yan, and G. H. Lee, ``SPIRAL: Self-evolving action-conditioned video generation via reflective planning agents,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2026. arXiv:2603.08403.
+\bibitem{gpml2006} C. E. Rasmussen and C. K. I. Williams, \emph{Gaussian Processes for Machine Learning}. Cambridge, MA, USA: MIT Press, 2006.
+\bibitem{thompson1933} W. R. Thompson, ``On the likelihood that one unknown probability exceeds another in view of the evidence of two samples,'' \emph{Biometrika}, vol. 25, no. 3/4, pp. 285--294, 1933.
+\bibitem{russo2018tutorial} D. J. Russo, B. Van Roy, A. Kazerouni, I. Osband, and Z. Wen, ``A tutorial on Thompson sampling,'' \emph{Found. Trends Mach. Learn.}, vol. 11, no. 1, pp. 1--96, 2018.
+\bibitem{cannones} pmndrs, ``cannon-es: A lightweight 3D physics engine for the web,'' GitHub repository, \url{https://github.com/pmndrs/cannon-es}.
+\bibitem{threejs} three.js authors, ``three.js: JavaScript 3D library,'' GitHub repository, \url{https://github.com/mrdoob/three.js}.
+\end{thebibliography}
+
+%=====================================================================
+\section*{Contribution}
+%=====================================================================
+\textbf{What is our own and what is reused.} Table~\ref{tab:contrib} separates the components we implemented from those obtained from pre-trained models or public repositories (git clone / pip). No pre-trained model was retrained or fine-tuned; all neural networks marked ``reused'' were run with their released weights.
+
+\textbf{Member contributions.}
+林采穎: ViewForce real-scene multi-view rendering (Section~\ref{sec:vf}), physics-guided Goal Force, the per-frame physics verifier and the real-scene experiments (Sections~\ref{sec:exp_vf_first}--\ref{sec:exp_pg}).
+吳昕醍: ViewForce interactive physical world (Sections~\ref{sec:world} and~\ref{sec:world_exp}): the world compiler, the automatic acceptance test, the frozen evaluations, ablation and engine tests, and the browser demos.
+李慈琳: twoGoal planning, online learning, verifier, and 3D replay.
+黃聖凱: multi-round object memory (Sections~\ref{sec:mr} and~\ref{sec:exp_mr}): inter-round static-region restoration, patch correction, object list, and the drift experiments.
+All members contributed to the presentation and this report.
+
+\end{document}

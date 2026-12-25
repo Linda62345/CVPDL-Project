@@ -1,0 +1,13 @@
+# Python 3.12. Install the torch build that matches your CUDA version (we used 2.11.0+cu128).
+torch==2.11.0
+torchvision==0.26.0
+transformers==5.24.0
+numpy==2.5.4
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+einops==0.8.2
+safetensors==0.8.0
+imageio==2.38.2
+imageio-ffmpeg==0.8.1
+matplotlib

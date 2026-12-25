@@ -1,0 +1,30 @@
+{
+  "angle": 0.0,
+  "zoom": 1.0,
+  "window": [
+    0,
+    0,
+    1567,
+    904
+  ],
+  "size": [
+    832,
+    480
+  ],
+  "scale": 0.5309508615188258,
+  "flags": [],
+  "hole_fraction": 0.01083233173076923,
+  "canvas_hole_fraction": 0.010265660210195787,
+  "moving": [
+    1
+  ],
+  "source_comparison": {
+    "zoom": 1.0,
+    "mean_abs": 1.6611193418502808,
+    "frac_gt8": 0.024367684841564374,
+    "frac_gt24": 0.010705823579788753,
+    "compared_px": 1401200
+  },
+  "pocketed": {},
+  "pockets_uv": []
+}

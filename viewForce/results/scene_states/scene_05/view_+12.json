@@ -1,0 +1,31 @@
+{
+  "angle": 12.0,
+  "zoom": 0.7801655320870869,
+  "window": [
+    0,
+    0,
+    1198,
+    691
+  ],
+  "size": [
+    832,
+    480
+  ],
+  "scale": 0.6944908180300501,
+  "flags": [
+    "no window with holes <= 10%; least-hole window used"
+  ],
+  "hole_fraction": 0.2286358173076923,
+  "canvas_hole_fraction": 0.4052962962962963,
+  "moving": [
+    2
+  ],
+  "source_comparison": null,
+  "pocketed": {},
+  "pockets_uv": [
+    [
+      476.4732810312131,
+      39.992451493116846
+    ]
+  ]
+}
