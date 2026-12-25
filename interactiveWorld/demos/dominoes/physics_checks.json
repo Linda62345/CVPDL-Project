@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "idle_15_seconds_fallen": 0,
+  "scenarios": [
+    {
+      "ball": "white",
+      "settle_seconds": 1,
+      "speed": 1,
+      "fallen": 28,
+      "total": 29,
+      "contacts": 3000
+    },
+    {
+      "ball": "white",
+      "settle_seconds": 15,
+      "speed": 1,
+      "fallen": 28,
+      "total": 29,
+      "contacts": 3000
+    },
+    {
+      "ball": "red",
+      "settle_seconds": 1,
+      "speed": 0.8,
+      "fallen": 28,
+      "total": 29,
+      "contacts": 3000
+    }
+  ],
+  "notes": "Numerical proxy-physics checks, not validation against measured real-world trajectories"
+}

@@ -1,0 +1,246 @@
+{
+  "world": "worlds/ducks/world.json",
+  "objects": 3,
+  "dynamic_objects": 3,
+  "joints": 0,
+  "action": "push_nearest_dynamic",
+  "selected": 0,
+  "direction": [
+    0.10218280598871955,
+    0.00293346187106458
+  ],
+  "speed": 1.2,
+  "finite": true,
+  "settle_max_displacement_body_spans": 0,
+  "idle_max_displacement_m": 0,
+  "idle_max_displacement_body_spans": 0,
+  "action_effect_max_m": 0.24425069604131605,
+  "dynamic_contact_pairs": [
+    "object_00|object_01",
+    "object_01|object_02"
+  ],
+  "reset": true,
+  "initial": {
+    "time": 2.99999999999987,
+    "shots": 0,
+    "contacts": 0,
+    "contact_pairs": 0,
+    "events": [],
+    "joints": [],
+    "finite": true,
+    "integration": {
+      "outer_steps": 2640,
+      "internal_steps": 21120,
+      "max_substeps": 8,
+      "kernel_dt": 0.0005208333333333333
+    },
+    "objects": [
+      {
+        "id": "object_00",
+        "p": [
+          -0.060715830818993094,
+          0.028086281046238337,
+          0.01599320734298021
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "tilt": 0,
+        "displacement": 0
+      },
+      {
+        "id": "object_01",
+        "p": [
+          0.04146697516972646,
+          0.031019742917302917,
+          0.016178774485516377
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "tilt": 0,
+        "displacement": 0
+      },
+      {
+        "id": "object_02",
+        "p": [
+          0.14131425568283462,
+          0.031653892925274874,
+          0.016218689610688723
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "tilt": 0,
+        "displacement": 0
+      }
+    ]
+  },
+  "idle": {
+    "time": 11.000000000000266,
+    "shots": 0,
+    "contacts": 0,
+    "contact_pairs": 0,
+    "events": [],
+    "joints": [],
+    "finite": true,
+    "integration": {
+      "outer_steps": 2640,
+      "internal_steps": 21120,
+      "max_substeps": 8,
+      "kernel_dt": 0.0005208333333333333
+    },
+    "objects": [
+      {
+        "id": "object_00",
+        "p": [
+          -0.060715830818993094,
+          0.028086281046238337,
+          0.01599320734298021
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "tilt": 0,
+        "displacement": 0
+      },
+      {
+        "id": "object_01",
+        "p": [
+          0.04146697516972646,
+          0.031019742917302917,
+          0.016178774485516377
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "tilt": 0,
+        "displacement": 0
+      },
+      {
+        "id": "object_02",
+        "p": [
+          0.14131425568283462,
+          0.031653892925274874,
+          0.016218689610688723
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "tilt": 0,
+        "displacement": 0
+      }
+    ]
+  },
+  "after_action": {
+    "time": 11.000000000000266,
+    "shots": 1,
+    "contacts": 3,
+    "contact_pairs": 2,
+    "events": [
+      {
+        "time": 3.0083333333332027,
+        "a": "object_01",
+        "b": "object_00",
+        "speed": 2.266023345268772
+      },
+      {
+        "time": 3.020833333333202,
+        "a": "object_02",
+        "b": "object_01",
+        "speed": 1.1106088917303598
+      },
+      {
+        "time": 3.101562499999864,
+        "a": "object_02",
+        "b": "object_01",
+        "speed": 0.1614800094041485
+      }
+    ],
+    "joints": [],
+    "finite": true,
+    "integration": {
+      "outer_steps": 2640,
+      "internal_steps": 21120,
+      "max_substeps": 8,
+      "kernel_dt": 0.0005208333333333333
+    },
+    "objects": [
+      {
+        "id": "object_00",
+        "p": [
+          0.1754623181524985,
+          0.04472452365152275,
+          0.015993207343848598
+        ],
+        "q": [
+          7.793432833412731e-10,
+          3.0679594517880956e-11,
+          0.039335482751210835,
+          0.9992260604071179
+        ],
+        "tilt": 0,
+        "displacement": 0.23676348782823836
+      },
+      {
+        "id": "object_01",
+        "p": [
+          0.26568858614828367,
+          0.027843047191413773,
+          0.016178774484785573
+        ],
+        "q": [
+          -1.6051847846954814e-10,
+          7.477001297094277e-12,
+          -0.04652919197250502,
+          0.9989169306275603
+        ],
+        "tilt": 0,
+        "displacement": 0.22424411302318356
+      },
+      {
+        "id": "object_02",
+        "p": [
+          0.3854519279263648,
+          0.03908353007509669,
+          0.016218689612641977
+        ],
+        "q": [
+          3.182906157708557e-10,
+          1.6848530837237216e-11,
+          0.052740521892515504,
+          0.9986082501914878
+        ],
+        "tilt": 0,
+        "displacement": 0.24425069604131608
+      }
+    ]
+  },
+  "criteria": {
+    "finite": true,
+    "idle_max_displacement_body_spans": 0.25,
+    "settle_max_displacement_body_spans": 0.5,
+    "requires_dynamic_contact": true,
+    "reset": true
+  },
+  "interpretation": "Automatic bounded rigid-world smoke test. Not source reconstruction truth, real-world dynamics accuracy, or Goal Force inverse planning.",
+  "functional_pass": true
+}

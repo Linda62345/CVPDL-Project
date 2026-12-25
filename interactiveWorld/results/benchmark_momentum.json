@@ -1,0 +1,68 @@
+[
+  {
+    "masses": [
+      0.008,
+      0.07
+    ],
+    "scale": 0.5,
+    "maxPError": 3.469446951953614e-18,
+    "energyRatio": 1,
+    "contact_pairs": 1,
+    "finite": true
+  },
+  {
+    "masses": [
+      0.008,
+      0.07
+    ],
+    "scale": 2,
+    "maxPError": 1.0408340855860843e-17,
+    "energyRatio": 1,
+    "contact_pairs": 1,
+    "finite": true
+  },
+  {
+    "masses": [
+      0.07,
+      0.008
+    ],
+    "scale": 0.5,
+    "maxPError": 0,
+    "energyRatio": 1,
+    "contact_pairs": 1,
+    "finite": true
+  },
+  {
+    "masses": [
+      0.07,
+      0.008
+    ],
+    "scale": 2,
+    "maxPError": 0,
+    "energyRatio": 1,
+    "contact_pairs": 1,
+    "finite": true
+  },
+  {
+    "masses": [
+      0.05,
+      0.05
+    ],
+    "scale": 0.5,
+    "maxPError": 0,
+    "energyRatio": 1,
+    "contact_pairs": 1,
+    "finite": true
+  },
+  {
+    "masses": [
+      0.05,
+      0.05
+    ],
+    "scale": 2,
+    "maxPError": 0,
+    "energyRatio": 1,
+    "contact_pairs": 1,
+    "finite": true
+  }
+]

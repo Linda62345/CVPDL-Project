@@ -7,6 +7,7 @@
 | 資料夾 | 子題 | 負責人 | 狀態 |
 |---|---|---|---|
 | [`twoGoal/`](twoGoal/) | 雙目標力：一次推桿同時滿足兩個目標（world model 先模擬、再用 Goal Force 生成） | （填 GitHub 帳號） | 進行中 |
+| [`interactiveWorld/`](interactiveWorld/) | ViewForce 可互動物理世界：單張照片自動編譯成剛體世界，在瀏覽器即時操作、任意轉換視角 | 吳昕醍 | 完成 |
 | *（新增你的子題）* | | | |
 
 ## 資料夾結構

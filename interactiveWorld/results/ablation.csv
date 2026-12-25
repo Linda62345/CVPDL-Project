@@ -1,0 +1,10 @@
+rule_switched_off,originals_accepted_of_24,dev20_accepted_of_20
+none,22,17
+render_and_compare_fitting,19,6
+initial_separation,20,14
+concept_coverage_gate,20,15
+stacking_group_mask,21,17
+truncated_ball_circle_fit,21,17
+support_contacts_lathe_fallback_far_specks,22,16
+metric_scale_support_material,22,17
+bottom_edge_footprint_fit,22,18

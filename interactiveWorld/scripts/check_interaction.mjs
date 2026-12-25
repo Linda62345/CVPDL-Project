@@ -1,0 +1,19 @@
+// Frozen automatic actions, paired against idle; never reads scene names or IDs.
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
+import {AutomaticWorld} from '../viewer/rigid_world.mjs';
+const [worldFile,vendorFile,out]=process.argv.slice(2);if(!out||fs.existsSync(out))throw Error('Fresh output required');
+const cfg=JSON.parse(fs.readFileSync(worldFile)),C=await import(pathToFileURL(path.resolve(vendorFile)));
+const run=(sim,seconds)=>{for(let i=0;i<Math.round(seconds/sim.dt);i++)sim.step();};
+const distances=(a,b)=>a.objects.map((o,i)=>Math.hypot(...o.p.map((x,k)=>x-b.objects[i].p[k])));
+const idle=new AutomaticWorld(C,cfg);run(idle,3);const start=idle.snapshot();run(idle,8);const end=idle.snapshot();
+const s=new AutomaticWorld(C,cfg);run(s,3);s.events=[];s.eventTimes.clear();s.contactPairs.clear();const active=cfg.objects.map((o,i)=>({o,i})).filter(x=>x.o.mass>0);
+let selected=null,action='none',direction=null,speed=null;
+if(s.joints.length){selected=s.joints[0].index;action='release_pendulum';s.releasePendulum();}
+else if(active.length>=2){selected=(active.find(x=>x.o.label==='toy car')||active.find(x=>x.o.shape==='sphere')||active[0]).i;const p=s.bodies[selected].position;const targets=active.filter(x=>x.i!==selected).map(x=>({i:x.i,d:s.bodies[x.i].position.distanceTo(p)})).sort((a,b)=>a.d-b.d);const q=s.bodies[targets[0].i].position;direction=[q.x-p.x,q.y-p.y];const span=Math.max(...cfg.objects[selected].size);speed=cfg.action_policy?.speed??(cfg.default_action==='push_car'?4:Math.round(Math.min(cfg.water?1.5:4,Math.max(.6,(cfg.water?1.2:2.5)*Math.sqrt(9.81*span)))*10)/10);action='push_nearest_dynamic';s.push(selected,direction,speed);}
+run(s,8);const final=s.snapshot();const pairs=[...s.contactPairs].filter(p=>p.split('|').every(id=>cfg.objects.some(o=>o.id===id&&o.mass>0)));const spans=cfg.objects.map(o=>Math.max(...o.size));const idleChanges=distances(end,start);const actionVsIdle=distances(final,end);const idleRelative=Math.max(...idleChanges.map((d,i)=>d/spans[i]));
+const settleRelative=Math.max(...start.objects.map((o,i)=>o.displacement/spans[i]));
+const saved=s.initial.map(x=>({p:x.p.clone(),q:x.q.clone()}));s.reset();const reset=s.bodies.every((b,i)=>b.position.distanceTo(saved[i].p)<1e-9&&Math.abs(b.quaternion.toArray().reduce((sum,x,k)=>sum+x*saved[i].q.toArray()[k],0))>1-1e-9)&&s.events.length===0;
+const result={world:worldFile,objects:cfg.objects.length,dynamic_objects:active.length,joints:s.joints.length,action,selected,direction,speed,finite:start.finite&&end.finite&&final.finite,settle_max_displacement_body_spans:settleRelative,idle_max_displacement_m:Math.max(...idleChanges),idle_max_displacement_body_spans:idleRelative,action_effect_max_m:Math.max(...actionVsIdle),dynamic_contact_pairs:pairs,reset,initial:start,idle:end,after_action:final,criteria:{finite:true,idle_max_displacement_body_spans:.25,settle_max_displacement_body_spans:.5,requires_dynamic_contact:true,reset:true},interpretation:'Automatic bounded rigid-world smoke test. Not source reconstruction truth, real-world dynamics accuracy, or Goal Force inverse planning.'};
+result.functional_pass=result.finite&&idleRelative<=.25&&settleRelative<=.5&&pairs.length>0&&reset;
+if(active.length<2&&!s.joints.length)result.failure_reason='No dynamic interaction pair reconstructed';else if(!result.finite)result.failure_reason='Non-finite simulation';else if(settleRelative>.5)result.failure_reason='Large unforced startup displacement';else if(idleRelative>.25)result.failure_reason='Unstable idle scene';else if(!pairs.length)result.failure_reason='No dynamic body-to-body contact under the frozen action';else if(!reset)result.failure_reason='Reset mismatch';
+fs.writeFileSync(out,JSON.stringify(result,null,2));console.log(JSON.stringify({objects:result.objects,pass:result.functional_pass,contact_pairs:pairs.length,idle_relative:idleRelative,reason:result.failure_reason}));

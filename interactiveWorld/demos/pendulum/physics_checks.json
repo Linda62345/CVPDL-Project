@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "scenarios": [
+    {
+      "kind": "source",
+      "angle": 50,
+      "fallen": 1,
+      "total": 1,
+      "redTilt": 90.03825712646525,
+      "maxLengthError_m": 0.001005998815324094
+    },
+    {
+      "kind": "chain",
+      "angle": 50,
+      "fallen": 16,
+      "total": 16,
+      "redTilt": 90.00000024336828,
+      "maxLengthError_m": 0.001005998815324094
+    },
+    {
+      "kind": "tower",
+      "angle": 65,
+      "fallen": 14,
+      "total": 22,
+      "redTilt": 59.64233098236287,
+      "maxLengthError_m": 0.001623229387921199
+    }
+  ],
+  "small_angle_period_s": 1.3041666666666623,
+  "theoretical_period_s": 1.3000797981401457,
+  "note": "Checks numerical proxy dynamics, contact causality, constraint length and reset; not a measured real-world reconstruction benchmark"
+}

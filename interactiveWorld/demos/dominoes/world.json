@@ -1,0 +1,870 @@
+{
+  "schema": "viewforce.assisted_dominos.v1",
+  "source_image": "assets/source.png",
+  "source_url": "https://goal-force.github.io/#goal-force-prompts",
+  "scene_name": "ballthendominos2",
+  "camera": {
+    "position": [
+      0.0,
+      0.0,
+      0.435
+    ],
+    "target": [
+      0.0,
+      0.9354720936668215,
+      0.081599431281423
+    ],
+    "up": [
+      0.0,
+      0.353400568718577,
+      0.9354720936668215
+    ],
+    "focal_px": 900.0,
+    "image_size": [
+      832,
+      480
+    ],
+    "kind": "estimated_camera_prior_not_calibrated",
+    "horizon_px": -100.0
+  },
+  "balls": [
+    {
+      "id": "white",
+      "position": [
+        -0.15625139002903762,
+        0.7154104504504504,
+        0.028600000000000014
+      ],
+      "radius": 0.0286,
+      "color": "#e2e3c8",
+      "mass": 0.165,
+      "observation_center_px": [
+        243,
+        381
+      ],
+      "appearance": "photo-color prior with dynamic highlights"
+    },
+    {
+      "id": "red",
+      "position": [
+        -0.0523523978103866,
+        0.7301070988959361,
+        0.028600000000000014
+      ],
+      "radius": 0.0286,
+      "color": "#7b2428",
+      "mass": 0.165,
+      "observation_center_px": [
+        359,
+        373
+      ],
+      "appearance": "photo-color prior with dynamic highlights"
+    }
+  ],
+  "dominoes": [
+    {
+      "id": "domino_00",
+      "position": [
+        0.007440093667271788,
+        0.7304133333333334,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.4240287842668815,
+      "mass": 0.012,
+      "face": "assets/faces/00.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        424,
+        400
+      ]
+    },
+    {
+      "id": "domino_01",
+      "position": [
+        0.0439743966752734,
+        0.7358142186452046,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.4000418588446293,
+      "mass": 0.012,
+      "face": "assets/faces/01.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        463,
+        397
+      ]
+    },
+    {
+      "id": "domino_02",
+      "position": [
+        0.08111663988151291,
+        0.7431176470588234,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.3450255061259002,
+      "mass": 0.012,
+      "face": "assets/faces/02.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        502,
+        393
+      ]
+    },
+    {
+      "id": "domino_03",
+      "position": [
+        0.11625146355112172,
+        0.7524153005464481,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.3016403072572664,
+      "mass": 0.012,
+      "face": "assets/faces/03.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        538,
+        388
+      ]
+    },
+    {
+      "id": "domino_04",
+      "position": [
+        0.14922548116293055,
+        0.7619054520358869,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.2943915328553666,
+      "mass": 0.012,
+      "face": "assets/faces/04.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        571,
+        383
+      ]
+    },
+    {
+      "id": "domino_05",
+      "position": [
+        0.18386214737374057,
+        0.7715941422594143,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.2410916392855644,
+      "mass": 0.012,
+      "face": "assets/faces/05.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        605,
+        378
+      ]
+    },
+    {
+      "id": "domino_06",
+      "position": [
+        0.21818746025306066,
+        0.7855038924274592,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.1647264197880216,
+      "mass": 0.012,
+      "face": "assets/faces/06.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        637,
+        371
+      ]
+    },
+    {
+      "id": "domino_07",
+      "position": [
+        0.2495397795192181,
+        0.7998333333333333,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -1.0311532677329955,
+      "mass": 0.012,
+      "face": "assets/faces/07.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        665,
+        364
+      ]
+    },
+    {
+      "id": "domino_08",
+      "position": [
+        0.2775695737652333,
+        0.8210704845814978,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -0.7764417424416685,
+      "mass": 0.012,
+      "face": "assets/faces/08.png",
+      "face_source": "individual_visible_photo_face",
+      "annotation_bottom_px": [
+        687,
+        354
+      ]
+    },
+    {
+      "id": "domino_09",
+      "position": [
+        0.29667794318023816,
+        0.8478235294117646,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": -0.43001665294803226,
+      "mass": 0.012,
+      "face": "assets/faces/09.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        698,
+        342
+      ]
+    },
+    {
+      "id": "domino_10",
+      "position": [
+        0.3027945097145496,
+        0.8760697674418605,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 0.06181349717565121,
+      "mass": 0.012,
+      "face": "assets/faces/10.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        696,
+        330
+      ]
+    },
+    {
+      "id": "domino_11",
+      "position": [
+        0.2933965508671167,
+        0.90084126984127,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 0.5627549631683735,
+      "mass": 0.012,
+      "face": "assets/faces/11.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        681,
+        320
+      ]
+    },
+    {
+      "id": "domino_12",
+      "position": [
+        0.27743102895774935,
+        0.9162785829307568,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 0.8892269046964594,
+      "mass": 0.012,
+      "face": "assets/faces/12.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        663,
+        314
+      ]
+    },
+    {
+      "id": "domino_13",
+      "position": [
+        0.2580839337516345,
+        0.9294889975550124,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.0966617192476016,
+      "mass": 0.012,
+      "face": "assets/faces/13.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        643,
+        309
+      ]
+    },
+    {
+      "id": "domino_14",
+      "position": [
+        0.23593893095104498,
+        0.9375714285714284,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.1812975163423198,
+      "mass": 0.012,
+      "face": "assets/faces/14.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        622,
+        306
+      ]
+    },
+    {
+      "id": "domino_15",
+      "position": [
+        0.21168176945129621,
+        0.948535655058043,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.2136143830589035,
+      "mass": 0.012,
+      "face": "assets/faces/15.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        599,
+        302
+      ]
+    },
+    {
+      "id": "domino_16",
+      "position": [
+        0.18413765655215264,
+        0.9569030910609858,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.281644321932483,
+      "mass": 0.012,
+      "face": "assets/faces/16.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        574,
+        299
+      ]
+    },
+    {
+      "id": "domino_17",
+      "position": [
+        0.15500195140149559,
+        0.9653973063973064,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.2871192151615225,
+      "mass": 0.012,
+      "face": "assets/faces/17.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        548,
+        296
+      ]
+    },
+    {
+      "id": "domino_18",
+      "position": [
+        0.1254214263248743,
+        0.9740212044105173,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.333983929601748,
+      "mass": 0.012,
+      "face": "assets/faces/18.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        522,
+        293
+      ]
+    },
+    {
+      "id": "domino_19",
+      "position": [
+        0.09514186275283616,
+        0.9798439897698209,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.3878322819642999,
+      "mass": 0.012,
+      "face": "assets/faces/19.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        496,
+        291
+      ]
+    },
+    {
+      "id": "domino_20",
+      "position": [
+        0.062160165600599775,
+        0.9857266495287061,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.440623408307112,
+      "mass": 0.012,
+      "face": "assets/faces/20.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        468,
+        289
+      ]
+    },
+    {
+      "id": "domino_21",
+      "position": [
+        0.027564780017276278,
+        0.9886907216494845,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.4448491508923054,
+      "mass": 0.012,
+      "face": "assets/faces/21.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        439,
+        288
+      ]
+    },
+    {
+      "id": "domino_22",
+      "position": [
+        -0.008432748651376703,
+        0.9946649395509498,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.4490971002198259,
+      "mass": 0.012,
+      "face": "assets/faces/22.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        409,
+        286
+      ]
+    },
+    {
+      "id": "domino_23",
+      "position": [
+        -0.04589668171368961,
+        0.9976753246753248,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.4140253743142983,
+      "mass": 0.012,
+      "face": "assets/faces/23.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        378,
+        285
+      ]
+    },
+    {
+      "id": "domino_24",
+      "position": [
+        -0.08521049684375413,
+        1.006801047120419,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.3734644951245665,
+      "mass": 0.012,
+      "face": "assets/faces/24.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        346,
+        282
+      ]
+    },
+    {
+      "id": "domino_25",
+      "position": [
+        -0.12236996163275966,
+        1.0129649122807016,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 1.2491503842721383,
+      "mass": 0.012,
+      "face": "assets/faces/25.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        316,
+        280
+      ]
+    },
+    {
+      "id": "domino_26",
+      "position": [
+        -0.16038971976571872,
+        1.0318520499108734,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 0.4399388279147285,
+      "mass": 0.012,
+      "face": "assets/faces/26.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        287,
+        274
+      ]
+    },
+    {
+      "id": "domino_27",
+      "position": [
+        -0.1664509591754697,
+        1.1066136363636363,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 0.38934956169595325,
+      "mass": 0.012,
+      "face": "assets/faces/27.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        290,
+        252
+      ]
+    },
+    {
+      "id": "domino_28",
+      "position": [
+        -0.21589557516636887,
+        1.1671349206349206,
+        0.03315
+      ],
+      "size": [
+        0.027,
+        0.011,
+        0.066
+      ],
+      "yaw": 0.685008563138148,
+      "mass": 0.012,
+      "face": "assets/faces/28.png",
+      "face_source": "reused_visible_face_prior",
+      "annotation_bottom_px": [
+        260,
+        236
+      ]
+    }
+  ],
+  "arch": [
+    {
+      "id": "arch_left_0",
+      "position": [
+        -0.4224831949704482,
+        1.1553520157325468,
+        0.016
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_left_1",
+      "position": [
+        -0.41013790680572726,
+        1.1553520157325468,
+        0.038
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_left_2",
+      "position": [
+        -0.39779261864100646,
+        1.1553520157325468,
+        0.06
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_left_3",
+      "position": [
+        -0.38544733047628554,
+        1.1553520157325468,
+        0.082
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_left_4",
+      "position": [
+        -0.37310204231156463,
+        1.1553520157325468,
+        0.104
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_right_0",
+      "position": [
+        -0.2661095448839836,
+        1.1553520157325468,
+        0.016
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_right_1",
+      "position": [
+        -0.2784548330487045,
+        1.1553520157325468,
+        0.038
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_right_2",
+      "position": [
+        -0.29080012121342536,
+        1.1553520157325468,
+        0.06
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_right_3",
+      "position": [
+        -0.30314540937814627,
+        1.1553520157325468,
+        0.082
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_right_4",
+      "position": [
+        -0.3154906975428671,
+        1.1553520157325468,
+        0.104
+      ],
+      "size": [
+        0.026,
+        0.016,
+        0.032
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    },
+    {
+      "id": "arch_cap",
+      "position": [
+        -0.3442963699272159,
+        1.1553520157325468,
+        0.126
+      ],
+      "size": [
+        0.046,
+        0.018,
+        0.016
+      ],
+      "yaw": 0,
+      "mass": 0.008
+    }
+  ],
+  "floor_color_rgb": [
+    125,
+    162,
+    157
+  ],
+  "physics": {
+    "gravity_m_s2": 9.81,
+    "fixed_dt": 0.004166666666666667,
+    "solver_iterations": 35,
+    "ball_domino_restitution": 0.12,
+    "ground_friction": 0.45,
+    "contact_relaxation": 1,
+    "contact_stiffness": 100000000.0
+  },
+  "automation": {
+    "manual_domino_feet": true,
+    "manual_face_quads": true,
+    "manual_ball_centers": true,
+    "learned_3d_model": false
+  },
+  "limits": [
+    "Assisted reconstruction of this photo, not unseen-image automation",
+    "Hidden surfaces, floor extent, arch, camera and physical properties are inferred priors",
+    "Background room and cue stick are not reconstructed",
+    "Photo face reuse on distant pieces; front 9 pieces have individual observed faces",
+    "Original Goal Force target force is not equivalent to this demo initial velocity"
+  ],
+  "source_sha256": "141de2617c655ea0e970b0bad61f7369e88bf739fd63711138b0cf4c896c2d75"
+}
