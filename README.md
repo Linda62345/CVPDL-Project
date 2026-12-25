@@ -7,7 +7,7 @@
 | 資料夾 | 子題 | 負責人 | 狀態 |
 |---|---|---|---|
 | [`twoGoal/`](twoGoal/) | 雙目標力：一次推桿同時滿足兩個目標（world model 先模擬、再用 Goal Force 生成） | （填 GitHub 帳號） | 進行中 |
-| [`realSceneMultiView/`](realSceneMultiView/) | ViewForce 真實場景多視角：單張撞球照片加一個推力，還原 3D 桌面並模擬物理，生成物理正確的多視角影片（[報告](report/group_16.pdf)、[demo 影片](demo/ViewForce_demo.mp4)） | 林采穎 | 完成 |
+| [`interactiveWorld/`](interactiveWorld/) | ViewForce 可互動物理世界：單張照片自動編譯成剛體世界，在瀏覽器即時操作、任意轉換視角 | 吳昕醍 | 完成 |
 | *（新增你的子題）* | | | |
 
 ## 資料夾結構

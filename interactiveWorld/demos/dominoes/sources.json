@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://goal-force.github.io/goal-force-static/videos_gallery/02-more-than-two-object-collision/ballthendominos2/angle-5/frame_0.png",
+    "file": "assets/source.png",
+    "sha256": "141de2617c655ea0e970b0bad61f7369e88bf739fd63711138b0cf4c896c2d75",
+    "bytes": 319977
+  },
+  {
+    "url": "https://goal-force.github.io/goal-force-static/videos_gallery/02-more-than-two-object-collision/ballthendominos2/angle-5/seed_0.mp4",
+    "file": "assets/goal_force_reference.mp4",
+    "sha256": "5b8f25433388ab342bba677620819a6f8151f1eb084144e72429a2cb7c5f69ae",
+    "bytes": 92383
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js",
+    "file": "vendor/cannon-es.mjs",
+    "sha256": "f0700cbd3a482954949b9d58c1b0f76dcc74767750297647a39d8c40dd63d37c",
+    "bytes": 346256
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/LICENSE",
+    "file": "vendor/LICENSE-cannon-es",
+    "sha256": "4714d0272f50cb21fe46fe29333c7c600d3c85b5ebd2a80f4db07e8cfccbf5b2",
+    "bytes": 1125
+  }
+]

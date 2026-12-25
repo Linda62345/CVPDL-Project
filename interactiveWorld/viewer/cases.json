@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Chessboard with two toy cars",
+    "world": "../worlds/chess/world.json"
+  },
+  {
+    "name": "Two balls and dominoes",
+    "world": "../worlds/dominoes/world.json"
+  },
+  {
+    "name": "Rubber ducks on water",
+    "world": "../worlds/ducks/world.json"
+  }
+]

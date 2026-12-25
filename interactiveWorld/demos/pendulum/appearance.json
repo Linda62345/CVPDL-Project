@@ -1,0 +1,42 @@
+{
+  "source": "Goal Force pendulum1",
+  "red_rgb": [
+    139,
+    25,
+    12
+  ],
+  "wood_rgb": [
+    215,
+    205,
+    195
+  ],
+  "wood_patch": "assets/wood_photo.jpg",
+  "manual_observations": {
+    "bob_center_px": [
+      369,
+      377
+    ],
+    "bob_radius_px": 44,
+    "red_box_front_quad_px": [
+      [
+        524,
+        271
+      ],
+      [
+        586,
+        271
+      ],
+      [
+        586,
+        461
+      ],
+      [
+        525,
+        463
+      ]
+    ]
+  },
+  "physical_geometry": "Estimated primitives, manually initialized; not automatic reconstruction",
+  "gold_material": "Procedural metallic material with inferred studio/window illumination",
+  "background": "Estimated room, not reconstructed photo background"
+}

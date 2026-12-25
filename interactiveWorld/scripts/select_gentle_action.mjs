@@ -1,0 +1,18 @@
+// Forward-simulation action selection. Geometry and physics parameters never change.
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';import {AutomaticWorld} from '../viewer/rigid_world.mjs';
+const [worldFile,vendor,out]=process.argv.slice(2);if(!out||fs.existsSync(out))throw Error('Fresh output directory required');fs.mkdirSync(out,{recursive:true});
+const cfg=JSON.parse(fs.readFileSync(worldFile)),C=await import(pathToFileURL(path.resolve(vendor))),all=cfg.objects.map((o,i)=>({o,i})),chain=all.filter(x=>x.o.label==='domino'),mode=chain.length>=6?'chain':cfg.objects.some(o=>o.label==='toy car')?'chess':'contact',targets=mode==='chain'?chain:all.filter(x=>x.o.mass>0&&(mode!=='chess'||x.o.shape==='lathe')),rows=[];
+const energy=sim=>sim.bodies.reduce((sum,b)=>{if(!b.mass)return sum;const v=b.quaternion.conjugate().vmult(b.angularVelocity);return sum+.5*b.mass*b.velocity.lengthSquared()+.5*(b.inertia.x*v.x*v.x+b.inertia.y*v.y*v.y+b.inertia.z*v.z*v.z)+b.mass*9.81*b.position.z;},0);
+const selected=cfg.objects.findIndex(o=>o.mass>0&&(mode==='chess'?o.label==='toy car':o.shape==='sphere'||o.role==='floating'));
+if(selected<0)throw Error('No dynamic automatic initiator; no candidate was generated');
+if(!targets.some(x=>x.i!==selected))throw Error('No distinct dynamic target; no candidate was generated');
+for(const speed of [.25,.35,.5,.65,.85,1.1,1.4,2]){
+ const sim=new AutomaticWorld(C,cfg);for(let k=0;k<3/sim.dt;k++)sim.step();sim.events=[];sim.contactPairs.clear();sim.eventTimes?.clear();const direction=sim.aim(selected);sim.push(selected,direction,speed);let maxLift=0;const initialEnergy=energy(sim);let maxEnergy=initialEnergy;
+ for(let k=0;k<12/sim.dt;k++){sim.step();maxEnergy=Math.max(maxEnergy,energy(sim));for(const {o,i} of targets)maxLift=Math.max(maxLift,(sim.bodies[i].position.z-o.position[2])/o.size[2]);}
+ const state=sim.snapshot(),response=targets.filter(({o,i})=>i!==selected&&state.objects[i].displacement>Math.max(...o.size)*.05).length,fallen=targets.filter(({i})=>state.objects[i].tilt>45).length;rows.push({mode,response,speed,selected,direction,fallen,total:targets.length,fallen_fraction:fallen/targets.length,max_lift_body_heights:maxLift,contact_pairs:sim.contactPairs.size,finite:state.finite,initial_energy:initialEnergy,max_energy:maxEnergy,energy_ratio:maxEnergy/initialEnergy});
+}
+const feasible=rows.filter(r=>r.finite&&(mode==='chain'?r.fallen_fraction>=.75:mode==='chess'?r.fallen>=1:r.response>=1&&r.contact_pairs>=1)&&r.max_lift_body_heights<=.65&&(cfg.water||r.energy_ratio<=1.03)),best=feasible[0]||rows.filter(r=>r.finite).sort((a,b)=>(a.max_lift_body_heights>.65)-(b.max_lift_body_heights>.65)||b.fallen-a.fallen||a.speed-b.speed)[0];
+if(!best){fs.writeFileSync(path.join(out,'selection.json'),JSON.stringify({status:'FAILED_NO_FINITE_CANDIDATE',rows},null,2));throw Error('All candidates failed finite-state validation; no playable world exported');}
+const policy={kind:'fixed_candidate_physics_preview',speed:best.speed,selected_index:best.selected,direction:best.direction,mode,goal:'Observed chain: >=75% tip; chess: >=1 tip; other: contact and response. Lift <=0.65 body heights and energy ratio <=1.03 for closed rigid scenes; otherwise retain a partial result',goal_met:feasible.length>0,rows,manual_model_changes:false};fs.writeFileSync(path.join(out,'selection.json'),JSON.stringify(policy,null,2));console.log(JSON.stringify(policy,null,2));
+
+fs.cpSync(path.join(path.dirname(worldFile),'assets'),path.join(out,'assets'),{recursive:true});cfg.action_policy=policy;fs.writeFileSync(path.join(out,'world.json'),JSON.stringify(cfg,null,2));
