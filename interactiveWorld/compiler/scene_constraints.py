@@ -45,3 +45,45 @@ def project_layout(input_world,iterations=240,clearance=.001):
         original_xy=original.tolist(),contained=all(np.min(n@p-constraints[i])>=-1e-5 for i,p in enumerate(positions)),converged=max(after,default=0)<=clearance,
         warning='Conservative full-shape XY proxy; contact-consistent does not establish photo fidelity')
     return world
+
+
+def separate_overlaps(input_world,iterations=200,clearance=.0005):
+    """V20: remove initial interpenetration between dynamic bodies for worlds without a board polygon.
+
+    Separating-axis XY projection on footprints, applied only to pairs whose vertical extents overlap
+    (stacked bodies are not pushed apart). Hanging and static bodies are not moved."""
+    world=copy.deepcopy(input_world);objects=world['objects']
+    hanging={j['object'] for j in world.get('joints',[])}
+    idx=[k for k,o in enumerate(objects) if o.get('mass',0)>0 and o['id'] not in hanging and o['shape'] in ('box','sphere','lathe')]
+    if len(idx)<2:return world
+    def footprint(o):
+        if o['shape']=='sphere':
+            a=np.linspace(0,2*np.pi,16,endpoint=False);return np.column_stack([np.cos(a),np.sin(a)])*o['radius']
+        if o['shape']=='lathe':
+            r=max(p[0] for p in o['profile']);a=np.linspace(0,2*np.pi,12,endpoint=False);return np.column_stack([np.cos(a),np.sin(a)])*r
+        a,b=np.array(o['size'][:2])/2;yaw=o.get('yaw',0);p=np.array([[-a,-b],[a,-b],[a,b],[-a,b]]);return p@np.array([[np.cos(yaw),np.sin(yaw)],[-np.sin(yaw),np.cos(yaw)]])
+    def zrange(o):
+        h=o.get('radius',o['size'][2]/2);return o['position'][2]-h,o['position'][2]+h
+    polys={k:footprint(objects[k]) for k in idx};axes={}
+    for k,p in polys.items():
+        e=np.roll(p,-1,0)-p;n=np.column_stack([-e[:,1],e[:,0]]);axes[k]=n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12)
+    pos={k:np.array(objects[k]['position'][:2],float) for k in idx};orig={k:v.copy() for k,v in pos.items()}
+    pairs=[(i,j) for a,i in enumerate(idx) for j in idx[:a] if min(zrange(objects[i])[1],zrange(objects[j])[1])-max(zrange(objects[i])[0],zrange(objects[j])[0])>.001]
+    def pen(i,j):
+        ax=np.concatenate([axes[i],axes[j]]);pi=polys[i]@ax.T+ax@pos[i];pj=polys[j]@ax.T+ax@pos[j];ov=np.minimum(pi.max(1) if False else pi.max(0),pj.max(0))-np.maximum(pi.min(0),pj.min(0))
+        if ov.min()<=clearance:return 0.,None
+        k=int(np.argmin(ov));d=ax[k].copy()
+        if d@(pos[i]-pos[j])<0:d=-d
+        return float(ov[k]),d
+    before=max([pen(i,j)[0] for i,j in pairs],default=0.);steps=0
+    for steps in range(1,iterations+1):
+        worst=0.
+        for i,j in pairs:
+            depth,d=pen(i,j);worst=max(worst,depth)
+            if depth>clearance:pos[i]+=d*(depth+clearance)*.505;pos[j]-=d*(depth+clearance)*.505
+        if worst<=clearance:break
+    after=max([pen(i,j)[0] for i,j in pairs],default=0.)
+    for k in idx:objects[k]['position'][:2]=pos[k].tolist()
+    world['overlap_separation']=dict(method='XY separating-axis projection for vertically overlapping dynamic pairs',iterations=steps,max_penetration_before_m=before,max_penetration_after_m=after,
+        max_position_correction_m=float(max(np.linalg.norm(pos[k]-orig[k]) for k in idx)))
+    return world

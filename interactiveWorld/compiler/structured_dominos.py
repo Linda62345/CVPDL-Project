@@ -224,6 +224,8 @@ def build_structured(rgb,observations,root,prior,source_hash=None):
         ratio=(o['box'][3]-o['box'][1])/max(o['box'][2]-o['box'][0],1)
         o['amodal_completion']=ratio<=1.35
     ball_pixels=[[(o['box'][0]+o['box'][2])/2,(o['box'][1]+o['box'][3])/2] for o in observations if o['kind']=='sphere']
+    # V21: too few upright tiles to fit a camera (e.g. flat or grouped tiles): let the caller use the general route.
+    if len(standing)<3:raise ValueError(f'only {len(standing)} upright tiles; structured fit needs at least 3')
     h,w=rgb.shape[:2];camera,positions,yaws,size,fit=fit_camera_and_poses(standing,w,h,prior,ball_pixels)
     if prior.get('joint_structure',True):
         # Compare visible heights against the shared projected shape, rather than a

@@ -1,0 +1,76 @@
+{
+ "summary": {
+  "cases": 8,
+  "passed": 5,
+  "failed": [
+   "ball_collision_vB_over_vA"
+  ],
+  "physics_source": "runtime/closeout_20261223/r22/worlds/golf_3_v19/world.json"
+ },
+ "results": [
+  {
+   "name": "free_fall_time_s",
+   "measured": 0.3208333333333334,
+   "expected": 0.3192754284070505,
+   "rel_error": 0.0048795014826406025,
+   "pass": true
+  },
+  {
+   "name": "ball_collision_vB_over_vA",
+   "measured": 0.9772731407276759,
+   "expected": 0.825,
+   "rel_error": 0.1845735039123344,
+   "pass": false,
+   "note": "e=0.65; vA just before contact"
+  },
+  {
+   "name": "collision_momentum_ratio",
+   "measured": 0.9944193079985371,
+   "expected": 1,
+   "rel_error": 0.005580692001462939,
+   "pass": true,
+   "note": "total momentum at the instant B is fastest / before"
+  },
+  {
+   "name": "box_slide_distance_m",
+   "measured": 0.11122940354828648,
+   "expected": 0.11326311020500622,
+   "rel_error": 0.01795559607217867,
+   "pass": true,
+   "note": "mu=0.45; linear damping also slows the box"
+  },
+  {
+   "name": "ball_roll_resistance_coeff",
+   "measured": 0.06574253933911912,
+   "expected": null,
+   "rel_error": null,
+   "pass": null,
+   "note": "deceleration/g; real ~0.01 cloth, 0.05-0.1 grass"
+  },
+  {
+   "name": "ball_roll_stop_distance_m",
+   "measured": 0.7602143438857613,
+   "expected": null,
+   "rel_error": null,
+   "pass": null,
+   "note": "equivalent constant rolling resistance 0.067 g",
+   "equivalent_crr": 0.06704477494035802
+  },
+  {
+   "name": "tall_box_rest_tilt_rad",
+   "measured": 3.674277068954101e-7,
+   "expected": 0,
+   "rel_error": null,
+   "pass": true,
+   "note": "must stay ~0"
+  },
+  {
+   "name": "pendulum_period_s",
+   "measured": 1.1013888888888343,
+   "expected": 1.1015148928169471,
+   "rel_error": 0.00011439148842606883,
+   "pass": true,
+   "note": "L=0.3 m, amplitude 0.2 rad"
+  }
+ ]
+}

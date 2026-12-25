@@ -35,8 +35,11 @@ photo ─► perception (frozen) ─► world compiler (ours) ─► world.json 
 1. **Evidence cleaning.** Remove duplicate detections, reflections, hands and cues, and merge group masks.
 2. **Support and camera.** Estimate the ground plane and camera from depth and from the visible board or table.
 3. **Shapes.** Build spheres, boxes and rotationally symmetric solids from the masks. Structural priors handle chessboards, domino rows and stacks.
-4. **Physics.** Assign mass, friction and restitution by class, use exact inertia for rotational solids, and separate bodies that overlap at the start.
-5. **Interaction.** User actions act directly on the shared world, so every camera sees the same event.
+4. **Render-and-compare fitting.** Project each box and rotational solid back into the photo and fit its ground position, yaw and size so that its visible silhouette matches its own mask (`compiler/silhouette_fit.py`).
+5. **Physics.** Assign mass, friction and restitution by class, use exact inertia for rotational solids, choose rolling resistance from the support material, fix the metric scale from standard-size objects when present (`compiler/metric_scale.py`), and separate bodies that overlap at the start.
+6. **Interaction.** User actions act directly on the shared world, so every camera sees the same event.
+
+Each world is then accepted or rejected automatically (`scripts/acceptance_v21.py`): silhouette IoU against the masks, depth order against the depth map, and physical plausibility under a gentle push.
 
 Sections IV-B and VII-F of the [final report](../report/group_16.pdf) give the full description.
 
@@ -60,7 +63,7 @@ Sections IV-B and VII-F of the [final report](../report/group_16.pdf) give the f
 | Momentum in isolated collisions | 6 | conserved, no energy gained |
 | Small-angle pendulum period | 12 | largest error 0.12% |
 
-The ablation over eight rules is in [`results/ablation.csv`](results/ablation.csv).
+The ablation over eight rules is in [`results/ablation.csv`](results/ablation.csv); the development log with every number is in [`docs/method_v21_results.md`](docs/method_v21_results.md).
 
 ## Repository structure
 
@@ -71,12 +74,13 @@ interactiveWorld/
 ├── viewer/       browser viewer and physics wrapper for compiled worlds
 ├── worlds/       three worlds compiled from photos
 ├── demos/        two hand-built showcase scenes from the report
-├── results/      acceptance and ablation tables, benchmark outputs, screen recordings
-├── tests/        38 unit tests and three physics benchmarks
+├── results/      acceptance and ablation tables, unseen photo set, benchmark outputs, screen recordings
+├── docs/         development log and evaluation protocol (Chinese)
+├── tests/        51 unit tests and three physics benchmarks
 └── vendor/       Three.js and Cannon-es (MIT)
 ```
 
-**Included version.** The code is the team's snapshot of 17 December 2026. The acceptance and ablation tables were measured with the later version described in the report, which adds render-and-compare fitting and the automatic acceptance test. Those two parts are not in this snapshot, so the two tables are provided as data.
+**Included version.** The compiler, viewer physics and evaluation scripts are the version described in the report (25 December 2026), including render-and-compare fitting, metric scale, support-material rolling resistance, the rule ablation switches and the automatic acceptance test. The three worlds in `worlds/` were compiled earlier and are kept as they were. Experimental table rails are not part of this release.
 
 ## Reproduce
 
@@ -84,13 +88,32 @@ interactiveWorld/
 
 ```bash
 pip install numpy scipy opencv-python-headless pillow
-python -m unittest discover -s tests -t .
+python -m pytest -q tests
 node tests/physics/test_sliding.mjs /tmp/sliding.json
 node tests/physics/test_rigid_momentum.mjs /tmp/momentum.json
 node tests/physics/test_pendulum_period.mjs /tmp/pendulum.json
 ```
 
 Each benchmark writes a new file and stops if that file already exists.
+
+Closed-form physics checks with the settings of a compiled world (free fall, pendulum, sliding, collision momentum, rolling on cloth and grass):
+
+```bash
+node scripts/physics_reference_tests.mjs worlds/chess/world.json > /tmp/reference.json
+```
+
+### Unseen photo set
+
+[`results/unseen/`](results/unseen/) holds the 13 Wikimedia Commons photos ([sources and licences](results/unseen/SOURCES.md)), the object counts annotated before the run (`manifest.json`), the frozen score (`frozen_score.json`), the per-photo acceptance table (`acceptance_v21.md`), silhouette overlays and push strips.
+
+To score a folder of compiled worlds and draw one push per world back onto the photo:
+
+```bash
+python scripts/acceptance_v21.py --run <run folder> --scope <scope.json>
+python scripts/render_interaction.py --run <run folder> --out <new folder>
+```
+
+Rule ablation: set `VIEWFORCE_ABLATE=<rule>[,<rule>...]` before compiling (rules are listed in `compiler/ablation.py`).
 
 ### Compile a new photo (GPU)
 

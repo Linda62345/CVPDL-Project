@@ -3,6 +3,7 @@
 Only visible-mask relationships are used. This is not amodal completion and must
 not be used to reject truly hidden objects from an evaluation ground truth.
 """
+from .ablation import off as _ablate
 import numpy as np
 
 
@@ -19,13 +20,29 @@ def resolve_instance_relations(observations, containment=.88, part_ratio=.55,
             other=int(p['mask'].sum());inter=int(np.count_nonzero(o['mask']&p['mask']))
             if inter/max(area+other-inter,1)>=support_iou:
                 support_conflicts[i]=j;break
+    # V20: a mask that covers several other proposals which together fill most of it is a
+    # group outline (a whole stack or row), not one more rigid body; keep the members.
+    groups={}
+    for i,o in enumerate(observations):
+        if o['kind']=='support':continue
+        area=int(o['mask'].sum());members=[]
+        for j,p in enumerate(observations):
+            if i==j or p['kind']=='support':continue
+            other=int(p['mask'].sum())
+            if other<=area*part_ratio and np.count_nonzero(o['mask']&p['mask'])/max(other,1)>=containment:members.append(j)
+        if len(members)>=2 and not _ablate('group_mask'):
+            union=np.zeros_like(o['mask'],bool)
+            for j in members:union|=observations[j]['mask'].astype(bool)
+            if np.count_nonzero(union&o['mask'])/max(area,1)>=.5:groups[i]=members
     for i,o in enumerate(observations):
         if o['kind']=='support':kept.append(o);continue
         area=int(o['mask'].sum());reason=None;parent=None
+        if i in groups:
+            rejected.append(dict(proposal=i,label=o['label'],reason='group mask covering several detected objects',members=groups[i]));continue
         if i in support_conflicts:
             parent=support_conflicts[i];reason='dynamic proposal duplicates a support surface'
         for j,p in enumerate(observations):
-            if reason or i==j or j in support_conflicts:continue
+            if reason or i==j or j in support_conflicts or j in groups:continue
             other=int(p['mask'].sum());inter=int(np.count_nonzero(o['mask']&p['mask']))
             if not inter:continue
             if p['kind']=='support':

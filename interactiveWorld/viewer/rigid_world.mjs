@@ -79,14 +79,21 @@ export class AutomaticWorld {
       b.torque.vadd(b.angularVelocity.scale(-inertia*drag),b.torque);
     });
   }
+  // V21 opt-in: constant rolling resistance for balls touching a support, horizontal only (linear damping
+  // also slowed free fall and collisions). Used only when physics.ball_rolling_resistance_g is set.
+  applyRolling(h){const c=this.config.physics?.ball_rolling_resistance_g;if(!c)return;
+    const g=Math.abs(this.world.gravity.z);if(!this._rollIndex){this._rollIndex=new Map();this.config.objects.forEach((o,i)=>{if(o.shape==='sphere'&&o.mass>0&&this.bodies[i])this._rollIndex.set(this.bodies[i],o.radius);});}
+    const touching=new Set();for(const ct of this.world.contacts){if(this.supportBodies.has(ct.bi))touching.add(ct.bj);else if(this.supportBodies.has(ct.bj))touching.add(ct.bi);}
+    for(const [b,r] of this._rollIndex){if(!touching.has(b))continue;const v=b.velocity,sp=Math.hypot(v.x,v.y);if(sp<1e-9)continue;
+      const k=Math.max(0,sp-c*g*h)/sp;v.x*=k;v.y*=k;b.angularVelocity.x*=k;b.angularVelocity.y*=k;}}
   step(){
     const h=this.config.physics?.internal_substep_s;
-    if(!h){this.applyWaterForces();this.world.step(this.dt);this.time+=this.dt;return;}
+    if(!h){this.applyWaterForces();this.world.step(this.dt);this.applyRolling(this.dt);this.time+=this.dt;return;}
     if(!Number.isFinite(h)||h<=0)throw Error('Invalid internal physics timestep');
     this.physicsAccumulator=(this.physicsAccumulator||0)+this.dt;let count=0;
     while(this.physicsAccumulator+1e-12>=h){
       if(++count>256)throw Error('Internal timestep budget exceeded');
-      this.applyWaterForces();this.world.step(h);this.time+=h;this.physicsAccumulator-=h;
+      this.applyWaterForces();this.world.step(h);this.applyRolling(h);this.time+=h;this.physicsAccumulator-=h;
     }
     this.integrationStats??={outer_steps:0,internal_steps:0,max_substeps:0,kernel_dt:h};this.integrationStats.outer_steps++;this.integrationStats.internal_steps+=count;this.integrationStats.max_substeps=Math.max(this.integrationStats.max_substeps,count);
   }

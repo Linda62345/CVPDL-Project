@@ -1,0 +1,207 @@
+{
+ "freeze": "e73500d40a4ee9993aeb85ae87c7cfc112da82bd533e1fa369159768db1ac3a5",
+ "code_matches_freeze": true,
+ "manifest": "runtime/closeout_20261223/unseen2/manifest.json",
+ "run": "runtime/closeout_20261223/unseen2/run",
+ "overall": {
+  "images": 13,
+  "built_rate": 0.9230769230769231,
+  "interaction_pass_rate": 0.6923076923076923,
+  "count_exact_rate": 0.25,
+  "count_mean_abs_error": 6.5,
+  "count_images": 8,
+  "size_rel_error_median": 0.02735419792380195,
+  "size_images": 4,
+  "size_cv_median": 0.12698226660350484
+ },
+ "by_category": {
+  "billiards": {
+   "images": 6,
+   "built_rate": 1.0,
+   "interaction_pass_rate": 0.6666666666666666,
+   "count_exact_rate": 0.2,
+   "count_mean_abs_error": 2.4,
+   "count_images": 5,
+   "size_rel_error_median": 0.02735419792380195,
+   "size_images": 4,
+   "size_cv_median": 0.12698226660350484
+  },
+  "bowling": {
+   "images": 1,
+   "built_rate": 1.0,
+   "interaction_pass_rate": 1.0,
+   "count_exact_rate": 0.0,
+   "count_mean_abs_error": 39.0,
+   "count_images": 1
+  },
+  "chess": {
+   "images": 4,
+   "built_rate": 1.0,
+   "interaction_pass_rate": 0.75,
+   "count_exact_rate": 0.5,
+   "count_mean_abs_error": 0.5,
+   "count_images": 2
+  },
+  "dominoes": {
+   "images": 1,
+   "built_rate": 0.0,
+   "interaction_pass_rate": 0.0
+  },
+  "dominoes_flat": {
+   "images": 1,
+   "built_rate": 1.0,
+   "interaction_pass_rate": 1.0
+  }
+ },
+ "images": [
+  {
+   "name": "wm01_billiards",
+   "category": "billiards",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 8,
+   "interaction_pass": false,
+   "metric_scale": "applied",
+   "expected_dynamic": 7,
+   "count_abs_error": 1,
+   "count_exact": false,
+   "size_cv_before_refine": 0.013352799517228448,
+   "size_rel_error": 0.0029790294587725974
+  },
+  {
+   "name": "wm02_billiards",
+   "category": "billiards",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 7,
+   "interaction_pass": true,
+   "metric_scale": "applied",
+   "expected_dynamic": 16,
+   "count_abs_error": 9,
+   "count_exact": false,
+   "size_cv_before_refine": 0.13818683707416587,
+   "size_rel_error": 0.07866451771130345
+  },
+  {
+   "name": "wm03_billiards",
+   "category": "billiards",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 13,
+   "interaction_pass": true,
+   "metric_scale": "applied",
+   "expected_dynamic": 12,
+   "count_abs_error": 1,
+   "count_exact": false,
+   "size_cv_before_refine": 0.12001650546969804,
+   "size_rel_error": 0.0008748906386699673
+  },
+  {
+   "name": "wm04_billiards",
+   "category": "billiards",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 4,
+   "interaction_pass": false,
+   "metric_scale": "applied",
+   "size_cv_before_refine": 0.13394802773731163,
+   "size_rel_error": 0.0517293663888313
+  },
+  {
+   "name": "wm05_billiards",
+   "category": "billiards",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 3,
+   "interaction_pass": true,
+   "metric_scale": "applied",
+   "expected_dynamic": 3,
+   "count_abs_error": 0,
+   "count_exact": true,
+   "size_cv_before_refine": 0.18487992765708447
+  },
+  {
+   "name": "wm06_billiards",
+   "category": "billiards",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 2,
+   "interaction_pass": true,
+   "metric_scale": "applied",
+   "expected_dynamic": 3,
+   "count_abs_error": 1,
+   "count_exact": false,
+   "size_cv_before_refine": 0.02893746654687633
+  },
+  {
+   "name": "wm07_dominoes",
+   "category": "dominoes_flat",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 21,
+   "interaction_pass": true,
+   "metric_scale": "no standard-size object; nominal 9 cm object prior kept"
+  },
+  {
+   "name": "wm08_dominoes",
+   "category": "dominoes",
+   "split": "external_unseen_wikimedia_2",
+   "built": false,
+   "interaction_pass": false
+  },
+  {
+   "name": "wm09_chess",
+   "category": "chess",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 6,
+   "interaction_pass": true,
+   "metric_scale": "board calibration route; standard-size rule not used",
+   "expected_dynamic": 6,
+   "count_abs_error": 0,
+   "count_exact": true
+  },
+  {
+   "name": "wm10_chess",
+   "category": "chess",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 26,
+   "interaction_pass": false,
+   "metric_scale": "board calibration route; standard-size rule not used"
+  },
+  {
+   "name": "wm11_chess",
+   "category": "chess",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 23,
+   "interaction_pass": true,
+   "metric_scale": "no standard-size object; nominal 9 cm object prior kept"
+  },
+  {
+   "name": "wm12_chess",
+   "category": "chess",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 7,
+   "interaction_pass": true,
+   "metric_scale": "board calibration route; standard-size rule not used",
+   "expected_dynamic": 6,
+   "count_abs_error": 1,
+   "count_exact": false
+  },
+  {
+   "name": "wm14_bowling",
+   "category": "bowling",
+   "split": "external_unseen_wikimedia_2",
+   "built": true,
+   "dynamic": 44,
+   "interaction_pass": true,
+   "metric_scale": "no standard-size object; nominal 9 cm object prior kept",
+   "expected_dynamic": 5,
+   "count_abs_error": 39,
+   "count_exact": false
+  }
+ ]
+}
