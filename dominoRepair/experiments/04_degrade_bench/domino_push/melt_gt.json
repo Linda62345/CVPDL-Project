@@ -1,0 +1,28 @@
+{
+ "kind": "melt",
+ "source": "orig.mp4",
+ "dominoes": [
+  {
+   "id": 3,
+   "rest": 21,
+   "onset": 25,
+   "kind": "melt"
+  },
+  {
+   "id": 1,
+   "rest": 33,
+   "onset": 37,
+   "kind": "melt"
+  },
+  {
+   "id": 32,
+   "rest": 41,
+   "onset": 45,
+   "kind": "melt"
+  }
+ ],
+ "shape": [
+  480,
+  832
+ ]
+}

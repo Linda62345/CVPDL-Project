@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+toycar_t2L1.png,-1.0,-1.0,110,440,-1,0,350.0,110,440,-1,832,480,"The toy car rolls to the right across the map."

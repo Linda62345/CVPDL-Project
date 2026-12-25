@@ -1,0 +1,15 @@
+{
+ "method": "pose_ref",
+ "scope": "bad",
+ "rest_pose": true,
+ "clean_bg": true,
+ "tex_video": null,
+ "video": "orig.mp4",
+ "seed": 0,
+ "steps": 40,
+ "denoise": 0.6,
+ "prompt": "A row of ivory dominoes with sharp black pips toppling in a chain reaction on a green pool table. Every domino is a rigid, crisp rectangular block that keeps its shape after it falls.",
+ "sec": 435.4,
+ "n_active": 4,
+ "mask_frac": 0.019041061401367188
+}

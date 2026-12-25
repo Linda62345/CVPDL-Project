@@ -38,7 +38,7 @@ photo ─► perception (frozen) ─► world compiler (ours) ─► world.json 
 4. **Physics.** Assign mass, friction and restitution by class, use exact inertia for rotational solids, and separate bodies that overlap at the start.
 5. **Interaction.** User actions act directly on the shared world, so every camera sees the same event.
 
-Sections IV-B and VII-F of the [final report](https://github.com/Linda62345/CVPDL-Project/blob/ViewForce/real-scene-multi-view/report/group_16.pdf) give the full description.
+Sections IV-B and VII-F of the [final report](../report/group_16.pdf) give the full description.
 
 ## Results
 

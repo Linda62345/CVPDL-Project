@@ -1,5 +1,5 @@
 diff --git a/scripts/inference/inference_goal_force.py b/scripts/inference/inference_goal_force.py
-index 49bbac3..992b91c 100644
+index 49bbac3..f5e06bc 100644
 --- a/scripts/inference/inference_goal_force.py
 +++ b/scripts/inference/inference_goal_force.py
 @@ -20,6 +20,7 @@ import numpy as np
@@ -10,7 +10,7 @@ index 49bbac3..992b91c 100644
  
  from scripts.inference.utils import split_list_across_devices_contiguous
  
-@@ -52,6 +53,34 @@ def parse_args():
+@@ -52,7 +53,51 @@ def parse_args():
                          help='Path to the model checkpoint file')
      parser.add_argument('--example_paths', type=str, nargs='+', required=True,
                          help='Path(s) to example file(s). For goal_force: CSV file(s). For canny_edge: video file(s).')
@@ -43,9 +43,26 @@ index 49bbac3..992b91c 100644
 +                             'job file is moved to <queue>/done/ with its result. The process waits for new jobs and '
 +                             'exits when <queue>/STOP exists. --example_paths is ignored.')
                          
++    parser.add_argument('--goal2_start', type=int, default=0,
++                        help='[dominoRepair] with --merge_rows: the goals of rows 2..n only appear from this frame on (a force that should act later in the video)')
++    parser.add_argument('--drop_row1_goal', action='store_true',
++                        help='[dominoRepair] with --merge_rows: zero the control signal of row 1 (use when the video starts mid-action and only the later goal applies)')
++    # [dominoRepair] masked regeneration: lock everything outside the mask to an existing video
++    parser.add_argument('--repaint_video', type=str, default=None,
++                        help='Existing 81-frame video; pixels outside --repaint_mask are kept (latents locked every step)')
++    parser.add_argument('--repaint_mask', type=str, default=None,
++                        help='.npy float mask [21, 60, 104] in latent space, 1 = regenerate')
++    parser.add_argument('--repaint_tag', type=str, default='repaint', help='Suffix for output file names')
++    parser.add_argument('--init_video', type=str, default=None,
++                        help='Start denoising from this 81-frame video noised to --init_strength instead of pure noise (video-to-video)')
++    parser.add_argument('--init_strength', type=float, default=1.0, help='denoising_strength for --init_video (1.0 = pure noise)')
++    parser.add_argument('--repaint_resample', type=int, default=0, help='RePaint resampling: extra passes per step')
++    parser.add_argument('--repaint_resample_steps', type=int, default=0, help='...for the first N denoising steps')
++
      return parser.parse_args()
  
-@@ -74,7 +103,9 @@ def main(args):
+ 
+@@ -74,7 +119,9 @@ def main(args):
  
      ckpt_dir_controlnet = os.path.dirname(args.model_ckpt_path)
      step_num = os.path.basename(args.model_ckpt_path).split(".safetensors")[0].split("-")[-1]
@@ -56,7 +73,7 @@ index 49bbac3..992b91c 100644
      os.makedirs(step_dir, exist_ok=True)
  
      if not SKIP_MODEL_LOADING_FOR_DEBUGGING_DATA:
-@@ -108,7 +139,13 @@ def main(args):
+@@ -108,7 +155,13 @@ def main(args):
          pipe.load_controlnet_weights(
              pipe.controlnet, args.model_ckpt_path, torch_dtype=TORCH_DTYPE)
  
@@ -71,7 +88,7 @@ index 49bbac3..992b91c 100644
  
      # Split examples across devices
      device_examples = split_list_across_devices_contiguous(args.example_paths, args.world_size, args.device_id)
-@@ -116,7 +153,22 @@ def main(args):
+@@ -116,7 +169,22 @@ def main(args):
  
      assert args.control_signal_type == "goal_force"
  
@@ -95,13 +112,22 @@ index 49bbac3..992b91c 100644
          print("Doing csv: ", csv)
  
          base_path = os.path.dirname(csv)
-@@ -145,11 +197,41 @@ def main(args):
+@@ -145,11 +213,50 @@ def main(args):
  
          dataloader = torch.utils.data.DataLoader(dataset, shuffle=False, collate_fn=safe_collate, num_workers=0)
  
 +        extra_goals = []  # [twoGoal] (force, angle, x, y) of rows 2..n when --merge_rows
 +        if args.merge_rows:
 +            rows = list(dataloader)
++            if args.goal2_start > 0:  # [dominoRepair] rows 2..n: no signal before frame goal2_start, then the whole blob trajectory squeezed into the remaining frames
++                for r in rows[1:]:
++                    cv_, T_ = r["control_video"], r["control_video"].shape[0]
++                    idx = [round((t - args.goal2_start) / (T_ - 1 - args.goal2_start) * (T_ - 1)) for t in range(args.goal2_start, T_)]
++                    late = torch.zeros_like(cv_)
++                    late[args.goal2_start:] = cv_[idx]
++                    r["control_video"] = late
++            if args.drop_row1_goal:  # [dominoRepair] row 1 only supplies image/caption; its force is not part of the control signal
++                rows[0]["control_video"] = torch.zeros_like(rows[0]["control_video"])
 +            merged = torch.clamp(sum(r["control_video"].float() for r in rows), 0.0, 1.0).to(rows[0]["control_video"].dtype)
 +            rows[0]["control_video"] = merged
 +            extra_goals = [(r["target_indirect_force"], r["target_indirect_angle"], r["target_x_pos"], r["target_y_pos"]) for r in rows[1:]]
@@ -137,7 +163,7 @@ index 49bbac3..992b91c 100644
              assert(len(input_image) == 1) # e.g. [<PIL.Image.Image image mode=RGB size=832x480 at 0x7F5379ACC1D0>] 
  
              # create file output names
-@@ -177,6 +259,10 @@ def main(args):
+@@ -177,7 +284,28 @@ def main(args):
              fname_str   += f"__tgt_mass_{tgt_mass:.1f}"
              fname_str   += f"__prj_force_{prj_force:.1f}__prj_angle_{prj_angle:.1f}"
              fname_str   += f"__tgt_indirect_force_{tgt_indirect_force:.1f}__tgt_indirect_angle_{tgt_indirect_angle:.1f}"
@@ -146,9 +172,27 @@ index 49bbac3..992b91c 100644
 +            if delay_start > 0:  # [twoGoal]
 +                fname_str += f"__delay_{delay_start}"
              fname_str   += f"__seed_{args.seed}"
++            repaint_kwargs = {}
++            if args.repaint_video:  # [dominoRepair]
++                import imageio.v3 as iio
++                from PIL import Image as _Image
++                repaint_kwargs = dict(repaint_video=[_Image.fromarray(f).convert("RGB").resize((832, 480)) for f in iio.imread(args.repaint_video)][:NUM_FRAMES],
++                                      repaint_mask=torch.from_numpy(np.load(args.repaint_mask)).float(),
++                                      repaint_resample=args.repaint_resample, repaint_resample_steps=args.repaint_resample_steps)
++                assert len(repaint_kwargs["repaint_video"]) == NUM_FRAMES, len(repaint_kwargs["repaint_video"])
++                fname_str += f"__{args.repaint_tag}"
++            if args.init_video:  # [dominoRepair]
++                import imageio.v3 as iio
++                from PIL import Image as _Image
++                repaint_kwargs.update(input_video=[_Image.fromarray(f).convert("RGB").resize((832, 480)) for f in iio.imread(args.init_video)][:NUM_FRAMES],
++                                      denoising_strength=args.init_strength)
++                assert len(repaint_kwargs["input_video"]) == NUM_FRAMES
++                if not args.repaint_video:
++                    fname_str += f"__{args.repaint_tag}"
  
              print(f"\ncurrently working on fname_str:\n{fname_str}\n")
-@@ -188,6 +274,16 @@ def main(args):
+ 
+@@ -188,6 +316,16 @@ def main(args):
              fname_output_video_with_prompt  = os.path.join(step_dir, f"{fname_str}-with-prompt.mp4")
              fname_text                      = os.path.join(step_dir, f"{fname_str}-text.json")
  
@@ -165,7 +209,7 @@ index 49bbac3..992b91c 100644
              # save first frame
              input_image[0].save(fname_image_condition)
              input_image = input_image[0].convert("RGB")
-@@ -202,6 +298,20 @@ def main(args):
+@@ -202,6 +340,20 @@ def main(args):
                  json.dump(text_prompt, f, indent=4)
  
              if not SKIP_MODEL_LOADING_FOR_DEBUGGING_DATA:
@@ -186,9 +230,13 @@ index 49bbac3..992b91c 100644
                  # generate the video...
                  video = pipe(
                      prompt=prompt,
-@@ -213,6 +323,13 @@ def main(args):
+@@ -211,8 +363,16 @@ def main(args):
+                     seed=args.seed, 
+                     tiled=True,
                      controlnet=True,
-                     control_signal_video=control_signal_video.to(device)
+-                    control_signal_video=control_signal_video.to(device)
++                    control_signal_video=control_signal_video.to(device),
++                    **repaint_kwargs
                  )
 +                if video is None:  # [twoGoal] --stop_after_preview: stopped after the last preview
 +                    gen_sec = time.time() - t_job
@@ -200,7 +248,7 @@ index 49bbac3..992b91c 100644
                  # ... and then save it
                  save_video(video, fname_output_video, fps=15, quality=5)
  
-@@ -233,10 +350,43 @@ def main(args):
+@@ -233,10 +393,43 @@ def main(args):
                      force_normalized = (tgt_indirect_force - dataset.min_force) / (dataset.max_force - dataset.min_force)
                      video_with_prompt = add_aesthetic_point_force_prompt_to_video(
                          video_array, force_normalized, tgt_indirect_angle, tgt_x_pos, 1-tgt_y_pos, circle_radius=20, num_frames_with_signal=16, color=color_green)
@@ -245,28 +293,109 @@ index 49bbac3..992b91c 100644
  if __name__ == "__main__":
      args = parse_args()
 diff --git a/src/goal_force/wan_video_new.py b/src/goal_force/wan_video_new.py
-index 1cdbb2b..ad58d4b 100644
+index 1cdbb2b..23b72a5 100644
 --- a/src/goal_force/wan_video_new.py
 +++ b/src/goal_force/wan_video_new.py
-@@ -717,6 +717,21 @@ class WanVideoPipeline(BasePipeline):
-             else:
-                 noise_pred = noise_pred_posi
+@@ -658,6 +658,11 @@ class WanVideoPipeline(BasePipeline):
+         progress_bar_cmd=tqdm,
+         controlnet = False,
+         control_signal_video = None,
++        # [dominoRepair] masked regeneration: keep `repaint_video` where repaint_mask == 0, regenerate where it is 1
++        repaint_video = None,
++        repaint_mask = None,   # [T_latent, H/8, W/8], 1 = regenerate, 0 = keep, m in (0,1) = keep until noise level < m
++        repaint_resample = 0,        # extra passes per step (RePaint resampling)
++        repaint_resample_steps = 0,  # ...applied to the first N denoising steps
+     ):
+         # Scheduler
+         self.scheduler.set_timesteps(num_inference_steps, denoising_strength=denoising_strength, shift=sigma_shift)
+@@ -691,6 +696,17 @@ class WanVideoPipeline(BasePipeline):
+         for unit in self.units:
+             inputs_shared, inputs_posi, inputs_nega = self.unit_runner(unit, self, inputs_shared, inputs_posi, inputs_nega)
  
-+            # [twoGoal] early preview: decode the model's current clean-video prediction x0 = x_t - sigma * v
-+            # at the steps in self.preview_steps and hand it to self.preview_hook(step, frames) -> bool (True = stop).
-+            _hook = getattr(self, "preview_hook", None)
-+            if _hook is not None and progress_id in getattr(self, "preview_steps", ()):
-+                _sigma = self.scheduler.sigmas[progress_id]
-+                _x0 = (inputs_shared["latents"] - _sigma * noise_pred).clone()
-+                if "first_frame_latents" in inputs_shared:
-+                    _x0[:, :, 0:1] = inputs_shared["first_frame_latents"]
-+                self.load_models_to_device(['vae'])
-+                _frames = self.vae_output_to_video(self.vae.decode(_x0, device=self.device, tiled=tiled, tile_size=tile_size, tile_stride=tile_stride))
-+                self.load_models_to_device(self.in_iteration_models_2 if models["dit"] is self.dit2 else self.in_iteration_models)
-+                if _hook(progress_id, _frames):
-+                    self.load_models_to_device([])
-+                    return None
++        # [dominoRepair] encode the video to keep; outside the mask the latents follow its noised version
++        repaint_latents = None
++        if repaint_video is not None:
++            self.load_models_to_device(["vae"])
++            repaint_latents = self.vae.encode(self.preprocess_video(repaint_video), device=self.device, tiled=tiled,
++                                              tile_size=tile_size, tile_stride=tile_stride).to(dtype=self.torch_dtype, device=self.device)
++            repaint_noise = inputs_shared["noise"].to(dtype=self.torch_dtype, device=self.device)
++            repaint_mask = repaint_mask.to(dtype=self.torch_dtype, device=self.device)[None, None]
++            assert repaint_mask.shape[2:] == repaint_latents.shape[2:], (repaint_mask.shape, repaint_latents.shape)
++            repaint_gen = torch.Generator(device="cpu").manual_seed((seed or 0) + 12345)
 +
-             # Scheduler
-             inputs_shared["latents"] = self.scheduler.step(noise_pred, self.scheduler.timesteps[progress_id], inputs_shared["latents"])
-             if "first_frame_latents" in inputs_shared:
+         # Denoise
+         self.load_models_to_device(self.in_iteration_models)
+         models = {name: getattr(self, name) for name in self.in_iteration_models}
+@@ -706,21 +722,58 @@ class WanVideoPipeline(BasePipeline):
+             # Timestep
+             timestep = timestep.unsqueeze(0).to(dtype=self.torch_dtype, device=self.device)
+             
+-            # Inference
+-            noise_pred_posi = self.model_fn(**models, **inputs_shared, **inputs_posi, timestep=timestep)
+-            if cfg_scale != 1.0:
+-                if cfg_merge:
+-                    noise_pred_posi, noise_pred_nega = noise_pred_posi.chunk(2, dim=0)
++            # [dominoRepair] RePaint-style resampling: in the first `repaint_resample_steps` steps, redo each step
++            # `repaint_resample` extra times (step -> re-noise back -> step) so the regenerated region agrees with the locked one
++            n_rep = 1
++            if repaint_latents is not None and repaint_resample > 0 and 1 <= progress_id < repaint_resample_steps:
++                n_rep += repaint_resample
++            for rep in range(n_rep):
++                # Inference
++                noise_pred_posi = self.model_fn(**models, **inputs_shared, **inputs_posi, timestep=timestep)
++                if cfg_scale != 1.0:
++                    if cfg_merge:
++                        noise_pred_posi, noise_pred_nega = noise_pred_posi.chunk(2, dim=0)
++                    else:
++                        noise_pred_nega = self.model_fn(**models, **inputs_shared, **inputs_nega, timestep=timestep)
++                    noise_pred = noise_pred_nega + cfg_scale * (noise_pred_posi - noise_pred_nega)
+                 else:
+-                    noise_pred_nega = self.model_fn(**models, **inputs_shared, **inputs_nega, timestep=timestep)
+-                noise_pred = noise_pred_nega + cfg_scale * (noise_pred_posi - noise_pred_nega)
+-            else:
+-                noise_pred = noise_pred_posi
+-
+-            # Scheduler
+-            inputs_shared["latents"] = self.scheduler.step(noise_pred, self.scheduler.timesteps[progress_id], inputs_shared["latents"])
+-            if "first_frame_latents" in inputs_shared:
+-                inputs_shared["latents"][:, :, 0:1] = inputs_shared["first_frame_latents"]
++                    noise_pred = noise_pred_posi
++
++                # [twoGoal] early preview: decode the model's current clean-video prediction x0 = x_t - sigma * v
++                # at the steps in self.preview_steps and hand it to self.preview_hook(step, frames) -> bool (True = stop).
++                _hook = getattr(self, "preview_hook", None)
++                if _hook is not None and rep == n_rep - 1 and progress_id in getattr(self, "preview_steps", ()):
++                    _sigma = self.scheduler.sigmas[progress_id]
++                    _x0 = (inputs_shared["latents"] - _sigma * noise_pred).clone()
++                    if "first_frame_latents" in inputs_shared:
++                        _x0[:, :, 0:1] = inputs_shared["first_frame_latents"]
++                    self.load_models_to_device(['vae'])
++                    _frames = self.vae_output_to_video(self.vae.decode(_x0, device=self.device, tiled=tiled, tile_size=tile_size, tile_stride=tile_stride))
++                    self.load_models_to_device(self.in_iteration_models_2 if models["dit"] is self.dit2 else self.in_iteration_models)
++                    if _hook(progress_id, _frames):
++                        self.load_models_to_device([])
++                        return None
++
++                # Scheduler
++                inputs_shared["latents"] = self.scheduler.step(noise_pred, self.scheduler.timesteps[progress_id], inputs_shared["latents"])
++                if "first_frame_latents" in inputs_shared:
++                    inputs_shared["latents"][:, :, 0:1] = inputs_shared["first_frame_latents"]
++                if repaint_latents is not None:  # [dominoRepair]
++                    sigma = float(self.scheduler.sigmas[progress_id])
++                    sigma_next = float(self.scheduler.sigmas[progress_id + 1]) if progress_id + 1 < len(self.scheduler.sigmas) else 0.0
++                    known = (1 - sigma_next) * repaint_latents + sigma_next * repaint_noise
++                    lat = inputs_shared["latents"]
++                    # mask value m in (0, 1): that region stays locked to the source until the noise level drops below m
++                    # (coarse layout from the source, details regenerated); 0 = always locked, 1 = regenerated from pure noise
++                    eff = (repaint_mask > sigma_next).to(repaint_mask.dtype)
++                    lat = (eff * lat + (1 - eff) * known.to(lat.device)).to(lat.dtype)
++                    if rep < n_rep - 1:   # jump back to this step's noise level with fresh noise inside the mask
++                        k = (1 - sigma) / (1 - sigma_next)
++                        fresh = torch.randn(lat.shape, generator=repaint_gen).to(dtype=lat.dtype, device=lat.device)
++                        back = k * lat + max(sigma ** 2 - (k * sigma_next) ** 2, 0.0) ** 0.5 * fresh
++                        known = (1 - sigma) * repaint_latents + sigma * repaint_noise
++                        lat = (eff * back + (1 - eff) * known.to(lat.device)).to(lat.dtype)
++                    inputs_shared["latents"] = lat
+         
+         # VACE (TODO: remove it)
+         if vace_reference_image is not None:

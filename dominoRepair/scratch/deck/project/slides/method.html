@@ -1,0 +1,11 @@
+<section id="method" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">方法</p>
+<h2>在回合之間修畫面，不重新訓練模型</h2>
+<p class="lead">記住最原始的那張圖和裡面的物體，每一回合結束後拿來修正下一回合的起點。</p>
+<div class="cards">
+<div class="card"><p class="tag">第一層　還原沒動的區域</p><h3>用原圖的像素貼回去</h3><p class="txt">比對這一回合的影片，找出沒有動過的區域，換回原始圖的像素。只有動過的地方沿用生成結果。</p></div>
+<div class="card"><p class="tag">第二層　移除多出來的東西（初步）</p><h3>SAM2 追蹤物體清單</h3><p class="txt">從原圖建立物體清單並逐幀追蹤。清單以外、憑空冒出來的東西，在下一回合開始前移掉。</p></div>
+<div class="card"><p class="tag">斑塊修正　清掉動過區域的殘影</p><h3>只留現在有物體的位置</h3><p class="txt">動過的區域裡，先用周圍補出沒有物體的背景，再和生成畫面比。差很多的才是物體，其餘換回乾淨背景。</p></div>
+</div>
+<aside>三個做法都是訓練外的後處理。底層模型是 Goal Force，也就是 Wan2.2 影片生成模型加 ControlNet。另外試過用 DINOv2 偵測物體變形，誤判太多，沒有採用。</aside>
+</section>

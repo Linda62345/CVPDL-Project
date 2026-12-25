@@ -1,0 +1,92 @@
+{
+ "video": "orig.mp4",
+ "post": "anchor",
+ "shape": "fixed_ref",
+ "seed": 0,
+ "steps": 40,
+ "flagged": [
+  {
+   "id": 31,
+   "type": "shape",
+   "rest": 41,
+   "onset": 32
+  }
+ ],
+ "changed_frac": 0.0040516364644970415,
+ "sec": 434.5,
+ "detections": [
+  {
+   "id": 0,
+   "fall": 22,
+   "rest": 26,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.018
+  },
+  {
+   "id": 1,
+   "fall": 25,
+   "rest": 33,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.006
+  },
+  {
+   "id": 2,
+   "fall": 17,
+   "rest": 25,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.011
+  },
+  {
+   "id": 3,
+   "fall": 14,
+   "rest": 21,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.008
+  },
+  {
+   "id": 4,
+   "fall": 29,
+   "rest": 34,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.011
+  },
+  {
+   "id": 5,
+   "fall": 13,
+   "rest": 31,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.051
+  },
+  {
+   "id": 31,
+   "fall": 32,
+   "rest": 41,
+   "type": "shape",
+   "onset": 32,
+   "max_change_frac": 0.001,
+   "reason": "area x1.70"
+  },
+  {
+   "id": 32,
+   "fall": 34,
+   "rest": 41,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.009
+  },
+  {
+   "id": 33,
+   "fall": 35,
+   "rest": 37,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.004
+  }
+ ]
+}

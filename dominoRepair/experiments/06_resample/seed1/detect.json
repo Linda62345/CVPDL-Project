@@ -1,0 +1,85 @@
+{
+ "video": "orig.mp4",
+ "n_fallen": 9,
+ "n_at_rest": 9,
+ "flagged": [
+  0,
+  33
+ ],
+ "dominoes": [
+  {
+   "id": 0,
+   "fall": 33,
+   "rest": 46,
+   "type": "shape",
+   "onset": 33,
+   "max_change_frac": 0.008,
+   "reason": "solidity 0.70 vs 1.02"
+  },
+  {
+   "id": 1,
+   "fall": 34,
+   "rest": 49,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.03
+  },
+  {
+   "id": 2,
+   "fall": 25,
+   "rest": 31,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.004
+  },
+  {
+   "id": 3,
+   "fall": 31,
+   "rest": 33,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.008
+  },
+  {
+   "id": 4,
+   "fall": 21,
+   "rest": 29,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.006
+  },
+  {
+   "id": 5,
+   "fall": 37,
+   "rest": 43,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.013
+  },
+  {
+   "id": 31,
+   "fall": 36,
+   "rest": 47,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.0
+  },
+  {
+   "id": 32,
+   "fall": 35,
+   "rest": 47,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.0
+  },
+  {
+   "id": 33,
+   "fall": 35,
+   "rest": 44,
+   "type": "shape",
+   "onset": 35,
+   "max_change_frac": 0.007,
+   "reason": "solidity 0.63 vs 0.87"
+  }
+ ]
+}

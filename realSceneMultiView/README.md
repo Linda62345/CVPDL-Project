@@ -156,9 +156,9 @@ From the repository root, compile `report/group_16.tex` with XeLaTeX (for exampl
 | Part | Report sections | Code |
 |---|---|---|
 | ViewForce: real-scene multi-view | IV-A, VII-A to VII-E | this folder |
-| ViewForce: interactive physical world | IV-B, VII-F | [`interactiveWorld/`](https://github.com/Linda62345/CVPDL-Project/tree/ViewForce/interactive-physical-world/interactiveWorld) |
-| twoGoal: dual-target planning | V, VII-G | [`twoGoal/`](https://github.com/Linda62345/CVPDL-Project/tree/main/twoGoal) |
-| Multi-round object memory | VI, VII-H | [`dominoRepair/`](https://github.com/Linda62345/CVPDL-Project/tree/dominoRepair/init/dominoRepair) |
+| ViewForce: interactive physical world | IV-B, VII-F | [`interactiveWorld/`](../interactiveWorld/) |
+| twoGoal: dual-target planning | V, VII-G | [`twoGoal/`](../twoGoal/) |
+| Multi-round object memory | VI, VII-H | [`dominoRepair/`](../dominoRepair/) |
 
 ## Team contributions
 

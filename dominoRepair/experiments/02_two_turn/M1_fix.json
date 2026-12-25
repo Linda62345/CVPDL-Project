@@ -1,0 +1,237 @@
+{
+ "video": "M1.mp4",
+ "post": "anchor",
+ "shape": "transplant",
+ "seed": 0,
+ "steps": 40,
+ "flagged": [
+  {
+   "id": 29,
+   "type": "shape",
+   "rest": 30,
+   "onset": 13,
+   "transplant_from": 4,
+   "swap_partners": [
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    28
+   ],
+   "plate_known_frac": null,
+   "skipped": "unreliable tracking (11 swap partners)"
+  },
+  {
+   "id": 31,
+   "type": "post_rest",
+   "rest": 0,
+   "onset": 1
+  }
+ ],
+ "changed_frac": 0.007636910414688193,
+ "sec": 6.5,
+ "detections": [
+  {
+   "id": 0,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.03
+  },
+  {
+   "id": 1,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.041
+  },
+  {
+   "id": 2,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.022
+  },
+  {
+   "id": 3,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.016
+  },
+  {
+   "id": 4,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.038
+  },
+  {
+   "id": 5,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.041
+  },
+  {
+   "id": 6,
+   "fall": 28,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 7,
+   "fall": 31,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 8,
+   "fall": 28,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 9,
+   "fall": 24,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 10,
+   "fall": 33,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 11,
+   "fall": 28,
+   "rest": 37,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.0
+  },
+  {
+   "id": 12,
+   "fall": 23,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 13,
+   "fall": 23,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 15,
+   "fall": 28,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 16,
+   "fall": 29,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 18,
+   "fall": 31,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 28,
+   "fall": 23,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 29,
+   "fall": 13,
+   "rest": 30,
+   "type": "shape",
+   "onset": 13,
+   "max_change_frac": 0.0,
+   "reason": "solidity 0.40 vs 0.92",
+   "transplant_from": 4,
+   "plate_known_frac": null,
+   "swap_partners": [
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    28
+   ],
+   "skipped": "unreliable tracking (11 swap partners)"
+  },
+  {
+   "id": 31,
+   "fall": 0,
+   "rest": 0,
+   "type": "post_rest",
+   "onset": 1,
+   "max_change_frac": 0.607,
+   "sharp_ratio_end": 1.54,
+   "pips_rest": 4,
+   "pips_end": 6
+  },
+  {
+   "id": 32,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.121
+  },
+  {
+   "id": 33,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.055
+  }
+ ]
+}

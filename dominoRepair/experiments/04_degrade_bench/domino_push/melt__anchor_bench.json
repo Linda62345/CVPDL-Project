@@ -1,0 +1,1 @@
+{"kind": "melt", "video": "melt__anchor.mp4", "psnr_region": 32.63710041046143, "psnr_region_last": 32.57344436645508, "psnr_outside": 36.44370803833008, "sharp_ratio": 0.9621859725786859, "pips_ratio": 1.1142857142857143, "recall": 1.0, "precision": 0.75, "flagged": [0, 1, 3, 32], "true": [1, 3, 32]}

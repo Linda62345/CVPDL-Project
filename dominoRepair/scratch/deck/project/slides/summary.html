@@ -1,0 +1,13 @@
+<section id="summary" class="dark" lang="zh-Hant">
+<p class="eyebrow">我們的貢獻</p>
+<h2>不用重新訓練，讓多回合 Goal Force 的畫面不再走樣</h2>
+<ul class="pts">
+<li>第一層：沒動的區域換回原圖。第 3、4 回合 24 組背景走樣全部降低；第 5 回合撞球 12.9 降到 4.8，哈密瓜 14.6 降到 2.7</li>
+<li>斑塊修正：動過的區域只留物體、其餘補回背景。桌布上累積的斑塊消失，哈密瓜再從 2.7 降到 1.5</li>
+<li>連續五回合示範：同樣五個指令，三種做法都能執行，只有我們的畫面到最後還和原圖一樣乾淨</li>
+<li>全部是回合之間的後處理：不改模型、不用訓練</li>
+</ul>
+<div style="flex:1"></div>
+<p class="note" style="color:#9AA7B1">底層模型：Goal Force（Wan2.2-I2V + ControlNet）　·　物體追蹤：SAM2</p>
+<aside>收尾：三個貢獻對應前面三組結果。數字是背景走樣（沒動的區域和原圖的灰階平均差），越低越好。</aside>
+</section>

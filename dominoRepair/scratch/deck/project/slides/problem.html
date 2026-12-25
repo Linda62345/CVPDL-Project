@@ -1,0 +1,14 @@
+<section id="problem" lang="zh-Hant" data-transition="fade">
+<p class="eyebrow">問題</p>
+<h2>直接把上一回合的最後一幀接下去，畫面會越來越糟</h2>
+<div class="body">
+<div class="shot"><img src="/_blob/4870ef6f8cfdb9bcb4bd175984f2a674" alt="哈密瓜場景的原始圖：桌上一顆瓜放在砧板上，右邊另一顆瓜"><p class="cap orig">原始圖</p></div>
+<div class="shot"><img src="/_blob/e3955ddba16b8180db161be00551e7cd" alt="直接接續到第 5 回合的最後一幀：背景布滿雜點、物體變形"><p class="cap direct">直接接續，第 5 回合結束</p></div>
+<div class="col">
+<h3>Goal Force 一次只處理一個指令</h3>
+<p class="note">要連續下指令，最直接的做法是拿上一段影片的最後一幀當下一段的起點。</p>
+<p class="note">每生成一次，背景就多一點模糊、偏色和雜點，而且會累積。到第 5 回合，背景和物體都已經走樣。</p>
+</div>
+</div>
+<aside>這頁說明動機。左邊是原圖，中間是直接接續五回合後的畫面：背景全是雜點，砧板和瓜也變形了。</aside>
+</section>

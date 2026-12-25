@@ -1,53 +1,82 @@
-# CVPDL-Project
+# Goal Force+: Multi-View, Dual-Target, and Multi-Round Extensions of Physics-Conditioned Video Generation
 
-以 [Goal Force](https://github.com/brown-palm/goal-force)（CVPR 2026）為基礎的影片生成研究。每個子題一個資料夾，共用同一套環境。
+**Team 16 · CVPDL Final Project, Fall 2026 · National Taiwan University**
 
-## 子題
+[Final report (PDF)](report/group_16.pdf) · [Demo video](demo/ViewForce_demo.mp4) · [Setup](#setup) · [Contributing](CONTRIBUTING.md)
 
-| 資料夾 | 子題 | 負責人 | 狀態 |
+[Goal Force](https://github.com/brown-palm/goal-force) (CVPR 2026) lets a user say where an object should be pushed, and a video diffusion model generates the action that causes it. The model is limited to one fixed view, one goal and one round of interaction, and it does not guarantee valid physics.
+
+Goal Force+ removes these limits without retraining the model. It keeps the missing state outside the model: 3D geometry, physics, planning and memory.
+
+![Overview of the four methods](assets/overview.jpg)
+
+> **中文摘要**　Goal Force 只能處理單一視角、單一目標、單一回合，也不保證物理正確。我們不重新訓練模型，而是把它缺少的狀態放在模型外面，提出四個方法：真實場景多視角、可互動物理世界、雙目標規劃，以及多回合物體記憶。每個方法一個資料夾，各自有 README 說明做法、結果與重現方式。
+
+## Methods
+
+| Folder | Method | Main result | Author |
 |---|---|---|---|
-| [`twoGoal/`](twoGoal/) | 雙目標力：一次推桿同時滿足兩個目標（world model 先模擬、再用 Goal Force 生成） | （填 GitHub 帳號） | 進行中 |
-| [`interactiveWorld/`](interactiveWorld/) | ViewForce 可互動物理世界：單張照片自動編譯成剛體世界，在瀏覽器即時操作、任意轉換視角 | 吳昕醍 | 完成 |
-| *（新增你的子題）* | | | |
+| [`realSceneMultiView/`](realSceneMultiView/) | **ViewForce, real-scene multi-view.** Recovers a 3D table from one photo, simulates the shot, and renders it from several viewpoints | All physics checks passed in **8/8** scenes, against 1/8 for Goal Force; **31/32** clips passed across four views | 林采穎 |
+| [`interactiveWorld/`](interactiveWorld/) | **ViewForce, interactive physical world.** Compiles one photo into a rigid-body world that runs in the browser | **6/13** unseen photos accepted by the automatic test, with a frozen method run once | 吳昕醍 |
+| [`twoGoal/`](twoGoal/) | **Dual-target planning.** Plans one goal force so that the cue ball hits ball A and then ball B, and learns from each generation | **4/8** scenes solved, against 0/8 without planning; 21% less generation time | 李慈琳 |
+| [`dominoRepair/`](dominoRepair/) | **Multi-round object memory.** Repairs the starting frame between rounds so that errors do not accumulate | Residual after eight rounds: **8.3**, against 34.7 for naive chaining | 黃聖凱 |
 
-## 資料夾結構
+The trajectories simulated by ViewForce can also drive the unmodified Goal Force model. This raises it from 1/8 to 3/8 scenes under the same checks.
+
+## Quick look without a GPU
+
+```bash
+git clone https://github.com/Linda62345/CVPDL-Project.git
+cd CVPDL-Project
+
+# Recompute the multi-view and comparison tables of the report
+python3 realSceneMultiView/verifier/summarize.py
+
+# Open the interactive worlds at http://localhost:8000/viewer/
+python3 -m http.server 8000 --directory interactiveWorld
+```
+
+## Setup
+
+The generative experiments share one Goal Force installation, pinned to a fixed commit with our patch applied.
+
+```bash
+bash setup/install.sh        # Goal Force code, Python environment and weights (about 130 GB)
+```
+
+Our patch only adds optional arguments; without them, Goal Force behaves as released. See [`setup/README.md`](setup/README.md). Each method lists its additional models and commands in its own README.
+
+| Method | Hardware used |
+|---|---|
+| Real-scene multi-view | one 24 GB GPU; about 55 s per clip |
+| Interactive world | 24 GB GPU to compile a photo; any laptop browser to interact |
+| twoGoal | RTX 5090 or 4090; about 21 min per video on the 5090 |
+| Multi-round memory | 16 GB GPU; about 53 min per video |
+
+## Repository structure
 
 ```
 CVPDL-Project/
-├── setup/        共用環境：install.sh、goal-force.patch
-├── common/       多個子題共用的工具
-├── goal-force/   原版程式 + venv + 權重（不進 git，用 setup/install.sh 安裝）
-└── <子題>/       每個子題自己的資料夾
+├── realSceneMultiView/   ViewForce: real-scene multi-view rendering, verifier, Goal Force comparison
+├── interactiveWorld/     ViewForce: photo-to-world compiler, browser viewer, demos
+├── twoGoal/              dual-target planning
+├── dominoRepair/         multi-round object memory
+├── report/               final report: PDF, LaTeX source, figures
+├── demo/                 demo video
+├── setup/                shared installation and the Goal Force patch
+├── common/               shared tools
+└── goal-force/           upstream code and weights, created by setup/install.sh (not in git)
 ```
 
-## 開始使用
+## Report sections
 
-```bash
-git clone https://github.com/Linda62345/CVPDL-Project.git CVPDL-Project
-cd CVPDL-Project
-bash setup/install.sh        # 安裝 goal-force、venv、權重（權重約 130 GB）
-```
+| Method | Method section | Experiments |
+|---|---|---|
+| Real-scene multi-view | IV-A | VII-B to VII-E |
+| Interactive physical world | IV-B | VII-F |
+| twoGoal | V | VII-G |
+| Multi-round object memory | VI | VII-H |
 
-## 新增子題
+## Acknowledgements
 
-1. 開一個新 branch：`git checkout -b <子題>/init`
-2. 建立 `<子題>/`，建議結構：
-   ```
-   <子題>/
-   ├── README.md        子題說明、怎麼重現、結果總表
-   ├── docs/            計劃書、討論紀錄
-   ├── data/            輸入資料（照片等）
-   └── experiments/     每個實驗一個資料夾，用編號排序：01_xxx/、02_xxx/ ...
-   ```
-3. 在上面的「子題」表格加一列，開 PR。
-
-## 協作規則
-
-- **branch + PR**：不要直接 push 到 main。branch 名稱用 `<子題>/<內容>`，例如 `twoGoal/planner-v1`。
-- **各改各的資料夾**：只改自己的子題資料夾；改到 `setup/`、`common/` 時，要請另一位組員 review。
-- **goal-force 的修改**：只加新參數、不改預設行為，修改要放進 `setup/goal-force.patch`（見 `setup/README.md`）。
-- **實驗結果**：
-  - 放進 git：影片、縮圖、評分表（每支影片只有幾百 KB）；
-  - 不放進 git：權重、venv、logs；
-  - 新實驗開新的資料夾，不要覆蓋別人或舊的 outputs。
-- **路徑**：程式裡一律用相對於檔案本身的路徑（例如 `os.path.dirname(__file__)`），不要寫死 `/home/...` 這類絕對路徑。
+This project builds on [Goal Force](https://github.com/brown-palm/goal-force), [Wan2.1 and Wan2.2](https://github.com/Wan-Video), [VACE](https://github.com/ali-vilab/VACE), [SAM 2](https://github.com/facebookresearch/sam2), [SAM 3](https://github.com/facebookresearch/sam3), [VGGT](https://github.com/facebookresearch/vggt), [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2), [Three.js](https://threejs.org) and [Cannon-es](https://github.com/pmndrs/cannon-es). Table X of the report lists which components are our own and which are reused.

@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+blackcurve.png,-1.0,-1.0,336,128,-1,25.0,350.0,336,128,-1,832,480,"The first black domino is pushed and topples, triggering a chain reaction along the curved line of black dominoes standing on a wooden table. The chain reaction continues around the bend."

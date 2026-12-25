@@ -1,0 +1,1 @@
+{"kind": "blur", "video": "blur__anchor.mp4", "psnr_region": 32.92114081382751, "psnr_region_last": 32.75559997558594, "psnr_outside": 39.620764923095706, "sharp_ratio": 0.9592001404221133, "pips_ratio": 1.0244897959183674, "recall": 1.0, "precision": 0.75, "flagged": [0, 1, 3, 32], "true": [1, 3, 32]}

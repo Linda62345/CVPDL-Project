@@ -1,0 +1,68 @@
+{
+ "video": "orig.mp4",
+ "post": "anchor",
+ "shape": "fixed_ref",
+ "seed": 0,
+ "steps": 40,
+ "flagged": [],
+ "changed_frac": 0.0,
+ "sec": 3.0,
+ "detections": [
+  {
+   "id": 0,
+   "fall": 45,
+   "rest": 57,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.031
+  },
+  {
+   "id": 1,
+   "fall": 49,
+   "rest": 61,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.003
+  },
+  {
+   "id": 2,
+   "fall": 37,
+   "rest": 53,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.03
+  },
+  {
+   "id": 3,
+   "fall": 32,
+   "rest": 49,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.03
+  },
+  {
+   "id": 4,
+   "fall": 27,
+   "rest": 44,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.061
+  },
+  {
+   "id": 5,
+   "fall": 56,
+   "rest": -1,
+   "type": null,
+   "onset": -1,
+   "note": "never at rest (still moving at video end)"
+  },
+  {
+   "id": 26,
+   "fall": 0,
+   "rest": 0,
+   "type": null,
+   "onset": -1,
+   "max_change_frac": 0.0
+  }
+ ]
+}

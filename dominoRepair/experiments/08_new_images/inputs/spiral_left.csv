@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+spiral_left.png,-1.0,-1.0,640,110,-1,180.0,350.0,640,110,-1,832,480,"A white domino is pushed to the left and topples, triggering a chain reaction along the curved line of white dominoes standing on a table."
