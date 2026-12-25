@@ -64,6 +64,7 @@ viewForce/
 ├── demo/            82-second demo video
 ├── data/
 │   ├── scenes/              8 input scenes: photo.png, arrow.json (push), pockets.json (pocket positions)
+│   ├── calibration/         table calibration and clean plate of each scene
 │   └── goal_force_inputs/   inputs for the Goal Force comparison (original and physics-guided)
 ├── preprocess/      ball removal, clean table plate, table calibration
 ├── pipeline/        physics + projection (render.py), inpainting (fill.py), video assembly (compose.py), quality tables
@@ -116,7 +117,9 @@ bash run_pipeline.sh out                                  # 8 scenes x 4 views, 
 bash run_pipeline.sh out_wide configs/main.json 0,24,36   # any other set of angles
 ```
 
-Videos are written to `out/run/scene_XX/view_±AA/video.mp4` and the scores to `out/run/verifier_results.csv`. To use your own photo, add a folder with `photo.png`, `arrow.json` and `pockets.json`, and set `INPUTS` to its parent folder.
+Videos are written to `out/run/scene_XX/view_±AA/video.mp4` and the scores to `out/run/verifier_results.csv`. The eight scenes use the table calibration stored in `data/calibration/`, which is the one behind the report's results. Set `RECALIBRATE=1` to estimate it again; small differences in the estimate can change which inpainting seed is accepted.
+
+To use your own photo, make a folder with `photo.png`, `arrow.json` and `pockets.json`, and set `INPUTS` to its parent folder. Calibration then runs automatically.
 
 ### 4. Verifier on the provided videos
 
