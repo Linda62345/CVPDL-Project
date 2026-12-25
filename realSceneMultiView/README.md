@@ -1,8 +1,8 @@
-# ViewForce: Physically Valid Multi-View Interaction from One Photo
+# ViewForce: Real-Scene Multi-View Rendering from One Photo
 
 **Team 16 · CVPDL 2026 Final Project · part of *Goal Force+***
 
-[Report (PDF)](report/group_16.pdf) · [Demo video (82 s)](demo/ViewForce_demo.mp4) · [Result videos](results/videos) · [Verifier results (CSV)](results/verifier_results.csv)
+[Report (PDF)](../report/group_16.pdf) · [Demo video (82 s)](../demo/ViewForce_demo.mp4) · [Result videos](results/videos) · [Verifier results (CSV)](results/verifier_results.csv)
 
 ViewForce takes **one billiards photo and one push**. It recovers a 3D table state, simulates the shot, and renders the same event from several viewpoints. Every view is a projection of the same 3D ball trajectories, so the views agree by construction.
 
@@ -10,7 +10,7 @@ ViewForce takes **one billiards photo and one push**. It recovers a 3D table sta
 
 *One photo, one push, four views of the same shot. Top: −24°, 0°. Bottom: +12°, +36°.*
 
-> **中文摘要**　ViewForce 只需要一張撞球照片和一個擊球方向，就能重建 3D 桌面、模擬物理，並從多個視角渲染同一次擊球。在同一套逐幀物理檢查下，8 個場景的 +12° 影片通過率為：Goal Force 1/8、加上我們的物理導引 3/8、ViewForce 8/8；四個視角合計通過 31/32。本資料夾包含論文原始檔、程式、設定、輸入資料、所有評分影片與數據表。
+> **中文摘要**　ViewForce 只需要一張撞球照片和一個擊球方向，就能重建 3D 桌面、模擬物理，並從多個視角渲染同一次擊球。在同一套逐幀物理檢查下，8 個場景的 +12° 影片通過率為：Goal Force 1/8、加上我們的物理導引 3/8、ViewForce 8/8；四個視角合計通過 31/32。本資料夾包含程式、設定、輸入資料、所有評分影片與數據表；論文與 demo 影片在根目錄的 `report/` 和 `demo/`。
 
 ## Results
 
@@ -54,14 +54,12 @@ photo + push ─► perception ─► 3D table state ─► table physics ─►
 4. **Verification.** SAM 3 re-detects the balls in every output frame, and five physical checks accept or reject the clip.
 5. **Physics-guided Goal Force.** The simulated trajectory is drawn as Gaussian blobs and replaces Goal Force's control map. Its weights are not changed.
 
-The full description is in Sections IV-A and VII-A to VII-E of the [report](report/group_16.pdf).
+The full description is in Sections IV-A and VII-A to VII-E of the [report](../report/group_16.pdf).
 
 ## Repository structure
 
 ```
-viewForce/
-├── report/          final report: group_16.pdf, LaTeX source, all figures, chart script
-├── demo/            82-second demo video
+realSceneMultiView/
 ├── data/
 │   ├── scenes/              8 input scenes: photo.png, arrow.json (push), pockets.json (pocket positions)
 │   ├── calibration/         table calibration and clean plate of each scene
@@ -76,12 +74,14 @@ viewForce/
 └── env.example.sh   template for model paths
 ```
 
+The final report (PDF, LaTeX source and figures) is in [`report/`](../report) and the demo video is in [`demo/`](../demo), both at the repository root.
+
 ## Reproduce
 
 ### 1. Recompute the tables (no GPU, a few seconds)
 
 ```bash
-cd viewForce
+cd realSceneMultiView
 python verifier/summarize.py
 ```
 
@@ -93,7 +93,7 @@ A CUDA GPU with 24 GB of memory is enough for the ViewForce pipeline; we used an
 
 ```bash
 bash setup/install.sh                          # from the repository root: Goal Force code, venv, weights
-cd viewForce
+cd realSceneMultiView
 source ../goal-force/venv/bin/activate
 pip install -r requirements.txt
 cp env.example.sh env.sh                       # then fill in the model paths
@@ -149,18 +149,16 @@ Each file in `configs/ablation/` changes one component relative to `full.json`.
 
 ### 7. Report
 
-Compile `report/group_16.tex` with XeLaTeX (for example on Overleaf). `python report/charts.py` redraws the charts.
+From the repository root, compile `report/group_16.tex` with XeLaTeX (for example on Overleaf). `python report/charts.py` redraws the charts.
 
 ## The rest of Goal Force+
 
-The report covers three extensions of Goal Force. This folder holds the ViewForce real-scene work; the others are kept separately.
-
 | Part | Report sections | Code |
 |---|---|---|
-| ViewForce, real-scene multi-view | IV-A, VII-A to VII-E | this folder |
-| ViewForce, interactive physical world | IV-B, VII-F | [`XintiWu/ViewForce`](https://github.com/XintiWu/ViewForce) (private repository) |
-| twoGoal, dual-target planning | V, VII-G | [`twoGoal/`](../twoGoal) |
-| Multi-round object memory | VI, VII-H | [`dominoRepair/`](https://github.com/Linda62345/CVPDL-Project/tree/dominoRepair/init/dominoRepair) on branch `dominoRepair/init`, including how to reproduce it |
+| ViewForce: real-scene multi-view | IV-A, VII-A to VII-E | this folder |
+| ViewForce: interactive physical world | IV-B, VII-F | [`interactiveWorld/`](https://github.com/Linda62345/CVPDL-Project/tree/ViewForce/interactive-physical-world/interactiveWorld) |
+| twoGoal: dual-target planning | V, VII-G | [`twoGoal/`](https://github.com/Linda62345/CVPDL-Project/tree/main/twoGoal) |
+| Multi-round object memory | VI, VII-H | [`dominoRepair/`](https://github.com/Linda62345/CVPDL-Project/tree/dominoRepair/init/dominoRepair) |
 
 ## Team contributions
 
