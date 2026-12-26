@@ -6,8 +6,6 @@ This branch of ViewForce replaces "generate a video" with "generate a world". On
 
 ![A toy car pushed into chess pieces, in a world compiled from one photo](assets/chess_interaction.gif)
 
-*Chessboard world from one photo : a toy car is pushed into the black pieces, the camera moves to the other side, and a white piece is pushed over by hand.*
-
 > **中文摘要**　從一張照片自動建立可以操作的 3D 物理世界：先用凍結的 SAM 3 和 Depth Anything V2 取得遮罩與深度，再用我們的規則式編譯器整理成剛體世界，最後在瀏覽器即時模擬。使用者可以推動物件、轉換視角、重設場景。下方三個場景不需要 GPU，下載後就能直接操作。
 
 ## Try it (no GPU)
